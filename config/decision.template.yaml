@@ -1,0 +1,36 @@
+# Checkpoint G1 decision. Copy to config/decision.yaml, fill in from reports/checkpoint/CHECKPOINT.md,
+# and set approved: true. Phase B refuses to run until then (python -m oahu_lidar.cli gate).
+
+approved: false
+decided_by: ""
+date: ""                       # YYYY-MM-DD
+
+datasets:
+  primary: HI_NOAAMauiOahu_2_B20
+  historical_use: none         # none | reference_only | change_analysis (needs frame + datum alignment)
+
+extent:
+  scope: blocks                # blocks | aoi | island
+  aoi_boxes: []
+  storage: drive               # drive | gcs (gcs strongly advised for island scope)
+
+targets:
+  semantic: true
+  individual_trees: true
+  species: false               # true only if M4 finds enough labels
+
+models:                        # choose from docs/TECHNIQUES.md section 5
+  semantic: {baseline: rules, main: myria3d_finetune}
+  individual_trees: {baseline: chm_dalponte, main: chm_dalponte}
+  species: {baseline: none, main: none}
+
+label_sources: []              # names from docs/LABELED_DATA.md, e.g. [manual_blocks, honolulu_dpr_inventory]
+
+checkpoint_evidence:           # copy the numbers that drove the decision
+  pulse_density_median: null
+  canopy_first_density_median: null
+  model_band: ""
+  flight_days: null
+  classes_present: []
+
+notes: ""

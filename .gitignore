@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+*.laz
+*.las
+*.copc.laz
+*.npz
+*.parquet
+*.tif
+*.part
+data/
+raw/
+full_prompt.md

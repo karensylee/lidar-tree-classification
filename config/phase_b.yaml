@@ -1,0 +1,84 @@
+# Phase B (M4-M7) defaults. Reviewed and overridden at M4 using config/decision.yaml.
+# Reasons for each value: docs/TECHNIQUES.md. "lidR default" / "PDAL default" marks unchanged library defaults.
+
+blocks:
+  size_m: 250
+  buffer_m: 50           # gap between train and test blocks against spatial leakage
+  split: {train: 0.6, val: 0.2, test: 0.2}
+  seed: 42
+
+preprocess:
+  keep_raw: false        # island streaming: delete raw LAZ after products are written
+  buffer_m: 20
+  drop_classes: [7, 18]
+  drop_withheld: true
+  outlier: {enabled: auto, method: statistical, mean_k: 12, multiplier: 2.2}   # PDAL default 8 / 2.0
+  ground:
+    trust_vendor: true
+    check: {method: smrf, cell: 1.0, slope: 0.15, window: 18.0, threshold: 0.5, scalar: 1.25}  # PDAL defaults
+    steep_fallback: {method: csf, resolution: 0.5, rigidness: 1, threshold: 0.5, iterations: 500, smooth: true}
+  hag: {method: delaunay, count: 10}   # PDAL default count
+  rasters: {resolution_m: 0.5, crs: "EPSG:6634", format: COG}
+  dtm: {method: tin, max_fill_m: 10}
+  chm: {method: pitfree, thresholds_m: [0, 2, 5, 10, 15, 20, 25, 30, 35], smooth_sigma_px: 1.0}
+  features:
+    radii_m: [0.5, 1.0, 2.0, 4.0]
+    library: jakteristics
+    column_cell_m: 1.0
+    intensity_normalization: per_flightline_percentile
+  dl: {block_m: 50, overlap_m: 10, grid_m: 0.25}
+
+semantic:
+  classes: {1: other, 2: ground, 3: low_vegetation, 4: medium_vegetation, 5: high_vegetation,
+            6: building, 9: water, 17: bridge_deck}
+  veg_height_bands: {low: [0.5, 2.0], medium: [2.0, 5.0], high: [5.0, null]}
+  rules:
+    planarity_min: 0.7
+    building_min_hag_m: 2.5
+    single_return_frac_min: 0.8
+    footprint_buffer_m: 1.0
+  lgbm:
+    num_leaves: 63
+    learning_rate: 0.05
+    n_estimators: 3000
+    early_stopping_rounds: 100
+    feature_fraction: 0.8
+    bagging_fraction: 0.8
+    bagging_freq: 1
+    class_weight_cap: 10
+  deep:
+    framework: myria3d     # myria3d | pointcept
+    model: IGNF/FRACTAL-LidarHD_7cl_randlanet   # pointcept alternatives: ptv3, kpconv
+    class_map: {ground: 2, vegetation: [3, 4, 5], building: 6, water: 9, bridge: 17, other: 1, permanent_structure: 1}
+    optimizer: adamw
+    lr: 1.0e-3
+    weight_decay: 0.01
+    schedule: cosine
+    warmup_epochs: 5
+    max_epochs: 100
+    early_stop_patience: 10
+    amp: true
+    loss: [weighted_ce, lovasz]
+    augment: {rotate_z: true, flip_xy: true, scale: [0.9, 1.1], jitter_m: 0.01}
+    checkpoint_every_epochs: 1
+
+itd:
+  min_height_m: 3.0
+  chm_resolution_m: 0.5
+  lmf: {ws_a: 0.07, ws_b: 2.0, shape: circular}          # window diameter (m) = a * height + b
+  dalponte: {th_tree: 2.0, th_seed: 0.45, th_cr: 0.55, max_cr_px: 40}   # lidR default max_cr is 10 px
+  li2012: {dt1: 1.5, dt2: 2.0, R: 2.0, Zu: 15.0, hmin: 3.0}   # lidR defaults except hmin
+  deep: {model: segmentanytree, enabled: false}
+
+species:
+  model: lightgbm
+  hierarchical: true
+  min_labels_per_class: 30
+  imagery: {source: NAIP_HI_2021_2023, bands: [R, G, B, NIR], max_coregistration_offset_m: 1.0}
+
+validation:
+  match_iou: 0.5
+  match_radius_m: 2.0
+  height_tolerance_frac: 0.2
+  bootstrap_resamples: 1000
+  confidence: 0.95

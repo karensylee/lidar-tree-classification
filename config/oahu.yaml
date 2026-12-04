@@ -1,0 +1,62 @@
+# Oahu 3DEP lidar: discovery, acquisition and checkpoint configuration.
+# Every value here is copied into the run manifest; change settings here, not in notebooks.
+
+aoi:
+  name: Oahu
+  bbox: [-158.30, 21.24, -157.63, 21.72]   # lon/lat (EPSG:4326): minx, miny, maxx, maxy
+
+crs:
+  work: EPSG:6634        # NAD83(PA11) / UTM zone 4N, the native CRS of the 2023 QL1 delivery
+
+storage:
+  root: /content/drive/MyDrive/oahu_lidar   # overridden by env OAHU_LIDAR_ROOT
+
+sources:
+  tnm_api: https://tnmaccess.nationalmap.gov/api/v1/products
+  tnm_dataset: Lidar Point Cloud (LPC)
+  wesm_csv: https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/metadata/WESM.csv
+  ept_index: https://raw.githubusercontent.com/hobuinc/usgs-lidar/master/boundaries/resources.geojson
+  ept_base: https://s3-us-west-2.amazonaws.com/usgs-lidar-public
+  lpc_s3: https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/LPC/Projects   # VPC tile indexes
+
+# Pinned from discovery on 2026-12-04. `discover` re-lists candidates and warns on any new work unit.
+datasets:
+  - workunit: HI_NOAAMauiOahu_2_B20
+    ept: HI_NOAAMauiOahu_2_B20
+    role: primary
+  - workunit: HI_Oahu_2012
+    ept: USGS_LPC_HI_Oahu_2012_LAS_2015
+    role: historical
+
+acquire:
+  scope: sample          # sample | aoi | island
+  sample:
+    grid: [12, 8]        # cols x rows over the bbox; one random tile per occupied cell per work unit
+    seed: 42
+  aoi_boxes: []          # scope=aoi: list of [minlon, minlat, maxlon, maxlat]
+  source: ept            # ept: rebuild each tile from EPT on AWS S3 (fast, no throttling), native CRS restored
+                         # laz: original LAZ from rockyweb.usgs.gov (exact delivery; slow, rate-limited)
+  workers: 3             # laz source: rockyweb.usgs.gov throttles parallel downloads with HTTP 429; keep this low
+  ept_workers: 4         # ept source: tiles in parallel
+  ept_node_workers: 16   # ept source: EPT node requests in parallel per tile
+  retries: 8
+  timeout_s: 120
+  inventory: auto        # vpc | headers | auto | none. Island-wide per-tile counts without downloading points:
+                         # vpc = USGS STAC index on S3 (fast); headers = HTTP range-read of each LAZ header (throttled)
+  header_bytes: 65536
+  ept_preview:
+    enabled: true
+    target_points: 3000000   # per dataset: shallowest octree depth whose nodes over the AOI reach this
+    max_depth: 10
+
+qc:
+  density_cell_m: 5.0    # cell size for density statistics
+  ground_cell_m: 1.0     # cell size for the provisional ground surface used for height above ground
+  canopy_height_m: 2.0   # first returns above this HAG count as canopy
+  exclude_classes: [7, 9, 18]   # low noise, water, high noise: excluded from density
+  ql_thresholds: {QL0: 8, QL1: 8, QL2: 2, QL3: 0.5}   # minimum aggregate nominal pulse density (pts/m^2)
+  density_hist_max: 200
+  max_tiles: null        # cap tiles analysed in full (null = every downloaded tile)
+
+gate:
+  decision_file: config/decision.yaml

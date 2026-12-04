@@ -1,0 +1,95 @@
+# Oahu 3DEP lidar: acquisition, data checkpoint and classification on Google Colab
+
+A modular goal prompt and a working Colab pipeline for downloading USGS 3D Elevation Program (3DEP)
+airborne lidar for Oahu, assessing it at a hard checkpoint, and then classifying it (semantic classes,
+individual trees, and species or functional groups where labels allow).
+
+| Start here | What it is |
+|---|---|
+| [`GOAL_PROMPT.md`](GOAL_PROMPT.md) | Master prompt: mission, verified facts, rules, module order, definition of done |
+| [`prompts/M0`](prompts/M0_environment.md) to [`M8`](prompts/M8_report.md) | One prompt per module, each runnable on its own |
+| [`docs/TECHNIQUES.md`](docs/TECHNIQUES.md) | Every technique and setting, with the reason for each value |
+| [`docs/LABELED_DATA.md`](docs/LABELED_DATA.md) | Candidate labels, reference data and pretrained models |
+| [`config/oahu.yaml`](config/oahu.yaml), [`config/phase_b.yaml`](config/phase_b.yaml) | All settings, machine-readable |
+| [`notebooks/`](notebooks/) | Colab notebooks for Phase A |
+
+## Workflow
+
+```
+Phase A (implemented)                                    Phase B (specified; built after G1)
+M0 Colab env -> M1 discovery -> M2 acquisition -> M3 QC  ||  M4 labels+models -> M5 preprocess -> M6 classify -> M7 validate -> M8 report
+                                                   Checkpoint G1: STOP
+                                     config/decision.yaml with approved: true opens the gate
+```
+
+## Data (verified 2026-12-04)
+
+| Work unit | Flown | QL | Tiles over Oahu | Size | Points |
+|---|---|---|---|---|---|
+| `HI_NOAAMauiOahu_2_B20` | 2023-01-11 to 2023-07-07 | QL1 | 5,724 | 532 GB | 45.4 billion |
+| `HI_Oahu_2012` | 2013-06-01 to 2013-08-09 | QL3 (fails 2 pts/m² per USGS) | 695 | 38.6 GB | 3.6 billion |
+
+The project names say 2020 and 2012; the flights were in 2023 and 2013.
+
+## Run Phase A in Colab
+
+1. Open `notebooks/01_discover_acquire.ipynb` in Colab (File > Open notebook > GitHub). Runtime: CPU, High-RAM.
+2. This repository is private: add a GitHub token with read access as Colab secret `GH_TOKEN`.
+3. Run all cells, then `notebooks/02_checkpoint.ipynb`. Review `reports/checkpoint/CHECKPOINT.md`.
+4. Copy `config/decision.template.yaml` to `config/decision.yaml`, fill it in, set `approved: true`, commit.
+
+Or from any shell:
+
+```bash
+pip install -e .
+export OAHU_LIDAR_ROOT=/path/to/storage
+python -m oahu_lidar.cli phase-a      # discover, inventory, ept, acquire, qc, checkpoint
+python -m oahu_lidar.cli gate         # exit 0 only after the decision is approved
+```
+
+## What Phase A measures
+
+- **Island-wide, without downloading points:** per-tile point counts and density for all 6,419 tiles
+  (USGS VPC/STAC index), and an EPT preview of the whole island for an acquisition-date map.
+- **In detail, on a stratified sample** (one tile per ~6 km cell, 59 tiles from 2023, 60 from 2013):
+  pulse, point and ground density; share of cells meeting each quality level; flight days from GPS
+  time; class shares (LAS-version aware); withheld and overlap flags; flight lines; scan angle;
+  intensity range; canopy cover and height; first-return density inside canopy, which places the
+  data in a model-suitability band.
+- Sample tiles are rebuilt at full resolution from EPT on AWS (fast) and returned to their native CRS;
+  tested identical to the original LAZ. The original LAZ from rockyweb is an option (`acquire.source: laz`).
+
+## Pilot run (2 x 2 grid, 8 tiles; not the checkpoint)
+
+A small end-to-end test on 2026-12-04 already showed what the checkpoint will need to weigh:
+
+- 2023 (4 tiles): median pulse density 12.2 pts/m² on land, 90% of 5 m cells at or above QL1's
+  8 pts/m²; canopy first-return density 9.5 pts/m², on the low edge of the 8-30 band; flown on at
+  least 27 days island-wide (EPT preview), mostly January to March with July reflights.
+- 2013 (4 tiles): median pulse density 1.6 pts/m², ground missing in 46% of 5 m cells; area-based
+  work only.
+- Neither delivery has vegetation or building classes (2023: unclassified, ground, noise, water only),
+  so all vegetation classification is new work.
+- The 2023 vertical CRS is labelled NAVD88, which does not exist in Hawaii; the 2013 data use a
+  different horizontal frame (NAD83(2011) vs NAD83(PA11)) and LAS 1.2 project-specific class codes.
+
+## Repository layout
+
+```
+GOAL_PROMPT.md            master prompt
+prompts/                  module prompts M0-M8
+config/                   oahu.yaml (Phase A), phase_b.yaml, decision.template.yaml
+src/oahu_lidar/           discover, acquire, qc, checkpoint, cli, config (manifests)
+notebooks/                01_discover_acquire, 02_checkpoint
+docs/                     TECHNIQUES.md, LABELED_DATA.md
+reports/templates/        FINAL_REPORT_TEMPLATE.md
+tests/                    unit tests (pytest)
+```
+
+Point clouds, rasters and model weights stay in `OAHU_LIDAR_ROOT` (Drive or Cloud Storage), never in git.
+
+## Data citation
+
+U.S. Geological Survey, 3D Elevation Program lidar point cloud data, work units
+`HI_NOAAMauiOahu_2_B20` and `HI_Oahu_2012`, accessed via The National Map and the USGS 3DEP
+Entwine Point Tile collection on AWS. USGS data are public domain.
