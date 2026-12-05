@@ -305,10 +305,8 @@ def _ept_fetch(sess, base, key, timeout):
     return laspy.read(io.BytesIO(_get(sess, f"{base}/ept-data/{key}.laz", timeout).content))
 
 
-def ept_tile(sess, base, info, bounds, epsg, dest, timeout, node_workers=16):
-    """Rebuild one delivered tile from EPT at full resolution, back in its native CRS, as LAS 1.4 PF6."""
-    if dest.exists():
-        return dest, "cached"
+def ept_points(sess, base, info, bounds, epsg, timeout, node_workers=16):
+    """All EPT points inside bounds (given in EPSG:epsg), back in that CRS, as a dict of arrays."""
     src = f"EPSG:{info['srs']['horizontal']}"
     to_ept = Transformer.from_crs(f"EPSG:{epsg}", src, always_xy=True)
     to_native = Transformer.from_crs(src, f"EPSG:{epsg}", always_xy=True)
@@ -354,6 +352,14 @@ def ept_tile(sess, base, info, bounds, epsg, dest, timeout, node_workers=16):
     if not cols:
         raise RuntimeError(f"no EPT points inside {bounds}")
     cols = {k: np.concatenate(v) for k, v in cols.items()}
+    return cols, len(nodes)
+
+
+def ept_tile(sess, base, info, bounds, epsg, dest, timeout, node_workers=16):
+    """Rebuild one delivered tile from EPT at full resolution, back in its native CRS, as LAS 1.4 PF6."""
+    if dest.exists():
+        return dest, "cached"
+    cols, n_nodes = ept_points(sess, base, info, bounds, epsg, timeout, node_workers)
     hdr = laspy.LasHeader(point_format=6, version="1.4")
     hdr.scales = np.array([0.01, 0.01, 0.01])
     hdr.offsets = np.array([bounds[0], bounds[1], 0.0])
@@ -366,7 +372,7 @@ def ept_tile(sess, base, info, bounds, epsg, dest, timeout, node_workers=16):
     tmp = dest.with_suffix(".part.laz")
     out.write(tmp)
     tmp.rename(dest)
-    return dest, f"ept:{len(nodes)} nodes"
+    return dest, f"ept:{n_nodes} nodes"
 
 
 def ept_preview(cfg):

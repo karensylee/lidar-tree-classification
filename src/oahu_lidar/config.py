@@ -50,11 +50,22 @@ def _gpu():
 
 def write_manifest(cfg, step, extra=None):
     pkgs = {}
-    for name in ["laspy", "lazrs", "numpy", "pandas", "pyproj", "scipy", "requests", "pdal"]:
+    for name in ["laspy", "lazrs", "numpy", "pandas", "pyproj", "scipy", "requests", "pdal", "geopandas",
+                 "shapely", "pyogrio", "rasterio", "scikit-learn", "lightgbm", "matplotlib"]:
         try:
             pkgs[name] = metadata.version(name)
         except metadata.PackageNotFoundError:
             pass
+    try:
+        import rasterio
+        pkgs["GDAL"] = rasterio.__gdal_version__
+    except ImportError:
+        pass
+    try:
+        import pyproj
+        pkgs["PROJ"] = pyproj.proj_version_str
+    except ImportError:
+        pass
     manifest = {
         "step": step,
         "utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),

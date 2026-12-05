@@ -15,8 +15,12 @@ the 2023 estimate answers the same question.
    EPSG:6634 (NAD83(PA11) / UTM 4N), keeping the source CRS in metadata.
    - 2010: Existing Tree Canopy, Possible Tree Canopy, Impervious Surfaces (126,137 parcels each).
    - 2013: Parcels with TC_ID (127,234), Tree Canopy Metrics table and Landcover Metrics table
-     (127,216 rows each). Join on `TC_ID`.
+     (127,216 rows each).
    - Check the counts against `returnCountOnly`; report any parcel without a match.
+   - **Verify every join by area** (table `Total_A` against polygon area, within 5%). As of
+     2026-12-04 the 2013 parcel layer's `TC_ID` is renumbered: only 6.6% of joins agree. The 2010
+     layer's `TC_ID` agrees for 99.3%, so 2013 values go on 2010 geometry, verified joins only.
+     2010 area fields are in ft². See [`reports/canopy/BASELINE.md`](../../reports/canopy/BASELINE.md).
 
 2. **Reproduce the published totals from the tables:**
    - 2013: total, canopy and water area. Expect 519.2 km², 119.4 km² and 10.7 km², so 23.5% canopy

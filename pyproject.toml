@@ -16,6 +16,17 @@ dependencies = [
   "tqdm>=4.66",
 ]
 
+[project.optional-dependencies]
+canopy = [
+  "geopandas>=1.0",
+  "shapely>=2.0",
+  "pyogrio>=0.9",
+  "rasterio>=1.3.9",
+  "scikit-learn>=1.4",
+  "lightgbm>=4.3",
+]
+dev = ["pytest>=8"]
+
 [build-system]
 requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"

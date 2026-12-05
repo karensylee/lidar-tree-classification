@@ -1,0 +1,86 @@
+{
+  "join_2013": {
+    "layer2013": {
+      "joined": 96767,
+      "area_verified": 6402,
+      "share_verified": 0.06615891781289075
+    },
+    "layer2010": {
+      "joined": 117408,
+      "area_verified": 116611,
+      "share_verified": 0.993211706186972
+    },
+    "table_rows": 127216,
+    "table_rows_with_verified_geometry": 116611,
+    "verified_share_of_table_area": 0.7531747905576364
+  },
+  "y2013_table_all_rows": {
+    "rows": 127216,
+    "total_ac": 128292.423997612,
+    "canopy_ac": 29515.711834709047,
+    "water_ac": 2647.3232261712965,
+    "land_ac": 125645.1007714407,
+    "canopy_pct_of_land": 23.49133523988387
+  },
+  "y2010_layer_all": {
+    "parcels": 126137,
+    "units": "ft2 converted to m2",
+    "ft2_check_median_TC_Land_A_over_geom_area": 10.768395456822137,
+    "canopy_ac": 54173.138420274554,
+    "land_ac": 139574.78250342823,
+    "canopy_pct_of_land": 38.81298430032943
+  },
+  "oahu_land_ac": 383063.19380944484,
+  "state_urban_district_ac": 104048.479443709,
+  "S13_ac": 133621.60231735473,
+  "U13_ac": 79943.9927037861,
+  "S10_ac": 147448.83910551373,
+  "U10_ac": 77706.3186672526,
+  "urban_check_2013": {
+    "reported_canopy_ac": 15239,
+    "reported_pct": 19,
+    "implied_land_ac": 80205.26315789473,
+    "implied_land_range_ac": [
+      78148.71794871795,
+      82372.97297297297
+    ],
+    "reconstructed_U_ac": 79943.9927037861,
+    "U_vs_implied": -0.003257522559265036,
+    "U_area_pass": true,
+    "parcel_canopy_pct_in_urban": 19.761406188358876,
+    "parcel_land_in_urban_ac": 63687.770849172,
+    "note": "parcel figures cover parcels only (no road rights-of-way) and, for 2013, area-verified joins only"
+  },
+  "urban_check_2010": {
+    "reported_canopy_ac": 15274,
+    "reported_pct": 20,
+    "implied_land_ac": 76370.0,
+    "implied_land_range_ac": [
+      74507.31707317074,
+      78328.20512820513
+    ],
+    "reconstructed_U_ac": 77706.3186672526,
+    "U_vs_implied": 0.017497952956037732,
+    "U_area_pass": true,
+    "parcel_canopy_pct_in_urban": 20.612865036627035,
+    "parcel_land_in_urban_ac": 70347.85382025078,
+    "note": "parcel figures cover parcels only (no road rights-of-way) and, for 2013, area-verified joins only"
+  },
+  "study_check_2013": {
+    "reported_canopy_ac": 31168,
+    "reported_pct": 23,
+    "implied_land_ac": 135513.04347826086,
+    "implied_land_range_ac": [
+      132629.78723404257,
+      138524.44444444444
+    ],
+    "reconstructed_S13_ac": 133621.60231735473,
+    "table_canopy_ac": 29515.711834709047,
+    "canopy_outside_parcels_ac": 1652.2881652909527
+  },
+  "crs_note": {
+    "native": "EPSG:26904",
+    "work": "EPSG:6634",
+    "transformation": "Inverse of UTM zone 4N + Ballpark geographic offset from NAD83 to NAD83(PA11) + UTM zone 4N"
+  }
+}

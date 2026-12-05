@@ -19,8 +19,9 @@ canopy map with the evidence behind every pixel. Settings and reasons are in `co
    - Check the ground: where ground density is below `method.min_ground_per_m2` across 10 m cells,
      flag the cells (`flag_sparse_ground`). Under dense forest or on steep slopes HAG is less
      reliable, and C6 checks those strata.
-   - For 2013 tiles, use the same steps on that delivery's ground class (project class codes from
-     the Phase A checkpoint). Classes 2 and 8 count as ground if C4 shows 8 is model-key ground.
+   - For 2013 tiles, use the same steps on that delivery's ground classes. Its LAS 1.2 project codes
+     17 and 18 behave as overlap copies of classes 1 and 2 (measured: class 18 sits at ground level,
+     class 17 above it), so ground is classes 2 and 18 (`config/canopy.yaml` `epochs`).
 
 3. **Canopy height model (CHM)** at `method.cell_m` (0.5 m), built from first returns.
    - Primary: highest point in each cell, with empty cells filled by a 3 × 3 max then linear

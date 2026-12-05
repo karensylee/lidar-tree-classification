@@ -46,9 +46,17 @@ data:
   references:
     hawaii_canopy_viewer: https://www.fs.usda.gov/r05/state-tribal-forestry/hawaiis-urban-tree-canopy
 
+epochs:
+  "2023": {ept: HI_NOAAMauiOahu_2_B20, native_epsg: 6634, ground: [2], exclude: [7, 18]}
+  "2013": {ept: USGS_LPC_HI_Oahu_2012_LAS_2015, native_epsg: 6333, ground: [2, 18], exclude: [7]}
+  # 2013 is NAD83(2011); its coordinates are used as NAD83(PA11) after the C4 offset check.
+  # 2013 classes 17 and 18 (LAS 1.2, project-defined) behave as overlap copies of 1 and 2: in a 250 m
+  # Kaimuki test, class 18 HAG p5-p95 = -0.11 to 0.84 m (ground), class 17 p50 = 8 m (non-ground),
+  # and flight line 1015 occurs only in 17/18. So 18 counts as ground and 17 is kept.
+
 method:
-  exclude_classes: [7, 18]
-  cell_m: 0.5
+  cell_m: 0.5                        # 2023; the 2013 bridge runs at 1.0 m (1.6 pulses/m2)
+  cell_m_2013: 1.0
   chm: highest                       # highest | pitfree
   max_hag_m: 60
   min_ground_per_m2: 0.25            # 10 m cells below this get flag_sparse_ground
@@ -56,7 +64,8 @@ method:
   h_min: null                        # set at Checkpoint C-G; null blocks C5
   ndvi_min: 0.20                     # starting value; tuned in C4
   multi_min: 0.30                    # share of multi-return pulses in 1 m neighbourhood
-  scatter_min: 0.05                  # lambda3 / lambda1 of points above h_min in 1 m column
+  spread_min: 1.0                    # m; max within-cell vertical spread of returns >= 1 m HAG, 3x3 cells.
+                                     # Roofs stay under it (a 60 deg roof spans 0.87 m in a 0.5 m cell)
   above_roof_m: 1.0
   roof_min_m2: 10
   roof_single_return_min: 0.95
@@ -71,7 +80,27 @@ pilot:
   strata: [dense_core, older_residential, newer_residential, valley_forest, dry_leeward_shrub,
            mangrove_wetland, industrial_airport, rail_corridor, large_park, steep_slope]
   points_per_block: 50
-  thin_to_pulse_density: 1.6         # measured 2013 pulse density (Phase A pilot)
+  # Block centres fixed before any results were seen; snapped to the 500 m grid (EPSG:6634).
+  blocks:
+    - {name: kakaako, stratum: dense_core, lon: -157.858, lat: 21.296}
+    - {name: moiliili_mccully, stratum: dense_core, lon: -157.829, lat: 21.291}
+    - {name: kaimuki, stratum: older_residential, lon: -157.800, lat: 21.281}
+    - {name: pearl_city_heights, stratum: older_residential, lon: -157.960, lat: 21.405}
+    - {name: hoopili, stratum: newer_residential, lon: -158.035, lat: 21.345}
+    - {name: ewa_gentry, stratum: newer_residential, lon: -158.030, lat: 21.320}
+    - {name: manoa_upper, stratum: valley_forest, lon: -157.807, lat: 21.318}
+    - {name: kalihi_valley, stratum: valley_forest, lon: -157.850, lat: 21.365}
+    - {name: makakilo, stratum: dry_leeward_shrub, lon: -158.085, lat: 21.355}
+    - {name: diamond_head, stratum: dry_leeward_shrub, lon: -157.806, lat: 21.262}
+    - {name: waiawa_mangrove, stratum: mangrove_wetland, lon: -157.965, lat: 21.392}
+    - {name: heeia, stratum: mangrove_wetland, lon: -157.808, lat: 21.433}
+    - {name: mapunapuna, stratum: industrial_airport, lon: -157.905, lat: 21.338}
+    - {name: waipahu_guideway, stratum: rail_corridor, lon: -158.005, lat: 21.389}
+    - {name: kapiolani_park, stratum: large_park, lon: -157.820, lat: 21.268}
+    - {name: palolo_slopes, stratum: steep_slope, lon: -157.785, lat: 21.300}
+  min_fraction_in_S13: 0.5
+  sample_h: 3.0                      # map used to stratify the development points (not the final h_min)
+  thin_to: measured_2013             # thin 2023 to the 2013 first-return density measured in each block core
   labelled_2013_tile: null           # optional local path to a labelled 2013 LAS; not distributed
   seed: 7
 
