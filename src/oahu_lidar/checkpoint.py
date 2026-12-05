@@ -265,3 +265,17 @@ def gate_open(cfg):
     if not d.get("approved"):
         return False, f"{path} exists but approved is not true."
     return True, d
+
+
+def canopy_gate_open(config_path):
+    cfg_path = Path(config_path)
+    gate = yaml.safe_load(cfg_path.read_text())["gate"]
+    path = cfg_path.parent.parent / gate["decision_file"]
+    if not path.exists():
+        return False, f"{path} missing: complete Checkpoint C-G (prompts/canopy/C4) first."
+    d = yaml.safe_load(path.read_text()) or {}
+    if not d.get("approved"):
+        return False, f"{path} exists but approved is not true."
+    if d.get("h_min") is None:
+        return False, f"{path} is approved but h_min is not set."
+    return True, d

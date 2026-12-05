@@ -13,6 +13,21 @@ individual trees, and species or functional groups where labels allow).
 | [`config/oahu.yaml`](config/oahu.yaml), [`config/phase_b.yaml`](config/phase_b.yaml) | All settings, machine-readable |
 | [`notebooks/`](notebooks/) | Colab notebooks for Phase A |
 
+## Second goal: Honolulu tree canopy update
+
+[`CANOPY_GOAL.md`](CANOPY_GOAL.md) and modules [`prompts/canopy/C1`](prompts/canopy/C1_baseline.md)
+to [`C9`](prompts/canopy/C9_report.md) set out a workflow to update the City's tree canopy assessments
+(UVM 2010: 20% of the urban zone; 2013: 19%, and 23% of the whole study area) using the 2023 QL1 lidar
+and 2021-2023 NAIP imagery.
+
+- **Comparable:** the update uses the same extents and denominators as the 2010 and 2013
+  assessments.
+- **Bridged:** the method is rerun on the 2013 lidar, so method change is separated from real change.
+- **Accuracy-assessed:** results come with area-adjusted 95% confidence intervals.
+- **Checkpoint:** a hard stop (C-G, `python -m oahu_lidar.cli canopy-gate`) comes before the
+  island-wide run.
+- **Settings:** [`config/canopy.yaml`](config/canopy.yaml).
+
 ## Workflow
 
 ```
@@ -34,9 +49,8 @@ The project names say 2020 and 2012; the flights were in 2023 and 2013.
 ## Run Phase A in Colab
 
 1. Open `notebooks/01_discover_acquire.ipynb` in Colab (File > Open notebook > GitHub). Runtime: CPU, High-RAM.
-2. This repository is private: add a GitHub token with read access as Colab secret `GH_TOKEN`.
-3. Run all cells, then `notebooks/02_checkpoint.ipynb`. Review `reports/checkpoint/CHECKPOINT.md`.
-4. Copy `config/decision.template.yaml` to `config/decision.yaml`, fill it in, set `approved: true`, commit.
+2. Run all cells, then `notebooks/02_checkpoint.ipynb`. Review `reports/checkpoint/CHECKPOINT.md`.
+3. Copy `config/decision.template.yaml` to `config/decision.yaml`, fill it in, set `approved: true`, commit.
 
 Or from any shell:
 
@@ -76,13 +90,14 @@ A small end-to-end test on 2026-12-04 already showed what the checkpoint will ne
 ## Repository layout
 
 ```
-GOAL_PROMPT.md            master prompt
-prompts/                  module prompts M0-M8
-config/                   oahu.yaml (Phase A), phase_b.yaml, decision.template.yaml
+GOAL_PROMPT.md            master prompt (lidar classification)
+CANOPY_GOAL.md            master prompt (Honolulu canopy update)
+prompts/                  module prompts M0-M8; prompts/canopy/ C1-C9
+config/                   oahu.yaml, phase_b.yaml, canopy.yaml, decision templates
 src/oahu_lidar/           discover, acquire, qc, checkpoint, cli, config (manifests)
 notebooks/                01_discover_acquire, 02_checkpoint
 docs/                     TECHNIQUES.md, LABELED_DATA.md
-reports/templates/        FINAL_REPORT_TEMPLATE.md
+reports/templates/        FINAL_REPORT_TEMPLATE.md, CANOPY_REPORT_TEMPLATE.md
 tests/                    unit tests (pytest)
 ```
 

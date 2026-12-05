@@ -14,6 +14,7 @@ def test_gps_to_dates_adjusted_and_week():
     assert qc.gps_to_dates(t, "STANDARD") == ["2023-01-14", "2023-01-15"]
     assert qc.gps_to_dates(t, "WEEK_TIME") == ["2023-01-14", "2023-01-15"]   # value range overrides flag
     assert qc.gps_to_dates(np.array([1000.0, 2000.0]), "WEEK_TIME") == []
+    assert qc.gps_to_dates(np.zeros(5), "STANDARD") == []
 
 
 def test_class_label_versions():
@@ -53,3 +54,16 @@ def test_tile_stats(synthetic_tile):
     assert row["dates"] == '["2023-01-14"]'
     assert row["ground_void_frac"] == pytest.approx(0.0)
     assert len(first_d) > 0 and len(chm) > 0
+
+
+def test_canopy_gate(tmp_path):
+    from oahu_lidar.checkpoint import canopy_gate_open
+    (tmp_path / "config").mkdir()
+    cfg = tmp_path / "config" / "canopy.yaml"
+    cfg.write_text("gate:\n  decision_file: config/canopy_decision.yaml\n")
+    assert not canopy_gate_open(cfg)[0]
+    dec = tmp_path / "config" / "canopy_decision.yaml"
+    dec.write_text("approved: true\nh_min: null\n")
+    assert not canopy_gate_open(cfg)[0]
+    dec.write_text("approved: true\nh_min: 3.0\n")
+    assert canopy_gate_open(cfg)[0]

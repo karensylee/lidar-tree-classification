@@ -1,0 +1,103 @@
+# Honolulu tree canopy update (CANOPY_GOAL.md). Lidar sources and EPT settings come from config/oahu.yaml.
+
+storage:
+  subdir: canopy                     # under OAHU_LIDAR_ROOT
+
+crs:
+  work: EPSG:6634                    # NAD83(PA11) / UTM 4N, as the 2023 lidar
+
+baseline:
+  hub: https://services.arcgis.com/tNJpAOha4mODLkXz/arcgis/rest/services
+  layers_2010:
+    existing: ExistingTree_Canopy/FeatureServer/0
+    possible: Possible_Tree_Canopy2010/FeatureServer/0
+    impervious: Impervious_Surfaces_2010/FeatureServer/0
+  layers_2013:
+    parcels: Parcels_with_TC_ID/FeatureServer/0          # 127,234 polygons, EPSG:26904
+    canopy_table: Tree_Canopy_Metrics_Table/FeatureServer/0   # 127,216 rows
+    landcover_table: Landcover_MetricsTaxP/FeatureServer/0    # 127,216 rows
+  join_key: TC_ID
+  reported:                          # from the UVM reports; acres, percent of land
+    y2010_urban: {canopy_ac: 15274, pct: 20}
+    y2013_study: {canopy_ac: 31168, pct: 23}
+    y2013_urban: {canopy_ac: 15239, pct: 19}
+  urban_zone_layer: Zoning_Reg/FeatureServer/5             # State Land Use Districts; class "Urban"
+  urban_area_tolerance: 0.03         # C1 acceptance test on reconstructed U13 land area
+  row_fill_m: 40                     # max gap filled when dissolving parcels into S13
+
+data:
+  lidar_2023: HI_NOAAMauiOahu_2_B20
+  lidar_2013: HI_Oahu_2012
+  tile_buffer_m: 20                  # enough for 3x3 filters and crown-edge context; clipped after
+  naip:
+    base: https://coast.noaa.gov/htdata/raster7/imagery/HI_NAIP_2021_9668
+    vrt: HI_NAIP_2021_EPSG-26904.vrt
+    stac: https://coastalimagery.blob.core.windows.net/digitalcoast/HI_NAIP_2021_9668/stac/catalog.json
+    bands: [red, green, blue, nir]
+    max_offset_rmse_m: 1.0
+  buildings: Structures_Facilities/FeatureServer/0           # CCH Building Footprints, 239,588
+  reporting:
+    council_districts: AdministrativePolitical/FeatureServer/1
+    zoning: Zoning/FeatureServer
+    state_land_use: Zoning_Reg/FeatureServer/5
+    parcels_2020: Cadastral_2020/FeatureServer/1
+    census_tracts_2020: Cultural_Demographic/FeatureServer/5
+    census_block_groups_2020: Cultural_Demographic/FeatureServer/4
+  references:
+    hawaii_canopy_viewer: https://www.fs.usda.gov/r05/state-tribal-forestry/hawaiis-urban-tree-canopy
+
+method:
+  exclude_classes: [7, 18]
+  cell_m: 0.5
+  chm: highest                       # highest | pitfree
+  max_hag_m: 60
+  min_ground_per_m2: 0.25            # 10 m cells below this get flag_sparse_ground
+  h_candidates: [2.0, 2.5, 3.0, 4.0, 5.0]
+  h_min: null                        # set at Checkpoint C-G; null blocks C5
+  ndvi_min: 0.20                     # starting value; tuned in C4
+  multi_min: 0.30                    # share of multi-return pulses in 1 m neighbourhood
+  scatter_min: 0.05                  # lambda3 / lambda1 of points above h_min in 1 m column
+  above_roof_m: 1.0
+  roof_min_m2: 10
+  roof_single_return_min: 0.95
+  min_patch_m2: 2.0
+  keep_small_if_taller_m: 5.0
+  fill_hole_m2: 2.0
+  classifier: rules                  # rules | lightgbm (decided at C-G)
+
+pilot:
+  block_m: 1000
+  n_blocks: 16
+  strata: [dense_core, older_residential, newer_residential, valley_forest, dry_leeward_shrub,
+           mangrove_wetland, industrial_airport, rail_corridor, large_park, steep_slope]
+  points_per_block: 50
+  thin_to_pulse_density: 1.6         # measured 2013 pulse density (Phase A pilot)
+  labelled_2013_tile: null           # optional local path to a labelled 2013 LAS; not distributed
+  seed: 7
+
+production:
+  workers: 6
+  sessions: 1
+  retries: 4
+  order: [S13, OAHU]
+
+accuracy:
+  n_total: 2400
+  domains: {U13: 1200, S13_rest: 600, OAHU_rest: 600}
+  n_min_stratum: 100
+  edge_buffer_m: {noncanopy: 2.0, canopy: 1.0}
+  interpreters: 2
+  seed: 20260101                     # fixed before the sample is drawn; do not change after
+  ci: 0.95
+
+change:
+  mmu_m2: 10
+  growth_buffer_m: 3
+  size_classes_ac: [0.25, 5, 10]     # small, medium, large, very large (2013 report)
+
+landcover:
+  enabled: false                     # C8, decided at C-G
+  ndvi_veg: 0.20
+
+gate:
+  decision_file: config/canopy_decision.yaml

@@ -19,6 +19,9 @@ def gps_to_dates(gps_time, time_type):
     if len(gps_time) == 0:
         return []
     t = np.asarray(gps_time, np.float64)
+    t = t[t > 0]
+    if len(t) == 0:
+        return []
     if t.max() > 1e9:
         secs = t
     elif time_type == "STANDARD" or t.max() > 604800 * 1.01:

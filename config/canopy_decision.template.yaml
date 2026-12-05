@@ -1,0 +1,24 @@
+# Checkpoint C-G decision. Copy to config/canopy_decision.yaml, fill in from
+# reports/canopy_checkpoint/CHECKPOINT.md, and set approved: true. C5 refuses to run until then.
+
+approved: false
+decided_by: ""
+date: ""                        # YYYY-MM-DD
+
+h_min: null                     # metres; primary canopy threshold
+h_cmp: null                     # comparability threshold from the 2013 bridge, if different
+classifier: rules               # rules | lightgbm
+extents: [S13]                  # S13 and/or OAHU
+landcover_possible: false       # run C8
+send_data_request: false        # C1 draft to DPP / Kaulunani / UVM SAL
+boundaries: reconstructed       # reconstructed | original (if received)
+
+checkpoint_evidence:
+  pilot_canopy_users_acc: null
+  pilot_canopy_producers_acc: null
+  bridge_bias_at_h_min_pct_points: null
+  density_effect_pct_points: null
+  est_hours_S13: null
+  est_hours_OAHU: null
+
+notes: ""

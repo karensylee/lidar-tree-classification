@@ -1,4 +1,4 @@
-"""python -m oahu_lidar.cli {discover,acquire,inventory,ept,qc,checkpoint,phase-a,gate} [--config PATH]"""
+"""python -m oahu_lidar.cli {discover,acquire,inventory,ept,qc,checkpoint,phase-a,gate,canopy-gate} [--config PATH]"""
 import argparse
 import json
 import logging
@@ -11,10 +11,14 @@ from . import acquire, checkpoint, config, discover, qc
 
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="oahu_lidar")
-    ap.add_argument("step", choices=["discover", "acquire", "inventory", "ept", "qc", "checkpoint", "phase-a", "gate"])
+    ap.add_argument("step", choices=["discover", "acquire", "inventory", "ept", "qc", "checkpoint", "phase-a", "gate", "canopy-gate"])
     ap.add_argument("--config", default="config/oahu.yaml")
     ap.add_argument("--workers", type=int, default=None, help="processes for qc")
     args = ap.parse_args(argv)
+    if args.step == "canopy-gate":
+        ok, info = checkpoint.canopy_gate_open(args.config if args.config != "config/oahu.yaml" else "config/canopy.yaml")
+        print(info if ok else f"CANOPY GATE CLOSED: {info}")
+        return 0 if ok else 2
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
     cfg = config.load(args.config)
     meta = cfg["_paths"]["meta"]
