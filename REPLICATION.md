@@ -72,13 +72,22 @@ The pipeline treats 2 and 18 as ground and keeps 17 (`config/canopy.yaml` `epoch
 
 | Step | Command | Runtime (16-core WSL2, 23 GB RAM) | Outputs |
 |---|---|---|---|
-| C1 baseline | `python -m oahu_lidar.canopy.cli baseline` | about 35 min, mostly the parcel union | `canopy/baseline/`, `canopy/boundaries/`, `reports/canopy/figures/c1_baseline_map.png` |
+| C1 baseline | `python -m oahu_lidar.canopy.cli baseline` | about 35 min the first time (parcel union), then cached | `canopy/baseline/`, `canopy/boundaries/`, `reports/canopy/figures/c1_baseline_map.png` |
 | C2 inputs | `python -m oahu_lidar.canopy.cli data` | a few minutes | `canopy/masks/buildings_cch.parquet`, `canopy/inputs/` |
-| C4 pilot | `python -m oahu_lidar.canopy.cli pilot` | see `canopy/pilot/results.json` `timing_s` | `canopy/pilot/<block>/` rasters, figures, parcels, interpretation chips |
+| C4 pilot | `python -m oahu_lidar.canopy.cli pilot` | about 45 min for 16 blocks (100-230 s each) | `canopy/pilot/<block>/` rasters, figures, parcels, interpretation chips |
+| C4 tables | `python -m oahu_lidar.canopy.cli checkpoint` | under 1 min | `reports/canopy_checkpoint/TABLES.md`, CSV, figures; `canopy/pilot/chips_all/` |
+| C4 labels | open `tools/label_points.html` in a browser, pick `canopy/pilot/chips_all/`, label, export | people | `reports/canopy_checkpoint/labels/labels_<initials>.csv` |
 | Gate | `python -m oahu_lidar.canopy.cli gate` | instant | exit 0 only after `config/canopy_decision.yaml` is approved |
 
 Steps are resumable: rerunning skips finished pilot blocks and existing downloads (`--refresh`
 forces a new download).
+
+- **Point cache.** `pilot.cache_points: true` keeps the fetched EPT points as `.npz` in
+  `canopy/cache/`, about 1.7 GB per block for 2023 and 0.1 GB for 2013 (about 28 GB for 16 blocks).
+  Delete it freely; it is rebuilt from AWS.
+- **Viewer comparison.** The `checkpoint` step also reads the Hawaiʻi Tree Canopy Viewer's cached
+  tiles (zoom 17, about 1.1 m) for each block (`src/oahu_lidar/canopy/viewer.py`). No raster
+  download is offered for that layer.
 
 ## 4. Decisions a replicator must take or copy
 

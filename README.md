@@ -27,6 +27,19 @@ and 2021-2023 NAIP imagery.
 - **Checkpoint:** a hard stop (C-G, `python -m oahu_lidar.cli canopy-gate`) comes before the
   island-wide run.
 - **Settings:** [`config/canopy.yaml`](config/canopy.yaml).
+- **Reproduce:** [`REPLICATION.md`](REPLICATION.md).
+
+**Status (2026-12-05): stopped at Checkpoint C-G.**
+- **C1 baseline:** [`reports/canopy/BASELINE.md`](reports/canopy/BASELINE.md).
+  - The urban zone is confirmed as the State Land Use Urban district.
+  - The hub's 2013 parcel `TC_ID` join is broken; fixed by joining to the 2010 geometry with area
+    checks.
+- **C4 pilot (16 blocks):** [`reports/canopy_checkpoint/CHECKPOINT.md`](reports/canopy_checkpoint/CHECKPOINT.md).
+  - On 7,015 bridge parcels, UVM 2013 maps 14.8% canopy. Our 2013 lidar method maps 10.1% and the
+    Hawaiʻi Tree Canopy Viewer 9.6%.
+  - With the method held constant, canopy on these parcels changed by only about −0.3 to +0.2
+    percentage points from 2013 to 2023.
+  - Waiting for the pilot point labels and the decision file.
 
 ## Workflow
 

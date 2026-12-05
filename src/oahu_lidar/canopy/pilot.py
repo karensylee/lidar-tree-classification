@@ -46,10 +46,21 @@ def _ept_info(sess, cfg, epoch):
     return base, _get(sess, f"{base}/ept.json", 60).json()
 
 
-def fetch_points(sess, cfg, epoch, bounds):
+def fetch_points(sess, cfg, epoch, bounds, cache_key=None):
+    """EPT points for bounds; cached as .npz under canopy/cache when cache_key is given (public data)."""
+    path = cfg["_paths"]["root"] / "cache" / f"{epoch}_{cache_key}.npz" if cache_key else None
+    if path is not None and path.exists():
+        with np.load(path) as z:
+            return {k: z[k] for k in z.files}
     base, info = _ept_info(sess, cfg, epoch)
     cols, _ = ept_points(sess, base, info, bounds, WORK_EPSG, timeout=120, node_workers=16)
-    return {k: cols[k] for k in DIMS if k in cols}
+    pts = {k: cols[k] for k in DIMS if k in cols}
+    if path is not None:
+        path.parent.mkdir(exist_ok=True)
+        tmp = path.with_name(path.stem + ".part.npz")
+        np.savez(tmp, **pts)
+        tmp.rename(path)
+    return pts
 
 
 def _write(path, arr, grid, dtype, nodata=None):
@@ -99,11 +110,35 @@ def xcorr_shift(a, b, cell, max_shift_m=6.0):
     return {"dx_m": float(-dx_cells * cell), "dy_m": float(dy_cells * cell), "peak_r": float(sub.max())}
 
 
+def _nir(rgbn):
+    nir = rgbn[3].astype(float)
+    nir[(rgbn == 0).all(0)] = np.nan
+    return nir
+
+
+def coregister_naip(rgbn, intensity, grid, core, apply=True, min_r=0.3, max_shift_m=2.0):
+    """Measure the NAIP offset against lidar intensity (both near-infrared) and shift NAIP onto the lidar."""
+    rs, cs = grid.window(core)
+    before = xcorr_shift(intensity[rs, cs], _nir(rgbn)[rs, cs], grid.cell)
+    if not apply or before is None:
+        return before, rgbn, None
+    if before["peak_r"] < min_r or max(abs(before["dx_m"]), abs(before["dy_m"])) > max_shift_m:
+        before["applied"] = False
+        before["reason"] = f"peak_r < {min_r} or shift > {max_shift_m} m: unreliable, NAIP left as published"
+        return before, rgbn, None
+    before["applied"] = True
+    shift = (before["dy_m"] / grid.cell, -before["dx_m"] / grid.cell)
+    moved = np.stack([ndimage.shift(b.astype(np.float32), shift, order=1, cval=0) for b in rgbn])
+    moved = np.clip(np.round(moved), 0, 255).astype(np.uint8)
+    after = xcorr_shift(intensity[rs, cs], _nir(moved)[rs, cs], grid.cell)
+    return before, moved, after
+
+
 def _variants(cfg):
     m = cfg["method"]
     return {
         "A_2023_full": {"epoch": "2023", "cell": m["cell_m"], "ndvi": True, "thin": False},
-        "D_2023_struct_1m": {"epoch": "2023", "cell": m["cell_m_2013"], "ndvi": False, "thin": False},
+        "D_2023_height_1m": {"epoch": "2023", "cell": m["cell_m_2013"], "ndvi": False, "thin": False},
         "B_2023_thinned_1m": {"epoch": "2023", "cell": m["cell_m_2013"], "ndvi": False, "thin": True},
         "C_2013_1m": {"epoch": "2013", "cell": m["cell_m_2013"], "ndvi": False, "thin": False},
     }
@@ -120,7 +155,7 @@ def run_block(cfg, sess, blk, bldg, land, naip_idx, outdir):
     pts = {}
     for epoch in ("2023", "2013"):
         t0 = time.time()
-        pts[epoch] = fetch_points(sess, cfg, epoch, bounds)
+        pts[epoch] = fetch_points(sess, cfg, epoch, bounds, blk["name"] if cfg["pilot"].get("cache_points") else None)
         res["timing_s"][f"fetch_{epoch}"] = time.time() - t0
         cls, cnt = np.unique(pts[epoch]["classification"], return_counts=True)
         inside = ((pts[epoch]["x"] >= core[0]) & (pts[epoch]["x"] < core[2]) & (pts[epoch]["y"] >= core[1])
@@ -140,22 +175,32 @@ def run_block(cfg, sess, blk, bldg, land, naip_idx, outdir):
         grid = method.Grid.from_bounds(bounds, v["cell"])
         p = thinned if v["thin"] else pts[v["epoch"]]
         ep = cfg["epochs"][v["epoch"]]
-        s = method.surfaces(grid, p, m, ep["ground"], ep["exclude"])
-        nd = None
+        s = method.surfaces(grid, p, m, ep["ground"], ep["exclude"], h_list)
+        nd, dark = None, None
         if v["ndvi"]:
             rgbn = data.naip_window(cfg, grid)
+            inten = _intensity(grid, p)
+            res["naip_vs_lidar_shift"], rgbn, res["naip_residual_shift"] = coregister_naip(
+                rgbn, inten, grid, core, m.get("naip_coregister", True), m["naip_coreg_min_r"],
+                m["naip_coreg_max_shift_m"])
             nd = method.ndvi(rgbn)
+            dark = method.dark_mask(rgbn, m["dark_rgb_max"])
             outs["rgbn"] = (rgbn, grid)
-            outs["intensity"] = (_intensity(grid, p), grid)
         roof = data.rasterize_mask(bldg.geometry.values, grid)
-        masks, ev = method.canopy_masks(s, m, h_list, grid.cell, nd, roof)
+        mv = dict(m)
+        if nd is not None and m["ndvi_min"] == "auto":
+            mv["ndvi_min"], res["ndvi_calibration"] = method.calibrate_ndvi(s, nd, roof, m, grid.window(core))
+            res["ndvi_calibration"]["threshold"] = mv["ndvi_min"]
+        masks, ev = method.canopy_masks(s, mv, h_list, grid.cell, nd, roof, dark,
+                                        evidence="ndvi+structure" if v["ndvi"] else "height")
         packed = method.pack(masks, h_list)
         landm = data.rasterize_mask([land], grid)
         water = s["water_return"] & ~masks[h_list[0]]
-        land_ok = landm & ~water
+        land_ok = landm & ~water & s["has_data"]
         c = lambda a: _core(grid, core, a)
         lc = c(land_ok)
         stats = {"land_m2": float(lc.sum() * grid.cell ** 2),
+                 "data_coverage_of_land": float(c(land_ok).sum() / max(c(landm & ~water).sum(), 1)),
                  "canopy_pct": {str(h): float(100 * (c(masks[h]) & lc).sum() / max(lc.sum(), 1)) for h in h_list},
                  "evidence_share": {k: float(((c(ev) >> b) & 1).mean()) for b, k in method.EVIDENCE_BITS.items()},
                  "n_points": s["n_points"], "n_above_max_hag": s["n_above_max_hag"]}
@@ -168,14 +213,7 @@ def run_block(cfg, sess, blk, bldg, land, naip_idx, outdir):
         outs[name] = {"grid": grid, "s": s, "masks": masks, "land": land_ok, "ndvi": nd}
         res["timing_s"][name] = time.time() - t0
 
-    # NAIP vs lidar intensity, 2023 vs 2013 offsets
-    rgbn, g = outs["rgbn"]
-    inten, _ = outs["intensity"]
-    nir = rgbn[3].astype(float)
-    nir[(rgbn == 0).all(0)] = np.nan
-    rs, cs = g.window(core)
-    res["naip_vs_lidar_shift"] = xcorr_shift(inten[rs, cs], nir[rs, cs], g.cell)
-    d, cc = outs["D_2023_struct_1m"], outs["C_2013_1m"]
+    d, cc = outs["D_2023_height_1m"], outs["C_2013_1m"]
     rs, cs = d["grid"].window(core)
     res["epoch_shift_2013_vs_2023"] = xcorr_shift(d["s"]["chm"][rs, cs], cc["s"]["chm"][rs, cs], d["grid"].cell)
     dsm23 = (d["s"]["dtm"] + d["s"]["chm"])[rs, cs]
@@ -342,10 +380,10 @@ def run(cfg):
 
 
 VARIANT_NOTES = {
-    "A_2023_full": "2023, 0.5 m, NAIP NDVI + lidar structure (the production method)",
-    "D_2023_struct_1m": "2023, 1 m, lidar structure only",
-    "B_2023_thinned_1m": "2023 thinned to the 2013 pulse density, 1 m, structure only",
-    "C_2013_1m": "2013 lidar, 1 m, structure only",
+    "A_2023_full": "2023, 0.5 m, calibrated NAIP NDVI + lidar structure (the production method)",
+    "D_2023_height_1m": "2023, 1 m, lidar height + cover only",
+    "B_2023_thinned_1m": "2023 thinned to the 2013 pulse density, 1 m, height + cover only",
+    "C_2013_1m": "2013 lidar, 1 m, height + cover only",
 }
 
 
@@ -363,21 +401,32 @@ def analyse(cfg):
     out = {"blocks": [], "bridge": {}, "effects": {}}
     for r in results:
         row = {"block": r["block"], "stratum": r["stratum"], "frac_in_S13": r.get("frac_in_S13"),
+               "ndvi_th": (r.get("ndvi_calibration") or {}).get("threshold"),
                "pulse_2023": r["points_2023"]["pulse_density_core"], "pulse_2013": r["points_2013"]["pulse_density_core"],
                "naip_dx": (r["naip_vs_lidar_shift"] or {}).get("dx_m"), "naip_dy": (r["naip_vs_lidar_shift"] or {}).get("dy_m"),
                "naip_r": (r["naip_vs_lidar_shift"] or {}).get("peak_r"),
                "e13_dx": (r["epoch_shift_2013_vs_2023"] or {}).get("dx_m"),
                "e13_dy": (r["epoch_shift_2013_vs_2023"] or {}).get("dy_m"),
                "e13_dz_ground": r["epoch_dz_open_ground_m"]["median"], "naip_dates": ", ".join(r["naip_dates"]),
-               "seconds": r["timing_s"]["total"]}
+               "seconds": r["timing_s"]["total"],
+               "naip_shift_applied": (r["naip_vs_lidar_shift"] or {}).get("applied"),
+               "cov_2013": r["variants"]["C_2013_1m"].get("data_coverage_of_land")}
         for v, st in r["variants"].items():
             for h in h_list:
                 row[f"{v}_h{h}"] = st["canopy_pct"][str(h)]
         out["blocks"].append(row)
     blocks = pd.DataFrame(out["blocks"])
+    if (pdir / "viewer_blocks.csv").exists():
+        blocks = blocks.merge(pd.read_csv(pdir / "viewer_blocks.csv"), on="block", how="left")
     blocks.to_csv(pdir / "blocks_summary.csv", index=False)
 
     p = parcels[parcels["uvm_land_m2"] > 0].copy()
+    vfile = pdir / "viewer_parcels.parquet"
+    if vfile.exists():
+        p = p.merge(pd.read_parquet(vfile), on="TC_ID", how="left")
+    cov = p["C_2013_1m_land_m2"] / p["D_2023_height_1m_land_m2"].where(p["D_2023_height_1m_land_m2"] > 0)
+    out["bridge"]["parcels_dropped_2013_coverage"] = int((cov < 0.95).sum() + cov.isna().sum())
+    p = p[cov >= 0.95]
     p["uvm_pct"] = 100 * p["uvm_canopy_m2"] / p["uvm_land_m2"]
     uvm_total = _agg(p, "uvm_canopy_m2", "uvm_land_m2")
     out["bridge"]["parcels"] = int(len(p))
@@ -394,16 +443,24 @@ def analyse(cfg):
                          "parcel_mae_pp": float(np.mean(np.abs(pct - p.loc[ok, "uvm_pct"]))),
                          "parcel_r": float(np.corrcoef(pct, p.loc[ok, "uvm_pct"])[0, 1]) if ok.sum() > 2 else np.nan,
                          "n": int(ok.sum())})
+    if "V_viewer_m2" in p:
+        ok = p["V_viewer_land_m2"] > 0
+        pct = 100 * p.loc[ok, "V_viewer_m2"] / p.loc[ok, "V_viewer_land_m2"]
+        rows.append({"variant": "V_viewer_2020", "h": np.nan, "pct_area_weighted": _agg(p[ok], "V_viewer_m2", "V_viewer_land_m2"),
+                     "bias_vs_uvm_pp": _agg(p[ok], "V_viewer_m2", "V_viewer_land_m2") - _agg(p[ok], "uvm_canopy_m2", "uvm_land_m2"),
+                     "parcel_mae_pp": float(np.mean(np.abs(pct - p.loc[ok, "uvm_pct"]))),
+                     "parcel_r": float(np.corrcoef(pct, p.loc[ok, "uvm_pct"])[0, 1]), "n": int(ok.sum())})
     bridge = pd.DataFrame(rows)
     bridge.to_csv(pdir / "bridge_by_threshold.csv", index=False)
     c = bridge[bridge["variant"] == "C_2013_1m"]
+    bridge_lidar = bridge[bridge["variant"] != "V_viewer_2020"]
     best = c.loc[c["bias_vs_uvm_pp"].abs().idxmin()]
     out["bridge"]["h_cmp"] = float(best["h"])
     out["bridge"]["h_cmp_bias_pp"] = float(best["bias_vs_uvm_pp"])
-    piv = bridge.pivot(index="h", columns="variant", values="pct_area_weighted")
+    piv = bridge_lidar.pivot(index="h", columns="variant", values="pct_area_weighted")
     out["effects"] = {
-        "evidence_route_A_minus_D_pp": (piv["A_2023_full"] - piv["D_2023_struct_1m"]).to_dict(),
-        "density_D_minus_B_pp": (piv["D_2023_struct_1m"] - piv["B_2023_thinned_1m"]).to_dict(),
+        "evidence_route_A_minus_D_pp": (piv["A_2023_full"] - piv["D_2023_height_1m"]).to_dict(),
+        "density_D_minus_B_pp": (piv["D_2023_height_1m"] - piv["B_2023_thinned_1m"]).to_dict(),
         "change_B_minus_C_pp": (piv["B_2023_thinned_1m"] - piv["C_2013_1m"]).to_dict(),
         "method_C_minus_UVM_pp": (piv["C_2013_1m"] - uvm_total).to_dict(),
     }
@@ -439,3 +496,150 @@ def _bridge_figures(cfg, p, bridge, uvm_total, h_cmp):
     fig.tight_layout()
     fig.savefig(figdir / "bridge_parcels_scatter.png", dpi=130)
     plt.close(fig)
+
+
+def _md(df, floatfmt="{:.1f}"):
+    cols = list(df.columns)
+    lines = ["| " + " | ".join(cols) + " |", "|" + "---|" * len(cols)]
+    for _, r in df.iterrows():
+        cells = [floatfmt.format(v) if isinstance(v, (float, np.floating)) and np.isfinite(v) else
+                 ("" if isinstance(v, (float, np.floating)) else str(v)) for v in r.values]
+        lines.append("| " + " | ".join(cells) + " |")
+    return "\n".join(lines)
+
+
+def checkpoint_tables(cfg):
+    """Write reports/canopy_checkpoint/TABLES.md and copy block figures; returns the analysis."""
+    import shutil
+    out, blocks, bridge = analyse(cfg)
+    rdir = cfg["_paths"]["report"].parent / "canopy_checkpoint"
+    (rdir / "figures" / "blocks").mkdir(parents=True, exist_ok=True)
+    for b in blocks["block"]:
+        src = cfg["_paths"]["pilot"] / b / "overview.png"
+        if src.exists():
+            shutil.copy(src, rdir / "figures" / "blocks" / f"{b}.png")
+    h_list = cfg["method"]["h_candidates"]
+    t1 = blocks[["block", "stratum", "frac_in_S13", "pulse_2023", "pulse_2013", "cov_2013", "naip_dates", "ndvi_th",
+                 "naip_dx", "naip_dy", "naip_shift_applied",
+                 "e13_dx", "e13_dy", "e13_dz_ground", "seconds"]]
+    cols = ["block", "stratum"] + [f"{v}_h{h}" for v in VARIANT_NOTES for h in (2.0, 3.0, 5.0)] + \
+        (["viewer_pct"] if "viewer_pct" in blocks else [])
+    t2 = blocks[cols].rename(columns=lambda c: c.replace("_2023_full", "").replace("_2023_height_1m", "")
+                             .replace("_2023_thinned_1m", "").replace("_2013_1m", ""))
+    text = ["# Checkpoint C-G tables (generated by `python -m oahu_lidar.canopy.cli checkpoint`)", "",
+            "## Blocks: data and registration", "",
+            "Pulse density is first returns per m² in the block core. NAIP dx/dy is the measured NAIP offset "
+            "before correction (m, + = NAIP east/north of lidar). e13 is 2013 relative to 2023 (m); dz is the "
+            "median 2023 minus 2013 ground height on open ground.", "", _md(t1, "{:.2f}"), "",
+            "## Canopy, % of land in each block core", "",
+            "Variants: " + "; ".join(f"**{k.split('_')[0]}** {v}" for k, v in VARIANT_NOTES.items()) +
+            "; **viewer_pct** Hawaiʻi Tree Canopy Viewer (EarthDefine, imagery to 2020, decoded from cached tiles).", "",
+            _md(t2), "",
+            "## Bridge to UVM 2013 on parcels fully inside pilot blocks", "",
+            f"{out['bridge']['parcels']:,} parcels, {out['bridge']['parcel_land_ac']:,.0f} ac of parcel land. "
+            f"UVM 2013 canopy on these parcels: **{out['bridge']['uvm2013_pct']:.1f}%**.", "",
+            _md(bridge.assign(h=bridge["h"].map(lambda v: f"{v:.1f}")), "{:.2f}"), "",
+            "## Effects (percentage points of land, area-weighted over the bridge parcels)", ""]
+    eff = pd.DataFrame(out["effects"]).reset_index().rename(columns={"index": "h"})
+    text += [_md(eff, "{:.2f}"), "",
+             f"Comparability threshold (2013 lidar closest to UVM): h_cmp = {out['bridge']['h_cmp']} m, "
+             f"bias {out['bridge']['h_cmp_bias_pp']:+.2f} pp.", ""]
+    (rdir / "TABLES.md").write_text("\n".join(text))
+    gather_chips(cfg)
+    (rdir / "bridge.json").write_text(json.dumps(out["bridge"] | {"effects": out["effects"]}, indent=2, default=str))
+    blocks.to_csv(rdir / "blocks_summary.csv", index=False)
+    bridge.to_csv(rdir / "bridge_by_threshold.csv", index=False)
+    return out
+
+
+def gather_chips(cfg):
+    """Copy every block's chips into one folder for tools/label_points.html."""
+    import shutil
+    dst = cfg["_paths"]["pilot"] / "chips_all"
+    dst.mkdir(exist_ok=True)
+    n = 0
+    for f in cfg["_paths"]["pilot"].glob("*/chips/*.png"):
+        shutil.copy(f, dst / f.name)
+        n += 1
+    return dst, n
+
+
+def map_values_at_points(cfg):
+    """Sample each pilot block's production canopy (all thresholds) at the interpretation points."""
+    pts = pd.read_csv(cfg["_paths"]["pilot"] / "points_with_strata.csv")
+    h_list = cfg["method"]["h_candidates"]
+    rows = []
+    for blk, grp in pts.groupby("block"):
+        with rasterio.open(cfg["_paths"]["pilot"] / blk / "A_2023_full_canopy.tif") as src:
+            vals = np.array([v[0] for v in src.sample(zip(grp["x"], grp["y"]))])
+        for (pid, v) in zip(grp["point_id"], vals):
+            rows.append({"point_id": pid, **{f"map_h{h}": int((v >> i) & 1) for i, h in enumerate(h_list)}})
+    return pd.DataFrame(rows)
+
+
+TREE_LABELS = {"tree", "palm"}
+HEIGHT_MIN = {"lt3m": 2.0, "3_5m": 3.0, "5_10m": 5.0, "gt10m": 10.0}  # unlabelled height counts as 3 m
+
+
+def pilot_accuracy(cfg, label_dir):
+    """Agreement of the 2023 production map with interpreter labels (development set, unweighted)."""
+    from pathlib import Path
+    labels = pd.concat([pd.read_csv(f) for f in sorted(Path(label_dir).glob("labels_*.csv"))], ignore_index=True)
+    pts = pd.read_csv(cfg["_paths"]["pilot"] / "points_with_strata.csv")
+    mv = map_values_at_points(cfg)
+    out = {"interpreters": sorted(labels["interpreter"].unique().tolist()), "n_labels": int(len(labels))}
+    if labels["interpreter"].nunique() > 1:
+        wide = labels.pivot_table(index="point_id", columns="interpreter", values="label", aggfunc="first").dropna()
+        a, b = wide.iloc[:, 0], wide.iloc[:, 1]
+        out["interpreter_agreement"] = {"n": int(len(wide)), "share": float((a == b).mean()),
+                                        "canopy_share": float((a.isin(TREE_LABELS) == b.isin(TREE_LABELS)).mean())}
+    final = labels[labels["label"] != "unsure"].drop_duplicates("point_id", keep="first")
+    df = final.merge(pts, on="point_id").merge(mv, on="point_id")
+    res = {}
+    for h in cfg["method"]["h_candidates"]:
+        hmin = df["tree_height_class"].map(HEIGHT_MIN).fillna(3.0)
+        ref = df["label"].isin(TREE_LABELS) & (hmin >= h)
+        mp = df[f"map_h{h}"] == 1
+        tp, fp, fn, tn = int((mp & ref).sum()), int((mp & ~ref).sum()), int((~mp & ref).sum()), int((~mp & ~ref).sum())
+        res[str(h)] = {"n": int(len(df)), "agreement": (tp + tn) / max(len(df), 1),
+                       "users_canopy": tp / max(tp + fp, 1), "producers_canopy": tp / max(tp + fn, 1),
+                       "tp": tp, "fp": fp, "fn": fn, "tn": tn}
+    out["by_threshold"] = res
+    h = cfg["pilot"]["sample_h"]
+    df["ref"] = df["label"].isin(TREE_LABELS)
+    df["map"] = df[f"map_h{h}"] == 1
+    out["errors_by_label"] = df[df["ref"] != df["map"]].groupby(["label", "map"]).size().rename("n").reset_index() \
+        .to_dict("records")
+    out["by_stratum"] = df.groupby("stratum_block").apply(lambda g: float((g["ref"] == g["map"]).mean())).to_dict()
+    return out
+
+
+def viewer_compare(cfg):
+    """Hawaiʻi Tree Canopy Viewer (imagery to 2020) on each block core and on the bridge parcels."""
+    from . import viewer
+    sess = _session()
+    blk = gpd.read_file(cfg["_paths"]["pilot"] / "blocks.gpkg")
+    p13 = gpd.read_parquet(cfg["_paths"]["baseline"] / "uvm2013_parcels.parquet").set_crs(WORK_EPSG, allow_override=True)
+    rows, prow = [], []
+    for _, b in blk.iterrows():
+        core = b.geometry.bounds
+        can, cov, tf = viewer.canopy_on_grid(core, 1.0, sess)
+        with rasterio.open(cfg["_paths"]["pilot"] / b["name"] / "D_2023_height_1m_land.tif") as src:
+            land = src.read(1).astype(bool)
+        ok = land & cov
+        rows.append({"block": b["name"], "viewer_pct": float(100 * can[ok].mean()) if ok.any() else np.nan,
+                     "viewer_coverage": float(cov[land].mean()) if land.any() else np.nan})
+        pp = p13[p13.within(b.geometry)]
+        if pp.empty:
+            continue
+        lab = rasterio.features.rasterize(zip(pp.geometry.values, range(1, len(pp) + 1)), out_shape=can.shape,
+                                          transform=tf, fill=0, dtype="int32")
+        n = len(pp) + 1
+        prow.append(pd.DataFrame({"TC_ID": pp["TC_ID"].values,
+                                  "V_viewer_land_m2": np.bincount(lab[ok], minlength=n)[1:].astype(float),
+                                  "V_viewer_m2": np.bincount(lab[ok & can], minlength=n)[1:].astype(float)}))
+    vb = pd.DataFrame(rows)
+    vb.to_csv(cfg["_paths"]["pilot"] / "viewer_blocks.csv", index=False)
+    vp = pd.concat(prow, ignore_index=True)
+    vp.to_parquet(cfg["_paths"]["pilot"] / "viewer_parcels.parquet")
+    return vb, vp

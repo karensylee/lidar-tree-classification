@@ -62,11 +62,21 @@ method:
   min_ground_per_m2: 0.25            # 10 m cells below this get flag_sparse_ground
   h_candidates: [2.0, 2.5, 3.0, 4.0, 5.0]
   h_min: null                        # set at Checkpoint C-G; null blocks C5
-  ndvi_min: 0.20                     # starting value; tuned in C4
+  ndvi_min: auto                     # per block/tile: Youden threshold between lidar-certain trees and roofs
+  ndvi_calibration: {bounds: [-0.15, 0.25], fallback: 0.0, min_cells: 400}
+  # Pilot evidence: with a fixed 0.20 only 41-47% of lidar-certain tree cells passed; Youden thresholds
+  # were -0.08 to 0.05 with 82-94% of tree cells and 1-3% of roof cells passing (8-bit NAIP, 2021-2023).
   multi_min: 0.30                    # share of multi-return pulses in 1 m neighbourhood
   spread_min: 1.0                    # m; max within-cell vertical spread of returns >= 1 m HAG, 3x3 cells.
                                      # Roofs stay under it (a 60 deg roof spans 0.87 m in a 0.5 m cell)
-  above_roof_m: 1.0
+  cover_min: 0.5                     # share of first returns >= h in the 3x3 neighbourhood (wires fail it)
+  roof_buffer_m: 1.0                 # footprints and lidar roofs grown by this; walls and eaves need both routes
+  dark_rgb_max: 45                   # NAIP mean RGB below this = deep shadow; structure route allowed there
+  thin_halfwidth_m: 1.0              # objects no wider than 2 m ...
+  thin_elongation: 4.0               # ... and longer than 4x a disc of that width are lines (wires, edges)
+  naip_coregister: true              # shift NAIP by the per-block offset measured against lidar intensity
+  naip_coreg_min_r: 0.3              # ... only if the correlation peak is at least this
+  naip_coreg_max_shift_m: 2.0        # ... and the shift is at most this (pilot: forest blocks gave false peaks)
   roof_min_m2: 10
   roof_single_return_min: 0.95
   min_patch_m2: 2.0
@@ -81,6 +91,9 @@ pilot:
            mangrove_wetland, industrial_airport, rail_corridor, large_park, steep_slope]
   points_per_block: 50
   # Block centres fixed before any results were seen; snapped to the 500 m grid (EPSG:6634).
+  # Four first-draft centres (upper Manoa, upper Kalihi, Heeia, Palolo) fell outside S13, which stops
+  # at the Ko'olau foothills; they were moved to the nearest S13 land of the same type before any block
+  # was processed.
   blocks:
     - {name: kakaako, stratum: dense_core, lon: -157.858, lat: 21.296}
     - {name: moiliili_mccully, stratum: dense_core, lon: -157.829, lat: 21.291}
@@ -88,21 +101,22 @@ pilot:
     - {name: pearl_city_heights, stratum: older_residential, lon: -157.960, lat: 21.405}
     - {name: hoopili, stratum: newer_residential, lon: -158.035, lat: 21.345}
     - {name: ewa_gentry, stratum: newer_residential, lon: -158.030, lat: 21.320}
-    - {name: manoa_upper, stratum: valley_forest, lon: -157.807, lat: 21.318}
-    - {name: kalihi_valley, stratum: valley_forest, lon: -157.850, lat: 21.365}
+    - {name: manoa_lower, stratum: valley_forest, lon: -157.8141, lat: 21.3062}
+    - {name: kalihi_valley, stratum: valley_forest, lon: -157.8716, lat: 21.3518}
     - {name: makakilo, stratum: dry_leeward_shrub, lon: -158.085, lat: 21.355}
     - {name: diamond_head, stratum: dry_leeward_shrub, lon: -157.806, lat: 21.262}
     - {name: waiawa_mangrove, stratum: mangrove_wetland, lon: -157.965, lat: 21.392}
-    - {name: heeia, stratum: mangrove_wetland, lon: -157.808, lat: 21.433}
+    - {name: kawainui_wetland, stratum: mangrove_wetland, lon: -157.7507, lat: 21.3961}
     - {name: mapunapuna, stratum: industrial_airport, lon: -157.905, lat: 21.338}
     - {name: waipahu_guideway, stratum: rail_corridor, lon: -158.005, lat: 21.389}
     - {name: kapiolani_park, stratum: large_park, lon: -157.820, lat: 21.268}
-    - {name: palolo_slopes, stratum: steep_slope, lon: -157.785, lat: 21.300}
+    - {name: palolo_slopes, stratum: steep_slope, lon: -157.7853, lat: 21.2925}
   min_fraction_in_S13: 0.5
   sample_h: 3.0                      # map used to stratify the development points (not the final h_min)
   thin_to: measured_2013             # thin 2023 to the 2013 first-return density measured in each block core
   labelled_2013_tile: null           # optional local path to a labelled 2013 LAS; not distributed
   seed: 7
+  cache_points: true                 # keep fetched EPT points as .npz under canopy/cache (public data)
 
 production:
   workers: 6

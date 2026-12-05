@@ -106,8 +106,12 @@ def _ratio3(num, den):
         return np.where(d > 0, n / d, 0.0)
 
 
-def surfaces(grid, pts, mcfg, ground_classes, exclude):
-    """CHM and structural evidence rasters from a point dict (x, y, z, classification, returns, withheld)."""
+def surfaces(grid, pts, mcfg, ground_classes, exclude, h_list=()):
+    """CHM, first-return cover and structural evidence rasters from a point dict.
+
+    `cover[h]` is the share of first returns at or above h in each 3 x 3 cell neighbourhood. Requiring it
+    removes objects that a highest-point CHM keeps but that intercept few pulses, such as utility wires.
+    """
     cls = pts["classification"]
     valid = ~np.isin(cls, exclude)
     if "withheld" in pts:
@@ -134,8 +138,10 @@ def surfaces(grid, pts, mcfg, ground_classes, exclude):
     chm = np.where(empty & np.isfinite(filled), filled, chm)
     chm = np.clip(np.nan_to_num(chm, nan=0.0), 0, None)
 
-    multi = _ratio3(_reduce(grid, row[first], col[first], (nr[first] > 1).astype(float), "sum"),
-                    _reduce(grid, row[first], col[first], np.ones(first.sum()), "sum"))
+    n_first = _reduce(grid, row[first], col[first], np.ones(first.sum()), "sum")
+    multi = _ratio3(_reduce(grid, row[first], col[first], (nr[first] > 1).astype(float), "sum"), n_first)
+    cover = {h: _ratio3(_reduce(grid, row[first], col[first], (hag[first] >= h).astype(float), "sum"), n_first)
+             for h in h_list}
     up = hag >= 1.0
     hi = _reduce(grid, row[up], col[up], hag[up], "max")
     lo = _reduce(grid, row[up], col[up], hag[up], "min")
@@ -146,15 +152,17 @@ def surfaces(grid, pts, mcfg, ground_classes, exclude):
     k = max(1, int(round(10 / grid.cell)))
     gdens = ndimage.uniform_filter(gcount, size=k, mode="nearest") / grid.cell ** 2
     water = _reduce(grid, row, col, (cls[keep][~tall] == 9).astype(float), "sum") > 0
+    has_data = ndimage.binary_dilation(_reduce(grid, row, col, np.ones(len(row)), "sum") > 0,
+                                       structure=np.ones((3, 3)))
     return {
-        "chm": chm, "multi": multi, "spread": spread, "dtm": ground,
-        "sparse_ground": gdens < mcfg["min_ground_per_m2"], "water_return": water,
+        "chm": chm, "multi": multi, "spread": spread, "dtm": ground, "cover": cover,
+        "sparse_ground": gdens < mcfg["min_ground_per_m2"], "water_return": water, "has_data": has_data,
         "n_points": int(keep.sum()), "n_ground_tin": n_tin, "n_above_max_hag": n_tall,
     }
 
 
 EVIDENCE_BITS = {0: "ndvi_pass", 1: "structure_pass", 2: "footprint", 3: "lidar_roof",
-                 4: "sparse_ground", 5: "no_imagery", 6: "water_return"}
+                 4: "sparse_ground", 5: "no_imagery", 6: "water_return", 7: "dark_imagery"}
 
 
 def _remove_small(mask, min_cells):
@@ -166,6 +174,37 @@ def _remove_small(mask, min_cells):
     return mask & ~small[lab]
 
 
+def calibrate_ndvi(s, ndvi_arr, roof_mask, mcfg, window=None):
+    """NDVI threshold that best separates lidar-certain trees from lidar-certain roofs (Youden's J).
+
+    NAIP is 8-bit and not radiometrically normalised, and Oahu tiles span 14 months, so a fixed NDVI
+    threshold fails: in the pilot, vegetation NDVI ran about -0.1 to 0.45 and a 0.20 cut-off rejected
+    more than half of lidar-certain tree cells. Trees: >= 3 m, multi-return share >= 0.5, spread >= 2 m,
+    off footprints. Roofs: >= 3 m, multi-return share < 0.05, spread < 0.2 m, on footprints.
+    """
+    c = mcfg["ndvi_calibration"]
+    sl = window or (slice(None), slice(None))
+    chm, mu, sp = s["chm"][sl], s["multi"][sl], s["spread"][sl]
+    nd = ndvi_arr[sl]
+    rf = roof_mask[sl] if roof_mask is not None else np.zeros_like(chm, bool)
+    tree = (chm >= 3) & (mu >= 0.5) & (sp >= 2) & ~rf & np.isfinite(nd)
+    roof = (chm >= 3) & (mu < 0.05) & (sp < 0.2) & rf & np.isfinite(nd)
+    out = {"n_tree": int(tree.sum()), "n_roof": int(roof.sum())}
+    if min(out["n_tree"], out["n_roof"]) < c["min_cells"]:
+        return float(c["fallback"]), out | {"method": "fallback"}
+    t, r = nd[tree], nd[roof]
+    ths = np.linspace(c["bounds"][0], c["bounds"][1], 81)
+    j = np.array([(t >= x).mean() - (r >= x).mean() for x in ths])
+    th = float(ths[int(np.argmax(j))])
+    return th, out | {"method": "youden", "tree_pass": float((t >= th).mean()), "roof_pass": float((r >= th).mean()),
+                      "J": float(j.max())}
+
+
+def dark_mask(rgbn, max_mean):
+    """Deep shadow or no data in NAIP: mean of R, G, B below max_mean (8-bit)."""
+    return rgbn[:3].astype(np.float32).mean(axis=0) < max_mean
+
+
 def ndvi(rgbn):
     red, nir = rgbn[0].astype(np.float32), rgbn[3].astype(np.float32)
     with np.errstate(invalid="ignore", divide="ignore"):
@@ -174,37 +213,60 @@ def ndvi(rgbn):
     return v
 
 
-def canopy_masks(s, mcfg, h_list, cell, ndvi_arr=None, roof_mask=None):
-    """Canopy mask per height threshold, and evidence bit flags (see EVIDENCE_BITS)."""
+def canopy_masks(s, mcfg, h_list, cell, ndvi_arr=None, roof_mask=None, dark=None, evidence="ndvi+structure"):
+    """Canopy mask per height threshold, and evidence bit flags (see EVIDENCE_BITS).
+
+    Vegetation evidence: NAIP NDVI, or lidar structure (multiple returns and vertical spread). Where
+    NAIP is present, bright and not vegetated, structure alone is not enough: it is meant for cells
+    that NAIP cannot judge (no imagery, cloud, deep shadow). Roofs and a buffer around them need both.
+    evidence="height" is the lidar-only bridge rule: no vegetation test, roofs and their buffer excluded.
+    Cells must also have first-return cover >= cover_min at h (when computed), and thin, elongated
+    objects (utility lines, roof edges) are removed whatever their evidence.
+    """
     chm = s["chm"]
     struct = (s["multi"] >= mcfg["multi_min"]) & (s["spread"] >= mcfg["spread_min"])
-    has_img = np.isfinite(ndvi_arr) if ndvi_arr is not None else np.zeros_like(struct)
-    veg_img = has_img & (np.nan_to_num(ndvi_arr, nan=-1) >= mcfg["ndvi_min"]) if ndvi_arr is not None else has_img
-    veg = veg_img | struct
+    if ndvi_arr is not None:
+        has_img = np.isfinite(ndvi_arr)
+        veg_img = has_img & (np.nan_to_num(ndvi_arr, nan=-9) >= mcfg["ndvi_min"])
+    else:
+        has_img = np.zeros_like(struct)
+        veg_img = np.zeros_like(struct)
+    dark = np.zeros_like(struct) if dark is None else dark.astype(bool)
+    veg = veg_img | (struct & (~has_img | dark))
+    if evidence == "height":
+        # lidar-only bridge rule, identical for every epoch: height and first-return cover, roofs excluded
+        veg = np.ones_like(struct)
     roof = np.zeros_like(struct) if roof_mask is None else roof_mask.astype(bool)
     flat_roof = (chm >= 2.0) & (s["multi"] < 0.1) & (s["spread"] < 0.3) & ~veg_img
-    min_cells = int(np.ceil(mcfg["roof_min_m2"] / cell ** 2))
-    lidar_roof = _remove_small(flat_roof, min_cells)
-    on_roof = roof | lidar_roof
-    both = veg_img & struct
+    lidar_roof = _remove_small(flat_roof, int(np.ceil(mcfg["roof_min_m2"] / cell ** 2)))
+    r = max(1, int(round(mcfg["roof_buffer_m"] / cell)))
+    on_roof = ndimage.binary_dilation(roof | lidar_roof, structure=np.ones((2 * r + 1, 2 * r + 1)))
+    both = veg_img & struct if evidence != "height" else np.zeros_like(struct)
     patch_cells = max(1, int(np.ceil(mcfg["min_patch_m2"] / cell ** 2)))
     hole_cells = max(1, int(np.ceil(mcfg["fill_hole_m2"] / cell ** 2)))
     masks = {}
     for h in h_list:
         m = (chm >= h) & veg & (~on_roof | both)
+        if h in s.get("cover", {}):
+            m &= s["cover"][h] >= mcfg["cover_min"]
         m = ndimage.binary_opening(m, structure=ndimage.generate_binary_structure(2, 1))
         lab, n = ndimage.label(m)
         if n:
-            area = np.bincount(lab.ravel())
-            tallest = ndimage.maximum(chm, lab, index=np.arange(n + 1))
-            drop = (area < patch_cells) & (np.asarray(tallest) < mcfg["keep_small_if_taller_m"])
+            idx = np.arange(n + 1)
+            area = np.bincount(lab.ravel(), minlength=n + 1) * cell ** 2
+            tallest = np.asarray(ndimage.maximum(chm, lab, index=idx))
+            half = np.asarray(ndimage.maximum(ndimage.distance_transform_edt(m), lab, index=idx)) * cell
+            elong = area / (np.pi * np.maximum(half, cell) ** 2)
+            drop = (area < mcfg["min_patch_m2"]) & (tallest < mcfg["keep_small_if_taller_m"])
+            drop |= (half <= mcfg["thin_halfwidth_m"]) & (elong > mcfg["thin_elongation"])
             drop[0] = False
             m[drop[lab]] = False
         m = ~_remove_small(~m, hole_cells)
         masks[h] = m
     evidence = (veg_img.astype(np.uint8) | (struct.astype(np.uint8) << 1) | (roof.astype(np.uint8) << 2)
                 | (lidar_roof.astype(np.uint8) << 3) | (s["sparse_ground"].astype(np.uint8) << 4)
-                | ((~has_img).astype(np.uint8) << 5) | (s["water_return"].astype(np.uint8) << 6))
+                | ((~has_img).astype(np.uint8) << 5) | (s["water_return"].astype(np.uint8) << 6)
+                | (dark.astype(np.uint8) << 7))
     return masks, evidence
 
 

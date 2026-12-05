@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Canopy point labelling (blind)</title>
+<style>
+  body { font: 15px/1.4 system-ui, sans-serif; margin: 0; background: #f6f6f4; color: #222; }
+  header { padding: 10px 16px; background: #fff; border-bottom: 1px solid #ddd; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+  main { padding: 16px; display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 16px; }
+  img { max-width: 100%; border: 1px solid #ccc; background: #fff; }
+  .panel { background: #fff; border: 1px solid #ddd; padding: 12px; }
+  button.k { display: block; width: 100%; text-align: left; margin: 3px 0; padding: 6px 8px; border: 1px solid #bbb; background: #fafafa; cursor: pointer; }
+  button.k.on { background: #2b6; color: #fff; border-color: #2b6; }
+  kbd { font: 12px monospace; background: #eee; border: 1px solid #ccc; padding: 0 4px; margin-right: 6px; }
+  .muted { color: #777; font-size: 13px; }
+  h3 { margin: 10px 0 4px; font-size: 14px; }
+</style>
+</head>
+<body>
+<header>
+  <label>Chips folder: <input type="file" id="dir" webkitdirectory multiple></label>
+  <label>Interpreter: <input id="who" size="8" placeholder="initials"></label>
+  <span id="pos" class="muted">no chips loaded</span>
+  <button id="prev">&larr; prev</button><button id="next">next &rarr;</button>
+  <button id="export">Export CSV</button>
+  <span class="muted">Labels are kept in this browser (localStorage) until exported.</span>
+</header>
+<main>
+  <div><img id="chip" alt=""><p class="muted">Red cross = the point. Panels: NAIP true colour, NAIP colour-infrared (vegetation red), 2023 canopy height (m). Judge what covers the point when seen from above in 2023.</p></div>
+  <div class="panel">
+    <h3>Cover type</h3><div id="labels"></div>
+    <h3>Height class (if tree or palm)</h3><div id="heights"></div>
+    <h3>Confidence</h3><div id="conf"></div>
+    <h3>Note</h3><textarea id="note" rows="3" style="width:100%"></textarea>
+  </div>
+</main>
+<script>
+const LABELS = [["1","tree"],["2","palm"],["3","shrub_lt2m"],["4","tall_herbaceous"],["5","building"],["6","other_structure"],["7","ground_pavement"],["8","water"],["9","unsure"]];
+const HEIGHTS = [["q","lt3m"],["w","3_5m"],["e","5_10m"],["r","gt10m"]];
+const CONF = [["a","high"],["s","medium"],["d","low"]];
+let files = [], i = 0;
+const store = JSON.parse(localStorage.getItem("canopy_labels") || "{}");
+const id = f => f.name.replace(/\.png$/, "");
+function save() { localStorage.setItem("canopy_labels", JSON.stringify(store)); }
+function rec() { const k = id(files[i]); return store[k] || (store[k] = {label: "", tree_height_class: "", confidence: "", note: ""}); }
+function buttons(el, opts, field) {
+  el.innerHTML = "";
+  for (const [key, val] of opts) {
+    const b = document.createElement("button");
+    b.className = "k"; b.dataset.val = val; b.innerHTML = `<kbd>${key}</kbd>${val}`;
+    b.onclick = () => { rec()[field] = val; save(); show(); };
+    el.appendChild(b);
+  }
+}
+function show() {
+  if (!files.length) return;
+  const r = rec();
+  document.getElementById("chip").src = URL.createObjectURL(files[i]);
+  document.getElementById("pos").textContent = `${i + 1} / ${files.length}  ${id(files[i])}  labelled: ${Object.values(store).filter(x => x.label).length}`;
+  for (const [el, field] of [["labels","label"],["heights","tree_height_class"],["conf","confidence"]])
+    for (const b of document.getElementById(el).children) b.classList.toggle("on", b.dataset.val === r[field]);
+  document.getElementById("note").value = r.note;
+}
+buttons(document.getElementById("labels"), LABELS, "label");
+buttons(document.getElementById("heights"), HEIGHTS, "tree_height_class");
+buttons(document.getElementById("conf"), CONF, "confidence");
+document.getElementById("dir").onchange = e => {
+  files = [...e.target.files].filter(f => f.name.endsWith(".png")).sort((a, b) => a.name.localeCompare(b.name));
+  i = files.findIndex(f => !(store[id(f)] || {}).label); if (i < 0) i = 0; show();
+};
+document.getElementById("note").oninput = e => { rec().note = e.target.value; save(); };
+document.getElementById("prev").onclick = () => { i = Math.max(0, i - 1); show(); };
+document.getElementById("next").onclick = () => { i = Math.min(files.length - 1, i + 1); show(); };
+document.addEventListener("keydown", e => {
+  if (e.target.tagName === "TEXTAREA" || e.target.tagName === "INPUT" || !files.length) return;
+  const hit = [...LABELS.map(x => [...x, "label"]), ...HEIGHTS.map(x => [...x, "tree_height_class"]), ...CONF.map(x => [...x, "confidence"])].find(x => x[0] === e.key);
+  if (hit) { rec()[hit[2]] = hit[1]; save(); show(); }
+  if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); i = Math.min(files.length - 1, i + 1); show(); }
+  if (e.key === "ArrowLeft") { i = Math.max(0, i - 1); show(); }
+});
+document.getElementById("export").onclick = () => {
+  const who = document.getElementById("who").value || "anon";
+  const q = s => `"${String(s).replace(/"/g, '""')}"`;
+  const rows = [["point_id","label","tree_height_class","confidence","interpreter","note"].join(",")];
+  for (const [k, r] of Object.entries(store)) if (r.label) rows.push([k, r.label, r.tree_height_class, r.confidence, who, q(r.note)].join(","));
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([rows.join("\n")], {type: "text/csv"}));
+  a.download = `labels_${who}.csv`; a.click();
+};
+</script>
+</body>
+</html>

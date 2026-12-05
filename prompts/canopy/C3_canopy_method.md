@@ -32,43 +32,51 @@ canopy map with the evidence behind every pixel. Settings and reasons are in `co
      into gaps and shrinks crown edges.
    - Clamp HAG to [0, `method.max_hag_m`] (60 m). Higher values are noise; log their count.
 
-4. **Vegetation evidence**, per 0.5 m cell:
-   - `ndvi`: from NAIP, bilinear to the 0.5 m grid.
-   - `multi`: share of first returns in the 1 m neighbourhood whose pulse has more than one return.
+4. **Evidence layers**, per cell (implemented in `src/oahu_lidar/canopy/method.py`):
+   - `cover[h]`: share of first returns at or above `h` in the 3 × 3 neighbourhood (first-return
+     canopy cover). A highest-point CHM marks a cell tall if a single return is tall, so utility wires
+     and roof edges look like canopy; they intercept few pulses and fail `cover >= cover_min` (0.5).
+   - `ndvi`: from NAIP, bilinear to the grid, **after co-registration**. The NAIP offset against
+     lidar first-return intensity (both near-infrared) is measured per block by cross-correlation and
+     removed. Kakaʻako measured 0.78 m before and under 0.1 m after correction.
+   - `dark`: NAIP mean RGB below `dark_rgb_max` (deep shadow from towers).
+   - `multi`: share of first returns in the 3 × 3 neighbourhood whose pulse had more than one return.
      Roofs and pavement are near zero; crowns are high.
-   - `scatter`: eigenvalue scattering, λ3/λ1, of points above `h_min` in a 1 m column. Leaves are
-     scattered; roofs, walls and rails are planar or linear.
-   - `roof`: inside a CCH footprint, or a lidar-detected roof (a planar segment of 10 m² or more with
-     at least 95% single returns and NDVI below threshold).
+   - `spread`: largest within-cell vertical spread of returns 1 m or more above ground, over 3 × 3
+     cells. A roof stays under 1 m: a 60° roof spans 0.87 m within a 0.5 m cell. This replaces the
+     eigenvalue measure first planned because it is cheaper and transparent.
+   - `structure` = `multi >= multi_min` and `spread >= spread_min`.
+   - `roof`: CCH footprint, or a lidar roof (10 m² or more of cells 2 m or more above ground, under
+     10% multi-return, under 0.3 m spread, not NDVI-vegetated). Both are grown by `roof_buffer_m`
+     (1 m), so walls and eaves count as roof.
 
-5. **Decision rule** (canopy = 1 when all hold):
-   - `chm >= h_min`;
+5. **Decision rule** (canopy at threshold `h` when all hold):
+   - `chm >= h` and `cover[h] >= cover_min`;
    - vegetation evidence:
-     - `ndvi >= method.ndvi_min`, or
-     - (`multi >= method.multi_min` and `scatter >= method.scatter_min`).
-     The second route covers trees removed or planted between the NAIP date and the lidar date, and
-     NAIP cloud or shadow. Lidar decides whether something tall is there; either source can confirm
-     that it is vegetation;
-   - not on an elevated structure, unless the vegetation evidence passes both routes;
-   - inside a footprint or detected roof only when both routes pass and the point heights sit at
-     least `method.above_roof_m` above the roof surface. This keeps trees overhanging roofs and
-     rejects rooftop structures.
+     - `ndvi >= ndvi_min`; or
+     - `structure`, but only where NAIP cannot judge the cell (no imagery, or `dark`). Where NAIP is
+       present and bright, a low NDVI overrules lidar structure. Without this rule, wires and roof
+       edges passed on structure alone in Kakaʻako.
+   - on or within `roof_buffer_m` of a roof: both NDVI and structure must pass. Lidar-only variants
+     therefore map no canopy on roofs; this is consistent across the 2013 bridge variants.
 
-   Keep the rule simple and readable. If C4 shows systematic errors, replace it with a LightGBM
-   pixel classifier trained on the C4 interpretation points using the same evidence layers, and
-   document the switch.
+   If C4 shows systematic errors, replace the rule with a LightGBM pixel classifier trained on the
+   C4 interpretation points using the same evidence layers, and document the switch.
 
 6. **Cleanup.**
-   - Morphological opening with a 1-cell kernel.
-   - Remove canopy objects smaller than `method.min_patch_m2` (2 m²), unless they are taller than
-     5 m, which keeps small-crowned palms.
-   - Fill holes smaller than `method.fill_hole_m2` (2 m²) inside crowns.
+   - Opening with a 4-connected 3 × 3 element.
+   - Remove objects smaller than `min_patch_m2` (2 m²), unless taller than 5 m (small-crowned palms).
+   - Remove **thin, elongated objects**: half-width (maximum distance to the edge) at most
+     `thin_halfwidth_m` (1 m), and area more than `thin_elongation` (4) times a disc of that
+     half-width. These are lines such as wires and edges; small round crowns are kept.
+   - Fill holes smaller than `fill_hole_m2` (2 m²).
 
 7. **Outputs per tile:**
    - Clip to the tile core (no buffer). Write Cloud Optimized GeoTIFFs in EPSG:6634:
      - `canopy` (uint8: 0 no, 1 yes, 255 nodata);
      - `chm` (0.1 m units, uint16);
-     - `evidence` (bit flags: ndvi pass, structure pass, roof, elevated, sparse ground, NAIP cloud);
+     - `evidence` (bit flags: ndvi pass, structure pass, footprint, lidar roof, sparse ground, no
+       imagery, water return, dark imagery; `method.EVIDENCE_BITS`);
      - `hag_nodata`.
    - Aggregate canopy to 1 m by majority for comparison with 1 m products. Keep 0.5 m as the master.
    - Per-tile stats row: land cells, canopy cells at each candidate `h_min`, evidence counts, timing.
@@ -76,8 +84,9 @@ canopy map with the evidence behind every pixel. Settings and reasons are in `co
 
 ## Tests (tests/test_canopy.py)
 
-- Synthetic tile: a flat roof, a tree overhanging the roof, a pole, a hedge at 1.5 m and a crown at
-  10 m. Check the expected canopy mask at `h_min` of 2 and 3 m.
+- Synthetic tile: a flat roof, a tree overhanging the roof, a pole, a hedge at 1.5 m, a crown at
+  10 m and two utility wires that 15% of pulses hit. Check the expected canopy mask at `h_min` of 2
+  and 3 m, with and without imagery.
 - The decision rule truth table, NAIP nodata handling, and clipping to the tile core leaving no
   seams. Run neighbouring tiles and compare the overlap.
 

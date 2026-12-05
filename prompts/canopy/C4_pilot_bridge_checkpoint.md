@@ -36,25 +36,40 @@ and let a person fix `h_min` and the rules.
      shrub under 2 m, tall herbaceous (guinea grass, cane), building, other structure, ground or
      pavement, water.
    - Record the tree height class where clear.
-   - Use these points to tune `ndvi_min`, `multi_min` and `scatter_min`, and to decide whether the
+   - Use these points to tune `ndvi_min`, `multi_min`, `spread_min` and `cover_min`, and to decide whether the
      rule is enough or the LightGBM fallback (C3 step 5) is needed.
    - These points are not used in C6.
 
-4. **Method bridge to UVM 2013:**
-   1. Run C3 on the **2013 lidar** for the same blocks, using the structure evidence route only (no
-      2013 NAIP). Note the limitation, and add 2013 imagery here if C1 found its source.
-   2. For every `TC_ID` parcel fully inside a block, compare our 2013 canopy percentage with UVM's
-      `TC_E_P` for each `h_min`. Report bias, mean absolute error, the correlation and the
-      area-weighted totals.
+4. **Method bridge to UVM 2013.** Four variants per block (`pilot._variants`):
+
+   | Variant | Lidar | Grid | Vegetation evidence |
+   |---|---|---|---|
+   | A | 2023, full density | 0.5 m | calibrated NAIP NDVI, structure where NAIP cannot judge (production rule) |
+   | D | 2023, full density | 1 m | height + first-return cover only, roofs excluded |
+   | B | 2023 thinned to the 2013 first-return density **measured in the same block** | 1 m | as D |
+   | C | 2013 | 1 m | as D |
+
+   - D, B and C use the same height rule because the structure test cannot be applied fairly across
+     epochs. The 2013 sensor recorded far fewer multi-return pulses: on cells that are clearly trees
+     in 2023, only 41-48% passed the structure test in 2013, against 100% in 2023.
+   - Effects (area-weighted, percentage points): evidence route A − D, density D − B, same-method
+     change B − C, method C − UVM.
+   1. Mask cells without returns in each epoch (`has_data`), so missing coverage is not counted as
+      "no canopy". Compare parcels only where 2013 data cover at least 95% of the parcel land.
+   2. For every `TC_ID` parcel fully inside a block, compare canopy percentage with UVM's
+      (`Can_A / (Total_A − Water_A)`) at each threshold. Report bias, mean absolute error, the
+      correlation and area-weighted totals.
    3. Choose the **comparability threshold** `h_cmp`: the candidate with the smallest area-weighted
-      bias that does not make the error worse.
-   4. **Density effect:** thin 2023 pulses at random to the 2013 pulse density (1.6 /m², measured in
-      Phase A), rerun, and compare with full-density 2023. This difference is what density alone does.
+      bias of C against UVM.
+   4. **Co-registration:**
+      - NAIP against lidar intensity, applied only when the correlation peak is at least 0.3 and the
+        shift at most 2 m;
+      - 2013 against 2023 on the CHM;
+      - the vertical offset on open ground.
    5. **Labelled 2013 tile (optional):** if `pilot.labelled_2013_tile` points to a labelled 2013 LAS,
-      compare the 2013-lidar canopy mask with its vegetation and building labels and report
-      agreement for canopy cells. Skip and say so if it is not available.
-   6. Compare with the Hawaiʻi Tree Canopy Viewer raster on the blocks. It is a third, independent
-      method, and gives an intermediate date.
+      compare the 2013-lidar canopy mask with its vegetation and building labels. Skip and say so if
+      it is not available.
+   6. Compare with the Hawaiʻi Tree Canopy Viewer raster on the blocks, if downloaded.
 
 5. **Timing and cost.** Measure the seconds per tile for fetch, process and write, and the bytes
    written. Extrapolate to `S13` and to Oahu for one CPU High-RAM session and for N parallel

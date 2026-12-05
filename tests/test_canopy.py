@@ -4,8 +4,9 @@ import pytest
 from oahu_lidar.canopy import method
 
 MCFG = {"max_hag_m": 60, "min_ground_per_m2": 0.25, "multi_min": 0.3, "spread_min": 1.0,
-        "ndvi_min": 0.2, "roof_min_m2": 10, "min_patch_m2": 2.0, "keep_small_if_taller_m": 5.0,
-        "fill_hole_m2": 2.0}
+        "ndvi_min": 0.2, "ndvi_calibration": {"bounds": [-0.15, 0.25], "fallback": 0.0, "min_cells": 50}, "roof_min_m2": 10, "min_patch_m2": 2.0, "keep_small_if_taller_m": 5.0,
+        "fill_hole_m2": 2.0, "roof_buffer_m": 1.0, "thin_halfwidth_m": 1.0, "thin_elongation": 4.0,
+        "cover_min": 0.5}
 H = [2.0, 3.0]
 
 
@@ -41,6 +42,12 @@ def _scene(seed=0):
     z[pole], cls[pole] = 8.0, 1
     hedge = (x >= 20) & (x < 30) & (y >= 34) & (y < 35)
     z[hedge], cls[hedge] = 1.5, 1
+    # two utility wires 0.4 m apart at 7 and 8.5 m along y = 20-20.4, pulses also reach the ground
+    # about 15% of pulses in the wire strip hit a wire first, then reach the ground
+    wire = (np.abs(y - 20.2) < 0.3) & (x > 0.5) & (x < 39.5) & (rng.random(len(x)) < 0.15)
+    m = wire.sum()
+    add(x[wire], y[wire], np.where(rng.random(m) < 0.5, 7.0, 8.5), np.ones(m), np.ones(m), np.full(m, 2))
+    rn[wire], nr[wire] = 2, 2
     add(x, y, z, cls, rn, nr)
     out = {k: np.concatenate(v) for k, v in pts.items()}
     out["classification"] = out["classification"].astype(int)
@@ -60,7 +67,7 @@ def _ndvi(grid):
 @pytest.fixture(scope="module")
 def result():
     grid = method.Grid.from_bounds((0, 0, 40, 40), 0.5)
-    s = method.surfaces(grid, _scene(), MCFG, ground_classes=[2], exclude=[7, 18])
+    s = method.surfaces(grid, _scene(), MCFG, ground_classes=[2], exclude=[7, 18], h_list=H)
     roof = np.zeros((grid.ny, grid.nx), bool)
     cx, cy = grid.centers()
     roof[(cx >= 5) & (cx < 15) & (cy >= 5) & (cy < 15)] = True
@@ -84,6 +91,7 @@ def test_trees_are_canopy(result):
 def test_non_canopy(result):
     grid, _, masks, _ = result
     for h in H:
+        assert not _at(grid, masks[h], 10, 20.2)  # utility wires
         assert not _at(grid, masks[h], 8, 8)      # roof
         assert not _at(grid, masks[h], 30, 8)     # pole
         assert not _at(grid, masks[h], 25, 34.5)  # hedge below threshold
@@ -124,3 +132,36 @@ def test_thin_pulses():
     out, before, after = method.thin_pulses(pts, 1.6, 100 * 100, seed=0)
     assert abs(before - 10) < 1e-9
     assert abs(after - 1.6) < 0.1
+
+
+def test_wires_removed_without_imagery():
+    grid = method.Grid.from_bounds((0, 0, 40, 40), 0.5)
+    s = method.surfaces(grid, _scene(), MCFG, ground_classes=[2], exclude=[7, 18], h_list=H)
+    masks, _ = method.canopy_masks(s, MCFG, H, grid.cell, None, None)
+    for h in H:
+        assert not _at(grid, masks[h], 10, 20.2)
+        assert not _at(grid, masks[h], 36, 20.2)
+        assert _at(grid, masks[h], 28, 28)
+
+
+def test_ndvi_calibration_separates_trees_and_roofs(result):
+    grid, s, _, _ = result
+    roof = np.zeros((grid.ny, grid.nx), bool)
+    cx, cy = grid.centers()
+    roof[(cx >= 5) & (cx < 15) & (cy >= 5) & (cy < 15)] = True
+    th, info = method.calibrate_ndvi(s, _ndvi(grid), roof, MCFG)
+    assert info["method"] == "youden"
+    assert 0.05 < th <= 0.6
+
+
+def test_height_rule_for_bridge():
+    grid = method.Grid.from_bounds((0, 0, 40, 40), 1.0)
+    s = method.surfaces(grid, _scene(), MCFG, ground_classes=[2], exclude=[7, 18], h_list=H)
+    roof = np.zeros((grid.ny, grid.nx), bool)
+    cx, cy = grid.centers()
+    roof[(cx >= 5) & (cx < 15) & (cy >= 5) & (cy < 15)] = True
+    masks, _ = method.canopy_masks(s, MCFG, H, grid.cell, None, roof, evidence="height")
+    for h in H:
+        assert _at(grid, masks[h], 28, 28)
+        assert not _at(grid, masks[h], 8, 8)      # roof
+        assert not _at(grid, masks[h], 10, 20.2)  # wire fails first-return cover
