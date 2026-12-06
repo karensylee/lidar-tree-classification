@@ -77,6 +77,7 @@ The pipeline treats 2 and 18 as ground and keeps 17 (`config/canopy.yaml` `epoch
 | C4 pilot | `python -m oahu_lidar.canopy.cli pilot` | about 45 min for 16 blocks (100-230 s each) | `canopy/pilot/<block>/` rasters, figures, parcels, interpretation chips |
 | C4 tables | `python -m oahu_lidar.canopy.cli checkpoint` | under 1 min | `reports/canopy_checkpoint/TABLES.md`, CSV, figures; `canopy/pilot/chips_all/` |
 | C4 labels | open `tools/label_points.html` in a browser, pick `canopy/pilot/chips_all/`, label, export | people | `reports/canopy_checkpoint/labels/labels_<initials>.csv` |
+| C4 accuracy | `python -m oahu_lidar.canopy.cli labels` | under 1 min | `reports/canopy_checkpoint/ACCURACY_TABLES.md`, `accuracy_pilot.json`, `points_labelled.csv` |
 | Gate | `python -m oahu_lidar.canopy.cli gate` | instant | exit 0 only after `config/canopy_decision.yaml` is approved |
 
 Steps are resumable: rerunning skips finished pilot blocks and existing downloads (`--refresh`
@@ -94,9 +95,12 @@ forces a new download).
 - **Checkpoint C-G:** `h_min`, rule or LightGBM, extents, whether to run C8. They are recorded in
   `config/canopy_decision.yaml`, which is committed once approved. To reproduce the published numbers,
   use that file unchanged.
-- **Interpretation labels** (C4 development points, C6 accuracy sample) are made by people. The
-  label files are committed under `reports/canopy*/labels/` once made, so anyone can recompute the
-  estimates without relabelling.
+- **Interpretation labels** (C4 development points, C6 accuracy sample) are committed under
+  `reports/canopy*/labels/`, so anyone can recompute the estimates without relabelling.
+  - The C4 pilot labels were made by an AI interpreter (`labels_claude.csv`).
+  - [`labels/PROTOCOL.md`](reports/canopy_checkpoint/labels/PROTOCOL.md) gives the rules and the
+    human audit set.
+  - A person's labels take precedence where both exist.
 - **Random seeds:** pilot `seed: 7`, accuracy `seed: 20260101`. Do not change them to reproduce.
 
 ## 5. What is not in git

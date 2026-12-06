@@ -578,39 +578,139 @@ def map_values_at_points(cfg):
 
 
 TREE_LABELS = {"tree", "palm"}
-HEIGHT_MIN = {"lt3m": 2.0, "3_5m": 3.0, "5_10m": 5.0, "gt10m": 10.0}  # unlabelled height counts as 3 m
+AI_INTERPRETER = "claude"
+
+
+def _sample(cfg, pts, name, decode):
+    rows = []
+    for blk, g in pts.groupby("block"):
+        with rasterio.open(cfg["_paths"]["pilot"] / blk / f"A_2023_full_{name}.tif") as src:
+            rows += [(pid, decode(v[0])) for pid, v in zip(g["point_id"], src.sample(zip(g["x"], g["y"])))]
+    return pd.DataFrame(rows, columns=["point_id", name])
+
+
+def _stratum_sizes(cfg):
+    """Land cells per block core in each sampling stratum (production map at sample_h)."""
+    from rasterio.windows import from_bounds
+    h_list, h = cfg["method"]["h_candidates"], cfg["pilot"]["sample_h"]
+    out = {}
+    for _, b in gpd.read_file(cfg["_paths"]["pilot"] / "blocks.gpkg").iterrows():
+        d = cfg["_paths"]["pilot"] / b["name"]
+        with rasterio.open(d / "A_2023_full_canopy.tif") as s:
+            can = method.unpack(s.read(1, window=from_bounds(*b.geometry.bounds, s.transform)), h_list, h)
+        with rasterio.open(d / "A_2023_full_land.tif") as s:
+            land = s.read(1, window=from_bounds(*b.geometry.bounds, s.transform)).astype(bool)
+        out[(b["name"], "map_canopy")] = int((can & land).sum())
+        out[(b["name"], "map_noncanopy")] = int((~can & land).sum())
+    return out
+
+
+def _stratified(df, y, x=None):
+    """Stratified estimate of mean(y) (or ratio sum(y)/sum(x)) over strata with weights W, and its SE."""
+    g = df.assign(_y=y.astype(float), _x=(x if x is not None else pd.Series(1.0, index=df.index)).astype(float))
+    W = g.groupby("stratum")["W"].first()
+    my, mx = g.groupby("stratum")["_y"].mean(), g.groupby("stratum")["_x"].mean()
+    n = g.groupby("stratum").size()
+    Y, X = (W * my).sum(), (W * mx).sum()
+    r = Y / X if X else np.nan
+    g["_r"] = g["_y"] - r * g["_x"]
+    var = (W ** 2 * g.groupby("stratum")["_r"].var(ddof=1).fillna(0) / n).sum() / X ** 2
+    return float(r), float(np.sqrt(var))
 
 
 def pilot_accuracy(cfg, label_dir):
-    """Agreement of the 2023 production map with interpreter labels (development set, unweighted)."""
+    """Production map (variant A) against interpreter labels on the pilot points (development set).
+
+    Reference canopy at threshold h: the point is labelled tree or palm and the 2023 CHM at the point is
+    >= h (the interpreter decides what the object is; the lidar gives its height, as the chips show).
+    Points were drawn half from map canopy and half from map non-canopy at sample_h in every block, so
+    the area estimates weight each block-stratum by its land area (stratified estimator, Olofsson et al.
+    2014); unweighted counts are also given.
+    """
     from pathlib import Path
     labels = pd.concat([pd.read_csv(f) for f in sorted(Path(label_dir).glob("labels_*.csv"))], ignore_index=True)
     pts = pd.read_csv(cfg["_paths"]["pilot"] / "points_with_strata.csv")
-    mv = map_values_at_points(cfg)
     out = {"interpreters": sorted(labels["interpreter"].unique().tolist()), "n_labels": int(len(labels))}
     if labels["interpreter"].nunique() > 1:
         wide = labels.pivot_table(index="point_id", columns="interpreter", values="label", aggfunc="first").dropna()
         a, b = wide.iloc[:, 0], wide.iloc[:, 1]
         out["interpreter_agreement"] = {"n": int(len(wide)), "share": float((a == b).mean()),
                                         "canopy_share": float((a.isin(TREE_LABELS) == b.isin(TREE_LABELS)).mean())}
-    final = labels[labels["label"] != "unsure"].drop_duplicates("point_id", keep="first")
-    df = final.merge(pts, on="point_id").merge(mv, on="point_id")
+    # a person's label takes precedence over the AI interpreter's ("claude") where both exist
+    labels = labels.assign(_ai=labels["interpreter"].eq(AI_INTERPRETER)).sort_values("_ai", kind="stable")
+    final = labels.drop_duplicates("point_id", keep="first")
+    final = final[final["label"] != "unsure"]
+    out["n_unsure_dropped"] = int(labels["point_id"].nunique() - final["point_id"].nunique())
+    out["label_source"] = final["interpreter"].value_counts().to_dict()
+    chm = _sample(cfg, pts, "chm_dm", lambda v: v / 10)
+    df = final.merge(pts, on="point_id").merge(map_values_at_points(cfg), on="point_id").merge(chm, on="point_id")
+    sizes = _stratum_sizes(cfg)
+    df["stratum"] = df["block"] + "/" + df["sample_stratum"]
+    total = sum(sizes.values())
+    df["W"] = [sizes[(b, s)] / total for b, s in zip(df["block"], df["sample_stratum"])]
+    tree = df["label"].isin(TREE_LABELS)
     res = {}
     for h in cfg["method"]["h_candidates"]:
-        hmin = df["tree_height_class"].map(HEIGHT_MIN).fillna(3.0)
-        ref = df["label"].isin(TREE_LABELS) & (hmin >= h)
-        mp = df[f"map_h{h}"] == 1
+        ref, mp = tree & (df["chm_dm"] >= h), df[f"map_h{h}"] == 1
         tp, fp, fn, tn = int((mp & ref).sum()), int((mp & ~ref).sum()), int((~mp & ref).sum()), int((~mp & ~ref).sum())
-        res[str(h)] = {"n": int(len(df)), "agreement": (tp + tn) / max(len(df), 1),
-                       "users_canopy": tp / max(tp + fp, 1), "producers_canopy": tp / max(tp + fn, 1),
-                       "tp": tp, "fp": fp, "fn": fn, "tn": tn}
+        est = {k: _stratified(df, *v) for k, v in {
+            "overall": ((mp == ref),), "map_canopy_pct": (mp,), "ref_canopy_pct": (ref,),
+            "users_canopy": (mp & ref, mp), "producers_canopy": (mp & ref, ref)}.items()}
+        res[str(h)] = {"n": int(len(df)), "tp": tp, "fp": fp, "fn": fn, "tn": tn,
+                       "unweighted": {"agreement": (tp + tn) / len(df), "users_canopy": tp / max(tp + fp, 1),
+                                      "producers_canopy": tp / max(tp + fn, 1)},
+                       "weighted": {k: {"est": v[0], "se": v[1]} for k, v in est.items()}}
     out["by_threshold"] = res
     h = cfg["pilot"]["sample_h"]
-    df["ref"] = df["label"].isin(TREE_LABELS)
-    df["map"] = df[f"map_h{h}"] == 1
-    out["errors_by_label"] = df[df["ref"] != df["map"]].groupby(["label", "map"]).size().rename("n").reset_index() \
-        .to_dict("records")
-    out["by_stratum"] = df.groupby("stratum_block").apply(lambda g: float((g["ref"] == g["map"]).mean())).to_dict()
+    df["ref"], df["map"] = tree & (df["chm_dm"] >= h), df[f"map_h{h}"] == 1
+    out["errors_at_sample_h"] = df[df["ref"] != df["map"]].groupby(["label", "map"]).size().rename("n") \
+        .reset_index().to_dict("records")
+    out["agreement_by_stratum"] = df.groupby("stratum_block").apply(
+        lambda g: float((g["ref"] == g["map"]).mean())).to_dict()
+    out["agreement_by_confidence"] = df.groupby("confidence").apply(
+        lambda g: {"n": int(len(g)), "agreement": float((g["ref"] == g["map"]).mean())}).to_dict()
+    return out, df
+
+
+def accuracy_report(cfg, label_dir=None):
+    """Write accuracy_pilot.json, points_labelled.csv and ACCURACY_TABLES.md in reports/canopy_checkpoint."""
+    rdir = cfg["_paths"]["report"].parent / "canopy_checkpoint"
+    out, df = pilot_accuracy(cfg, label_dir or rdir / "labels")
+    ev = _sample(cfg, df, "evidence", int)
+    df = df.merge(ev, on="point_id")
+    for b, name in method.EVIDENCE_BITS.items():
+        df[name] = (df["evidence"].to_numpy().astype(int) >> b) & 1
+    keep = ["point_id", "block", "stratum_block", "sample_stratum", "label", "tree_height_class", "confidence",
+            "note", "chm_dm", "ref", "map"] + [c for c in df if c.startswith("map_h")] + list(method.EVIDENCE_BITS.values())
+    df[keep].rename(columns={"chm_dm": "chm_m", "ref": f"ref_h{cfg['pilot']['sample_h']}",
+                             "map": f"map_h{cfg['pilot']['sample_h']}_bool"}).to_csv(rdir / "points_labelled.csv",
+                                                                                    index=False)
+    (rdir / "accuracy_pilot.json").write_text(json.dumps(out, indent=2, default=str))
+    pct = lambda d: f"{100 * d['est']:.1f} ± {100 * 1.96 * d['se']:.1f}"
+    rows = ["| h (m) | map canopy % | reference canopy % | overall % | user's canopy % | producer's canopy % "
+            "| unweighted user's / producer's % | FP / FN |", "|---|---|---|---|---|---|---|---|"]
+    for h, r in out["by_threshold"].items():
+        w, u = r["weighted"], r["unweighted"]
+        rows.append(f"| {h} | {pct(w['map_canopy_pct'])} | {pct(w['ref_canopy_pct'])} | {pct(w['overall'])} | "
+                    f"{pct(w['users_canopy'])} | {pct(w['producers_canopy'])} | "
+                    f"{100 * u['users_canopy']:.1f} / {100 * u['producers_canopy']:.1f} | {r['fp']} / {r['fn']} |")
+    h = cfg["pilot"]["sample_h"]
+    err = df[df["ref"] != df["map"]]
+    fn = err[err["ref"]]
+    lines = [f"# Pilot accuracy (generated by `python -m oahu_lidar.canopy.cli labels`)", "",
+             f"Interpreters: {', '.join(out['interpreters'])}; {out['n_labels']} labels, "
+             f"{out['n_unsure_dropped']} 'unsure' dropped. Estimates ± 95% CI, stratified by block and map class "
+             f"at {h} m, weighted by land area of the 16 block cores.", "", *rows, "",
+             f"## Disagreements at {h} m", "",
+             f"- Map canopy, reference not canopy (commission): {int((~err['ref']).sum())}; labels: "
+             + ", ".join(f"{k} {v}" for k, v in err[~err["ref"]]["label"].value_counts().items()),
+             f"- Reference tree, map not canopy (omission): {len(fn)}; of these, NDVI failed in "
+             f"{int((fn['ndvi_pass'] == 0).sum())} (structure present in "
+             f"{int(((fn['ndvi_pass'] == 0) & (fn['structure_pass'] == 1)).sum())}), and NDVI and structure both "
+             f"passed in {int(((fn['ndvi_pass'] == 1) & (fn['structure_pass'] == 1)).sum())} (removed by cover, "
+             f"opening or shape filters)", "",
+             "Point-level table with evidence flags: `points_labelled.csv`."]
+    (rdir / "ACCURACY_TABLES.md").write_text("\n".join(lines) + "\n")
     return out
 
 
@@ -643,3 +743,22 @@ def viewer_compare(cfg):
     vp = pd.concat(prow, ignore_index=True)
     vp.to_parquet(cfg["_paths"]["pilot"] / "viewer_parcels.parquet")
     return vb, vp
+
+
+def make_audit_set(cfg, n_agree=56, seed=20261205):
+    """Chips for a person to check the AI labels: every disagreement at sample_h plus a random draw of
+    agreements, copied (blind, sorted by id) to canopy/pilot/chips_audit/."""
+    import shutil
+    rdir = cfg["_paths"]["report"].parent / "canopy_checkpoint"
+    pts = pd.read_csv(rdir / "points_labelled.csv")
+    h = cfg["pilot"]["sample_h"]
+    dis = pts[pts[f"ref_h{h}"] != pts[f"map_h{h}_bool"]]
+    agree = pts.drop(dis.index).sample(n=n_agree, random_state=seed)
+    audit = pd.concat([dis.assign(group="disagreement"), agree.assign(group="agreement")])
+    audit[["point_id", "group"]].sort_values("point_id").to_csv(rdir / "labels" / "audit_points.csv", index=False)
+    out = cfg["_paths"]["pilot"] / "chips_audit"
+    shutil.rmtree(out, ignore_errors=True)
+    out.mkdir()
+    for pid in audit["point_id"]:
+        shutil.copy(cfg["_paths"]["pilot"] / "chips_all" / f"{pid}.png", out / f"{pid}.png")
+    return {"n": len(audit), "disagreements": len(dis), "agreements": n_agree, "folder": str(out)}

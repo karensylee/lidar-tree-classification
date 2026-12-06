@@ -1,0 +1,230 @@
+{
+  "interpreters": [
+    "claude"
+  ],
+  "n_labels": 800,
+  "n_unsure_dropped": 5,
+  "label_source": {
+    "claude": 795
+  },
+  "by_threshold": {
+    "2.0": {
+      "n": 795,
+      "tp": 388,
+      "fp": 22,
+      "fn": 27,
+      "tn": 358,
+      "unweighted": {
+        "agreement": 0.9383647798742139,
+        "users_canopy": 0.9463414634146341,
+        "producers_canopy": 0.9349397590361446
+      },
+      "weighted": {
+        "overall": {
+          "est": 0.9448679737570115,
+          "se": 0.009998814744166442
+        },
+        "map_canopy_pct": {
+          "est": 0.18882434111322313,
+          "se": 0.006588543379150453
+        },
+        "ref_canopy_pct": {
+          "est": 0.23482599365724738,
+          "se": 0.011735229453791544
+        },
+        "users_canopy": {
+          "est": 0.9758231019233652,
+          "se": 0.0053590322401237
+        },
+        "producers_canopy": {
+          "est": 0.7846625128421095,
+          "se": 0.03405640134347961
+        }
+      }
+    },
+    "2.5": {
+      "n": 795,
+      "tp": 377,
+      "fp": 22,
+      "fn": 29,
+      "tn": 367,
+      "unweighted": {
+        "agreement": 0.9358490566037736,
+        "users_canopy": 0.9448621553884712,
+        "producers_canopy": 0.9285714285714286
+      },
+      "weighted": {
+        "overall": {
+          "est": 0.9429699476528045,
+          "se": 0.009988799973037641
+        },
+        "map_canopy_pct": {
+          "est": 0.16927491165361183,
+          "se": 0.0029265198314374343
+        },
+        "ref_canopy_pct": {
+          "est": 0.21717459030184316,
+          "se": 0.010354020831005208
+        },
+        "users_canopy": {
+          "est": 0.9730309305443686,
+          "se": 0.005921797190057272
+        },
+        "producers_canopy": {
+          "est": 0.7584207921157148,
+          "se": 0.03494125041987451
+        }
+      }
+    },
+    "3.0": {
+      "n": 795,
+      "tp": 375,
+      "fp": 22,
+      "fn": 22,
+      "tn": 376,
+      "unweighted": {
+        "agreement": 0.9446540880503145,
+        "users_canopy": 0.9445843828715366,
+        "producers_canopy": 0.9445843828715366
+      },
+      "weighted": {
+        "overall": {
+          "est": 0.9546887588350349,
+          "se": 0.009019577960826594
+        },
+        "map_canopy_pct": {
+          "est": 0.165158206019373,
+          "se": 0.0
+        },
+        "ref_canopy_pct": {
+          "est": 0.20133907348537394,
+          "se": 0.009019577960826594
+        },
+        "users_canopy": {
+          "est": 0.9723587040601142,
+          "se": 0.006050560639008363
+        },
+        "producers_canopy": {
+          "est": 0.7976247053781986,
+          "se": 0.03552617401969858
+        }
+      }
+    },
+    "4.0": {
+      "n": 795,
+      "tp": 337,
+      "fp": 14,
+      "fn": 37,
+      "tn": 407,
+      "unweighted": {
+        "agreement": 0.9358490566037736,
+        "users_canopy": 0.9601139601139601,
+        "producers_canopy": 0.9010695187165776
+      },
+      "weighted": {
+        "overall": {
+          "est": 0.9549862965534163,
+          "se": 0.00857343788478762
+        },
+        "map_canopy_pct": {
+          "est": 0.14650650962824863,
+          "se": 0.0037232616658058396
+        },
+        "ref_canopy_pct": {
+          "est": 0.18545563273377455,
+          "se": 0.007978680599905948
+        },
+        "users_canopy": {
+          "est": 0.9793026932508105,
+          "se": 0.0058087638965494785
+        },
+        "producers_canopy": {
+          "est": 0.77363096144769,
+          "se": 0.03754167964560624
+        }
+      }
+    },
+    "5.0": {
+      "n": 795,
+      "tp": 286,
+      "fp": 9,
+      "fn": 41,
+      "tn": 459,
+      "unweighted": {
+        "agreement": 0.9371069182389937,
+        "users_canopy": 0.9694915254237289,
+        "producers_canopy": 0.8746177370030581
+      },
+      "weighted": {
+        "overall": {
+          "est": 0.9609452585088353,
+          "se": 0.007903281916467247
+        },
+        "map_canopy_pct": {
+          "est": 0.1222927369546824,
+          "se": 0.005190452435822488
+        },
+        "ref_canopy_pct": {
+          "est": 0.15751900710795133,
+          "se": 0.008098802306451169
+        },
+        "users_canopy": {
+          "est": 0.9843471025621312,
+          "se": 0.0056836224166434465
+        },
+        "producers_canopy": {
+          "est": 0.7642157190797704,
+          "se": 0.04114808983895243
+        }
+      }
+    }
+  },
+  "errors_at_sample_h": [
+    {
+      "label": "building",
+      "map": true,
+      "n": 20
+    },
+    {
+      "label": "other_structure",
+      "map": true,
+      "n": 1
+    },
+    {
+      "label": "tall_herbaceous",
+      "map": true,
+      "n": 1
+    },
+    {
+      "label": "tree",
+      "map": false,
+      "n": 22
+    }
+  ],
+  "agreement_by_stratum": {
+    "dense_core": 0.9595959595959596,
+    "dry_leeward_shrub": 0.96,
+    "industrial_airport": 0.98,
+    "large_park": 0.9591836734693877,
+    "mangrove_wetland": 0.94,
+    "newer_residential": 0.94,
+    "older_residential": 0.8979591836734694,
+    "rail_corridor": 0.96,
+    "steep_slope": 0.98,
+    "valley_forest": 0.9191919191919192
+  },
+  "agreement_by_confidence": {
+    "high": {
+      "n": 455,
+      "agreement": 0.9824175824175824
+    },
+    "low": {
+      "n": 53,
+      "agreement": 0.7735849056603774
+    },
+    "medium": {
+      "n": 287,
+      "agreement": 0.9163763066202091
+    }
+  }
+}
