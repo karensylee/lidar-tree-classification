@@ -145,6 +145,33 @@ def _variants(cfg):
     }
 
 
+def compute_variant(cfg, grid, pts, epoch, core, building_geoms, land, use_ndvi):
+    """One canopy map on a buffered grid: surfaces, NAIP evidence (co-registered, NDVI calibrated on the
+    core) when use_ndvi, else the lidar-only height rule. Shared by the pilot (C4) and production (C5)."""
+    m, h_list = cfg["method"], cfg["method"]["h_candidates"]
+    ep = cfg["epochs"][epoch]
+    s = method.surfaces(grid, pts, m, ep["ground"], ep["exclude"], h_list)
+    nd, dark, rgbn, info = None, None, None, {}
+    if use_ndvi:
+        rgbn = data.naip_window(cfg, grid)
+        info["naip_vs_lidar_shift"], rgbn, info["naip_residual_shift"] = coregister_naip(
+            rgbn, _intensity(grid, pts), grid, core, m.get("naip_coregister", True), m["naip_coreg_min_r"],
+            m["naip_coreg_max_shift_m"])
+        nd = method.ndvi(rgbn)
+        dark = method.dark_mask(rgbn, m["dark_rgb_max"])
+    roof = data.rasterize_mask(building_geoms, grid)
+    mv = dict(m)
+    if nd is not None and m["ndvi_min"] == "auto":
+        mv["ndvi_min"], info["ndvi_calibration"] = method.calibrate_ndvi(s, nd, roof, m, grid.window(core))
+        info["ndvi_calibration"]["threshold"] = mv["ndvi_min"]
+    masks, ev = method.canopy_masks(s, mv, h_list, grid.cell, nd, roof, dark,
+                                    evidence="ndvi+structure" if use_ndvi else "height")
+    landm = data.rasterize_mask([land], grid)
+    water = s["water_return"] & ~masks[h_list[0]]
+    return {"s": s, "masks": masks, "ev": ev, "packed": method.pack(masks, h_list), "landm": landm,
+            "land_ok": landm & ~water & s["has_data"], "ndvi": nd, "rgbn": rgbn, "info": info}
+
+
 def run_block(cfg, sess, blk, bldg, land, naip_idx, outdir):
     m = cfg["method"]
     h_list = m["h_candidates"]
@@ -175,29 +202,13 @@ def run_block(cfg, sess, blk, bldg, land, naip_idx, outdir):
         t0 = time.time()
         grid = method.Grid.from_bounds(bounds, v["cell"])
         p = thinned if v["thin"] else pts[v["epoch"]]
-        ep = cfg["epochs"][v["epoch"]]
-        s = method.surfaces(grid, p, m, ep["ground"], ep["exclude"], h_list)
-        nd, dark = None, None
-        if v["ndvi"]:
-            rgbn = data.naip_window(cfg, grid)
-            inten = _intensity(grid, p)
-            res["naip_vs_lidar_shift"], rgbn, res["naip_residual_shift"] = coregister_naip(
-                rgbn, inten, grid, core, m.get("naip_coregister", True), m["naip_coreg_min_r"],
-                m["naip_coreg_max_shift_m"])
-            nd = method.ndvi(rgbn)
-            dark = method.dark_mask(rgbn, m["dark_rgb_max"])
-            outs["rgbn"] = (rgbn, grid)
-        roof = data.rasterize_mask(bldg.geometry.values, grid)
-        mv = dict(m)
-        if nd is not None and m["ndvi_min"] == "auto":
-            mv["ndvi_min"], res["ndvi_calibration"] = method.calibrate_ndvi(s, nd, roof, m, grid.window(core))
-            res["ndvi_calibration"]["threshold"] = mv["ndvi_min"]
-        masks, ev = method.canopy_masks(s, mv, h_list, grid.cell, nd, roof, dark,
-                                        evidence="ndvi+structure" if v["ndvi"] else "height")
-        packed = method.pack(masks, h_list)
-        landm = data.rasterize_mask([land], grid)
+        r = compute_variant(cfg, grid, p, v["epoch"], core, bldg.geometry.values, land, v["ndvi"])
+        s, masks, ev, packed, landm, land_ok, nd = (r[k] for k in ("s", "masks", "ev", "packed", "landm", "land_ok",
+                                                                    "ndvi"))
         water = s["water_return"] & ~masks[h_list[0]]
-        land_ok = landm & ~water & s["has_data"]
+        if v["ndvi"]:
+            res.update(r["info"])
+            outs["rgbn"] = (r["rgbn"], grid)
         c = lambda a: _core(grid, core, a)
         lc = c(land_ok)
         stats = {"land_m2": float(lc.sum() * grid.cell ** 2),
