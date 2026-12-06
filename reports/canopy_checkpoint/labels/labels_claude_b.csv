@@ -1,0 +1,801 @@
+point_id,label,tree_height_class,confidence,interpreter,note
+diamond_head_000,shrub_lt2m,,medium,claude_b,low mixed scrub
+diamond_head_001,tree,5_10m,medium,claude_b,crown near trail
+diamond_head_002,tree,5_10m,high,claude_b,
+diamond_head_003,ground_pavement,,medium,claude_b,bare dry slope
+diamond_head_004,tree,5_10m,high,claude_b,
+diamond_head_005,tall_herbaceous,,medium,claude_b,grass clearing
+diamond_head_006,shrub_lt2m,,medium,claude_b,scattered scrub
+diamond_head_007,tree,3_5m,medium,claude_b,shadowed canopy
+diamond_head_008,tree,5_10m,high,claude_b,
+diamond_head_009,tree,3_5m,high,claude_b,
+diamond_head_010,tall_herbaceous,,medium,claude_b,grassland
+diamond_head_011,tall_herbaceous,,high,claude_b,grassland
+diamond_head_012,shrub_lt2m,,medium,claude_b,dry scrub
+diamond_head_013,tall_herbaceous,,medium,claude_b,grass gap in forest
+diamond_head_014,tree,gt10m,high,claude_b,
+diamond_head_015,tree,5_10m,medium,claude_b,crown edge
+diamond_head_016,tree,5_10m,high,claude_b,
+diamond_head_017,tall_herbaceous,,medium,claude_b,grass near crowns
+diamond_head_018,tree,lt3m,medium,claude_b,small crown
+diamond_head_019,tall_herbaceous,,medium,claude_b,dry grass slope
+diamond_head_020,tree,3_5m,medium,claude_b,crown edge shadow
+diamond_head_021,tree,3_5m,medium,claude_b,tree row between houses
+diamond_head_022,tall_herbaceous,,medium,claude_b,grassland
+diamond_head_023,tree,5_10m,medium,claude_b,
+diamond_head_024,tall_herbaceous,,low,claude_b,small canopy gap
+diamond_head_025,tree,5_10m,high,claude_b,
+diamond_head_026,shrub_lt2m,,low,claude_b,dark low thicket gap
+diamond_head_027,tree,5_10m,high,claude_b,
+diamond_head_028,tree,5_10m,high,claude_b,
+diamond_head_029,tall_herbaceous,,medium,claude_b,grassland
+diamond_head_030,tree,5_10m,high,claude_b,
+diamond_head_031,tree,gt10m,high,claude_b,
+diamond_head_032,tall_herbaceous,,medium,claude_b,dry grass
+diamond_head_033,tall_herbaceous,,low,claude_b,just outside tree line
+diamond_head_034,tree,3_5m,medium,claude_b,
+diamond_head_035,tree,5_10m,high,claude_b,
+diamond_head_036,shrub_lt2m,,medium,claude_b,low scrub on slope
+diamond_head_037,tree,5_10m,high,claude_b,
+diamond_head_038,tree,5_10m,high,claude_b,
+diamond_head_039,tree,3_5m,medium,claude_b,near parking edge
+diamond_head_040,tree,lt3m,medium,claude_b,
+diamond_head_041,tree,5_10m,high,claude_b,
+diamond_head_042,tree,5_10m,high,claude_b,
+diamond_head_043,tree,5_10m,high,claude_b,
+diamond_head_044,tree,lt3m,medium,claude_b,
+diamond_head_045,tall_herbaceous,,medium,claude_b,grass beside crown
+diamond_head_046,tree,5_10m,high,claude_b,
+diamond_head_047,tree,5_10m,high,claude_b,
+diamond_head_048,tall_herbaceous,,low,claude_b,gap between tree rows
+diamond_head_049,tree,lt3m,medium,claude_b,low woody canopy
+ewa_gentry_000,tree,5_10m,medium,claude_b,small tree between houses
+ewa_gentry_001,tree,gt10m,high,claude_b,
+ewa_gentry_002,tree,gt10m,high,claude_b,
+ewa_gentry_003,ground_pavement,,high,claude_b,golf lawn
+ewa_gentry_004,tree,5_10m,medium,claude_b,
+ewa_gentry_005,ground_pavement,,high,claude_b,lawn
+ewa_gentry_006,building,,high,claude_b,
+ewa_gentry_007,ground_pavement,,high,claude_b,golf lawn
+ewa_gentry_008,tree,gt10m,high,claude_b,
+ewa_gentry_009,tree,5_10m,high,claude_b,
+ewa_gentry_010,other_structure,,low,claude_b,wall line behind houses
+ewa_gentry_011,ground_pavement,,low,claude_b,beside small crown
+ewa_gentry_012,ground_pavement,,high,claude_b,road
+ewa_gentry_013,ground_pavement,,high,claude_b,road
+ewa_gentry_014,tree,5_10m,medium,claude_b,yard tree
+ewa_gentry_015,tree,5_10m,medium,claude_b,crown edge
+ewa_gentry_016,tree,5_10m,medium,claude_b,tree row behind houses
+ewa_gentry_017,ground_pavement,,medium,claude_b,lawn NAIP crown offset
+ewa_gentry_018,building,,high,claude_b,
+ewa_gentry_019,shrub_lt2m,,low,claude_b,hedge on yard line
+ewa_gentry_020,tree,gt10m,high,claude_b,
+ewa_gentry_021,ground_pavement,,high,claude_b,road
+ewa_gentry_022,building,,high,claude_b,
+ewa_gentry_023,tree,gt10m,high,claude_b,
+ewa_gentry_024,ground_pavement,,low,claude_b,just outside crown edge
+ewa_gentry_025,tree,5_10m,medium,claude_b,backyard tree row
+ewa_gentry_026,ground_pavement,,high,claude_b,road
+ewa_gentry_027,tree,5_10m,medium,claude_b,small crown
+ewa_gentry_028,building,,high,claude_b,
+ewa_gentry_029,tall_herbaceous,,medium,claude_b,weedy lot
+ewa_gentry_030,tree,5_10m,medium,claude_b,
+ewa_gentry_031,tree,gt10m,high,claude_b,
+ewa_gentry_032,ground_pavement,,medium,claude_b,park grass
+ewa_gentry_033,ground_pavement,,high,claude_b,road
+ewa_gentry_034,tree,5_10m,medium,claude_b,
+ewa_gentry_035,tree,5_10m,medium,claude_b,
+ewa_gentry_036,tree,3_5m,low,claude_b,between houses
+ewa_gentry_037,tree,3_5m,low,claude_b,street tree near roof
+ewa_gentry_038,tree,5_10m,medium,claude_b,
+ewa_gentry_039,tree,5_10m,medium,claude_b,crown edge
+ewa_gentry_040,building,,medium,claude_b,roof edge
+ewa_gentry_041,tree,gt10m,high,claude_b,
+ewa_gentry_042,tree,5_10m,medium,claude_b,
+ewa_gentry_043,tree,gt10m,medium,claude_b,street tree
+ewa_gentry_044,building,,low,claude_b,roof edge near small tree
+ewa_gentry_045,ground_pavement,,high,claude_b,lawn by pond
+ewa_gentry_046,tree,gt10m,high,claude_b,
+ewa_gentry_047,tree,5_10m,medium,claude_b,tree row by fence
+ewa_gentry_048,ground_pavement,,high,claude_b,road
+ewa_gentry_049,tree,lt3m,low,claude_b,front yard plants near roof
+hoopili_000,building,,high,claude_b,
+hoopili_001,building,,medium,claude_b,
+hoopili_002,tree,5_10m,high,claude_b,
+hoopili_003,ground_pavement,,medium,claude_b,bare ground at tree band edge
+hoopili_004,tree,5_10m,medium,claude_b,small crown
+hoopili_005,ground_pavement,,medium,claude_b,road under wire
+hoopili_006,ground_pavement,,high,claude_b,road
+hoopili_007,ground_pavement,,medium,claude_b,sparse dry ground
+hoopili_008,tree,gt10m,high,claude_b,
+hoopili_009,tree,3_5m,low,claude_b,courtyard plants by roof
+hoopili_010,ground_pavement,,high,claude_b,road
+hoopili_011,building,,high,claude_b,
+hoopili_012,building,,high,claude_b,
+hoopili_013,ground_pavement,,medium,claude_b,gap between houses
+hoopili_014,tree,5_10m,medium,claude_b,street tree near wire
+hoopili_015,tree,5_10m,high,claude_b,
+hoopili_016,tree,5_10m,medium,claude_b,crown edge
+hoopili_017,ground_pavement,,medium,claude_b,between houses
+hoopili_018,ground_pavement,,low,claude_b,shadow at roof edge
+hoopili_019,building,,medium,claude_b,
+hoopili_020,tree,5_10m,medium,claude_b,
+hoopili_021,water,,high,claude_b,
+hoopili_022,shrub_lt2m,,low,claude_b,front yard planting
+hoopili_023,tree,5_10m,medium,claude_b,street tree under wire
+hoopili_024,ground_pavement,,high,claude_b,lawn
+hoopili_025,tree,5_10m,medium,claude_b,
+hoopili_026,ground_pavement,,medium,claude_b,bare ground between crowns
+hoopili_027,tree,5_10m,high,claude_b,
+hoopili_028,tree,3_5m,medium,claude_b,
+hoopili_029,ground_pavement,,medium,claude_b,yard
+hoopili_030,tree,3_5m,medium,claude_b,
+hoopili_031,tree,5_10m,high,claude_b,
+hoopili_032,ground_pavement,,high,claude_b,dirt road
+hoopili_033,tall_herbaceous,,medium,claude_b,dry grass
+hoopili_034,tree,5_10m,medium,claude_b,
+hoopili_035,tree,5_10m,high,claude_b,
+hoopili_036,building,,high,claude_b,
+hoopili_037,building,,medium,claude_b,
+hoopili_038,tree,5_10m,high,claude_b,
+hoopili_039,tree,5_10m,high,claude_b,
+hoopili_040,ground_pavement,,medium,claude_b,lawn
+hoopili_041,tree,3_5m,low,claude_b,vegetation between roofs
+hoopili_042,tree,5_10m,high,claude_b,
+hoopili_043,tree,3_5m,medium,claude_b,small tree between houses
+hoopili_044,ground_pavement,,low,claude_b,shadow at roof edge
+hoopili_045,ground_pavement,,medium,claude_b,bare ground by crowns
+hoopili_046,tree,5_10m,high,claude_b,
+hoopili_047,tree,3_5m,medium,claude_b,crown edge
+hoopili_048,ground_pavement,,medium,claude_b,road
+hoopili_049,tree,5_10m,medium,claude_b,small yard tree
+kaimuki_000,ground_pavement,,high,claude_b,road
+kaimuki_001,tree,5_10m,high,claude_b,
+kaimuki_002,tree,gt10m,high,claude_b,
+kaimuki_003,building,,high,claude_b,
+kaimuki_004,building,,medium,claude_b,roof edge near wire
+kaimuki_005,ground_pavement,,medium,claude_b,
+kaimuki_006,ground_pavement,,low,claude_b,gap between houses
+kaimuki_007,shrub_lt2m,,medium,claude_b,freeway edge planting
+kaimuki_008,building,,low,claude_b,roof corner by hedge
+kaimuki_009,tree,gt10m,medium,claude_b,tree under wire
+kaimuki_010,building,,medium,claude_b,
+kaimuki_011,ground_pavement,,high,claude_b,bare soil
+kaimuki_012,ground_pavement,,medium,claude_b,gap between houses
+kaimuki_013,building,,high,claude_b,
+kaimuki_014,tree,5_10m,medium,claude_b,between houses
+kaimuki_015,tree,5_10m,medium,claude_b,
+kaimuki_016,building,,low,claude_b,roof edge
+kaimuki_017,ground_pavement,,medium,claude_b,gap between roofs
+kaimuki_018,ground_pavement,,high,claude_b,road
+kaimuki_019,ground_pavement,,low,claude_b,narrow gap between roofs
+kaimuki_020,tree,gt10m,high,claude_b,
+kaimuki_021,building,,high,claude_b,
+kaimuki_022,building,,high,claude_b,
+kaimuki_023,tree,5_10m,low,claude_b,crown over roof edge
+kaimuki_024,ground_pavement,,high,claude_b,freeway
+kaimuki_025,tree,5_10m,high,claude_b,
+kaimuki_026,building,,high,claude_b,
+kaimuki_027,tree,3_5m,medium,claude_b,hedge row
+kaimuki_028,tree,gt10m,medium,claude_b,crown edge
+kaimuki_029,building,,low,claude_b,roof edge
+kaimuki_030,tree,5_10m,medium,claude_b,
+kaimuki_031,tree,5_10m,low,claude_b,small tree at roof corner
+kaimuki_032,building,,low,claude_b,roof edge by tree
+kaimuki_033,building,,medium,claude_b,roof edge
+kaimuki_034,tree,gt10m,medium,claude_b,crown edge
+kaimuki_035,other_structure,,low,claude_b,wire over street
+kaimuki_036,building,,medium,claude_b,roof edge
+kaimuki_037,tree,5_10m,medium,claude_b,crown edge
+kaimuki_038,tree,3_5m,medium,claude_b,street tree
+kaimuki_039,tree,3_5m,medium,claude_b,street tree
+kaimuki_040,building,,high,claude_b,
+kaimuki_041,tree,5_10m,low,claude_b,between buildings
+kaimuki_042,tree,5_10m,high,claude_b,
+kaimuki_043,building,,low,claude_b,between roofs
+kaimuki_044,ground_pavement,,high,claude_b,road
+kaimuki_045,ground_pavement,,high,claude_b,road
+kaimuki_046,tree,5_10m,high,claude_b,
+kaimuki_047,building,,medium,claude_b,roof edge
+kaimuki_048,building,,medium,claude_b,
+kaimuki_049,ground_pavement,,medium,claude_b,by roof corner
+kakaako_000,ground_pavement,,high,claude_b,road
+kakaako_001,tree,gt10m,medium,claude_b,median tree edge
+kakaako_002,tree,gt10m,medium,claude_b,crown edge
+kakaako_003,building,,high,claude_b,
+kakaako_004,tree,gt10m,high,claude_b,
+kakaako_005,building,,high,claude_b,
+kakaako_006,ground_pavement,,high,claude_b,
+kakaako_007,other_structure,,low,claude_b,fence or wire line
+kakaako_008,tree,gt10m,high,claude_b,
+kakaako_009,tree,gt10m,high,claude_b,
+kakaako_010,ground_pavement,,high,claude_b,
+kakaako_011,building,,high,claude_b,
+kakaako_012,ground_pavement,,high,claude_b,road
+kakaako_013,building,,medium,claude_b,shadowed roof
+kakaako_014,palm,gt10m,medium,claude_b,median palms
+kakaako_015,tree,5_10m,medium,claude_b,crown edge
+kakaako_016,tree,5_10m,high,claude_b,
+kakaako_017,ground_pavement,,medium,claude_b,road beside wires
+kakaako_018,ground_pavement,,high,claude_b,road in shadow
+kakaako_019,ground_pavement,,high,claude_b,
+kakaako_020,tree,gt10m,high,claude_b,
+kakaako_021,ground_pavement,,low,claude_b,white surface CHM 0 maybe flat roof
+kakaako_022,ground_pavement,,high,claude_b,parking
+kakaako_023,tree,5_10m,high,claude_b,
+kakaako_024,building,,high,claude_b,
+kakaako_025,building,,high,claude_b,
+kakaako_026,ground_pavement,,high,claude_b,road
+kakaako_027,palm,gt10m,medium,claude_b,palm row
+kakaako_028,tree,5_10m,medium,claude_b,small crown
+kakaako_029,building,,high,claude_b,
+kakaako_030,tree,5_10m,high,claude_b,
+kakaako_031,tree,5_10m,high,claude_b,
+kakaako_032,ground_pavement,,high,claude_b,parking with cars
+kakaako_033,ground_pavement,,high,claude_b,road
+kakaako_034,tree,gt10m,medium,claude_b,crown edge
+kakaako_035,tree,gt10m,medium,claude_b,
+kakaako_036,building,,medium,claude_b,roof corner
+kakaako_037,tree,gt10m,high,claude_b,
+kakaako_038,tree,5_10m,high,claude_b,
+kakaako_039,tree,gt10m,high,claude_b,
+kakaako_040,ground_pavement,,medium,claude_b,gap between crowns
+kakaako_041,tree,gt10m,medium,claude_b,crown edge
+kakaako_042,tree,5_10m,medium,claude_b,median tree
+kakaako_043,tree,5_10m,high,claude_b,
+kakaako_044,ground_pavement,,high,claude_b,road
+kakaako_045,building,,high,claude_b,
+kakaako_046,tree,5_10m,medium,claude_b,street tree
+kakaako_047,tree,gt10m,high,claude_b,
+kakaako_048,ground_pavement,,high,claude_b,road
+kakaako_049,ground_pavement,,high,claude_b,road
+kalihi_valley_000,ground_pavement,,medium,claude_b,track through forest
+kalihi_valley_001,tree,5_10m,high,claude_b,
+kalihi_valley_002,tree,5_10m,high,claude_b,
+kalihi_valley_003,tree,3_5m,medium,claude_b,scrubby woody
+kalihi_valley_004,tree,3_5m,medium,claude_b,
+kalihi_valley_005,tree,3_5m,low,claude_b,terrain shadow
+kalihi_valley_006,shrub_lt2m,,low,claude_b,low brush and grass
+kalihi_valley_007,ground_pavement,,medium,claude_b,lawn by small crown
+kalihi_valley_008,tree,3_5m,medium,claude_b,shadowed
+kalihi_valley_009,tree,gt10m,high,claude_b,
+kalihi_valley_010,tree,lt3m,medium,claude_b,scrubby woody
+kalihi_valley_011,tall_herbaceous,,medium,claude_b,grass
+kalihi_valley_012,building,,high,claude_b,
+kalihi_valley_013,shrub_lt2m,,low,claude_b,shadowed canopy gap
+kalihi_valley_014,tree,gt10m,high,claude_b,
+kalihi_valley_015,tree,5_10m,high,claude_b,
+kalihi_valley_016,tree,gt10m,medium,claude_b,
+kalihi_valley_017,shrub_lt2m,,medium,claude_b,
+kalihi_valley_018,tree,lt3m,low,claude_b,shadowed
+kalihi_valley_019,shrub_lt2m,,low,claude_b,shadowed gully gap
+kalihi_valley_020,tree,5_10m,low,claude_b,deep shadow
+kalihi_valley_021,ground_pavement,,high,claude_b,lawn
+kalihi_valley_022,tree,lt3m,low,claude_b,scrub near 2 m
+kalihi_valley_023,tree,gt10m,high,claude_b,
+kalihi_valley_024,ground_pavement,,high,claude_b,lawn strip
+kalihi_valley_025,tree,5_10m,medium,claude_b,dark imagery
+kalihi_valley_026,tree,3_5m,medium,claude_b,
+kalihi_valley_027,tree,5_10m,high,claude_b,
+kalihi_valley_028,tree,gt10m,high,claude_b,
+kalihi_valley_029,tall_herbaceous,,medium,claude_b,grassy gap
+kalihi_valley_030,tree,5_10m,high,claude_b,
+kalihi_valley_031,tree,gt10m,high,claude_b,
+kalihi_valley_032,shrub_lt2m,,low,claude_b,shadowed
+kalihi_valley_033,shrub_lt2m,,low,claude_b,edge of bare slope
+kalihi_valley_034,tree,5_10m,medium,claude_b,
+kalihi_valley_035,tree,5_10m,medium,claude_b,crown boundary
+kalihi_valley_036,tall_herbaceous,,medium,claude_b,grass
+kalihi_valley_037,tree,gt10m,high,claude_b,
+kalihi_valley_038,tree,3_5m,medium,claude_b,
+kalihi_valley_039,tree,5_10m,medium,claude_b,shadowed
+kalihi_valley_040,shrub_lt2m,,medium,claude_b,
+kalihi_valley_041,tree,3_5m,medium,claude_b,
+kalihi_valley_042,tree,5_10m,medium,claude_b,shadowed
+kalihi_valley_043,tree,5_10m,high,claude_b,
+kalihi_valley_044,shrub_lt2m,,low,claude_b,shadowed canopy gap
+kalihi_valley_045,tall_herbaceous,,medium,claude_b,grass
+kalihi_valley_046,tree,5_10m,medium,claude_b,
+kalihi_valley_047,tree,5_10m,high,claude_b,
+kalihi_valley_048,building,,low,claude_b,roof corner
+kalihi_valley_049,ground_pavement,,high,claude_b,lawn
+kapiolani_park_000,ground_pavement,,medium,claude_b,gap between buildings
+kapiolani_park_001,palm,5_10m,low,claude_b,small star crown under big tree edge
+kapiolani_park_002,tree,5_10m,medium,claude_b,crown over parking
+kapiolani_park_003,ground_pavement,,high,claude_b,parking
+kapiolani_park_004,tree,5_10m,high,claude_b,
+kapiolani_park_005,ground_pavement,,medium,claude_b,
+kapiolani_park_006,ground_pavement,,medium,claude_b,lawn in shadow
+kapiolani_park_007,building,,high,claude_b,
+kapiolani_park_008,tree,5_10m,medium,claude_b,
+kapiolani_park_009,tree,gt10m,high,claude_b,
+kapiolani_park_010,building,,high,claude_b,
+kapiolani_park_011,ground_pavement,,high,claude_b,lawn
+kapiolani_park_012,ground_pavement,,high,claude_b,lawn
+kapiolani_park_013,ground_pavement,,high,claude_b,lawn
+kapiolani_park_014,tree,gt10m,medium,claude_b,
+kapiolani_park_015,tree,3_5m,low,claude_b,shadowed linear hedge or wall
+kapiolani_park_016,tree,5_10m,medium,claude_b,
+kapiolani_park_017,ground_pavement,,medium,claude_b,road in shadow
+kapiolani_park_018,ground_pavement,,high,claude_b,lawn
+kapiolani_park_019,tree,5_10m,medium,claude_b,trees by pond
+kapiolani_park_020,tree,gt10m,medium,claude_b,
+kapiolani_park_021,ground_pavement,,medium,claude_b,shadow by crown edge
+kapiolani_park_022,building,,medium,claude_b,dark roof
+kapiolani_park_023,tree,gt10m,high,claude_b,
+kapiolani_park_024,ground_pavement,,high,claude_b,sports field
+kapiolani_park_025,tree,5_10m,medium,claude_b,
+kapiolani_park_026,ground_pavement,,high,claude_b,parking
+kapiolani_park_027,tree,5_10m,high,claude_b,
+kapiolani_park_028,tree,gt10m,high,claude_b,
+kapiolani_park_029,tree,3_5m,medium,claude_b,
+kapiolani_park_030,tree,gt10m,high,claude_b,
+kapiolani_park_031,tree,5_10m,high,claude_b,
+kapiolani_park_032,ground_pavement,,low,claude_b,deep shadow by building
+kapiolani_park_033,ground_pavement,,medium,claude_b,lawn in shadow
+kapiolani_park_034,palm,gt10m,low,claude_b,compact tall crown maybe palm
+kapiolani_park_035,tree,5_10m,medium,claude_b,
+kapiolani_park_036,ground_pavement,,medium,claude_b,gap between buildings
+kapiolani_park_037,tree,gt10m,medium,claude_b,crown edge
+kapiolani_park_038,tree,5_10m,medium,claude_b,tree between buildings
+kapiolani_park_039,tree,gt10m,high,claude_b,
+kapiolani_park_040,building,,high,claude_b,
+kapiolani_park_041,tree,gt10m,high,claude_b,
+kapiolani_park_042,tree,5_10m,medium,claude_b,
+kapiolani_park_043,tree,gt10m,high,claude_b,
+kapiolani_park_044,building,,medium,claude_b,roof edge
+kapiolani_park_045,building,,high,claude_b,
+kapiolani_park_046,tree,gt10m,high,claude_b,
+kapiolani_park_047,tree,5_10m,medium,claude_b,crown edge
+kapiolani_park_048,tree,gt10m,low,claude_b,crown edge near wire
+kapiolani_park_049,ground_pavement,,low,claude_b,shadow by palms and roof
+kawainui_wetland_000,building,,medium,claude_b,
+kawainui_wetland_001,tree,5_10m,medium,claude_b,yard tree
+kawainui_wetland_002,tree,5_10m,medium,claude_b,crown edge
+kawainui_wetland_003,tall_herbaceous,,high,claude_b,marsh grass
+kawainui_wetland_004,building,,medium,claude_b,
+kawainui_wetland_005,building,,high,claude_b,
+kawainui_wetland_006,tall_herbaceous,,medium,claude_b,wetland vegetation
+kawainui_wetland_007,tree,lt3m,medium,claude_b,low thicket
+kawainui_wetland_008,tree,5_10m,medium,claude_b,small crown
+kawainui_wetland_009,tree,gt10m,high,claude_b,
+kawainui_wetland_010,ground_pavement,,medium,claude_b,mowed lot below crowns
+kawainui_wetland_011,ground_pavement,,low,claude_b,yard by hedge
+kawainui_wetland_012,tall_herbaceous,,high,claude_b,marsh grass
+kawainui_wetland_013,tall_herbaceous,,medium,claude_b,marsh grass
+kawainui_wetland_014,tree,5_10m,medium,claude_b,
+kawainui_wetland_015,tree,gt10m,medium,claude_b,
+kawainui_wetland_016,tree,gt10m,medium,claude_b,
+kawainui_wetland_017,tall_herbaceous,,medium,claude_b,tall marsh grass
+kawainui_wetland_018,ground_pavement,,high,claude_b,lawn
+kawainui_wetland_019,tree,5_10m,medium,claude_b,small tree between houses
+kawainui_wetland_020,tree,5_10m,low,claude_b,roof yard boundary
+kawainui_wetland_021,tall_herbaceous,,medium,claude_b,marsh grass
+kawainui_wetland_022,shrub_lt2m,,medium,claude_b,single shrub
+kawainui_wetland_023,tree,gt10m,high,claude_b,
+kawainui_wetland_024,tall_herbaceous,,high,claude_b,marsh grass
+kawainui_wetland_025,tree,gt10m,high,claude_b,
+kawainui_wetland_026,tall_herbaceous,,high,claude_b,marsh grass
+kawainui_wetland_027,tree,5_10m,low,claude_b,between houses
+kawainui_wetland_028,tree,5_10m,low,claude_b,crown edge
+kawainui_wetland_029,building,,medium,claude_b,roof edge
+kawainui_wetland_030,tree,3_5m,low,claude_b,vegetation strip between roofs
+kawainui_wetland_031,tree,3_5m,medium,claude_b,
+kawainui_wetland_032,tall_herbaceous,,high,claude_b,marsh grass
+kawainui_wetland_033,tall_herbaceous,,high,claude_b,marsh grass
+kawainui_wetland_034,tree,5_10m,high,claude_b,
+kawainui_wetland_035,tree,5_10m,medium,claude_b,shadowed
+kawainui_wetland_036,ground_pavement,,high,claude_b,paved path
+kawainui_wetland_037,building,,medium,claude_b,
+kawainui_wetland_038,tree,3_5m,medium,claude_b,small tree
+kawainui_wetland_039,building,,low,claude_b,shadowed roof by hedge
+kawainui_wetland_040,tall_herbaceous,,medium,claude_b,marsh grass
+kawainui_wetland_041,tree,3_5m,medium,claude_b,thicket
+kawainui_wetland_042,tall_herbaceous,,low,claude_b,uniform 3 m marsh vegetation
+kawainui_wetland_043,tree,5_10m,high,claude_b,
+kawainui_wetland_044,tall_herbaceous,,medium,claude_b,
+kawainui_wetland_045,shrub_lt2m,,medium,claude_b,wetland thicket
+kawainui_wetland_046,tree,5_10m,medium,claude_b,small tree by roof
+kawainui_wetland_047,tree,3_5m,low,claude_b,yard tree near roof
+kawainui_wetland_048,ground_pavement,,medium,claude_b,yard
+kawainui_wetland_049,tall_herbaceous,,high,claude_b,marsh grass
+makakilo_000,tree,lt3m,medium,claude_b,leaf-off dry scrub
+makakilo_001,tree,gt10m,high,claude_b,
+makakilo_002,tree,5_10m,medium,claude_b,
+makakilo_003,ground_pavement,,medium,claude_b,front yard
+makakilo_004,tree,3_5m,medium,claude_b,leaf-off dry scrub
+makakilo_005,shrub_lt2m,,medium,claude_b,dry scrub
+makakilo_006,ground_pavement,,medium,claude_b,yard between houses
+makakilo_007,ground_pavement,,medium,claude_b,parking
+makakilo_008,tree,gt10m,high,claude_b,
+makakilo_009,tree,5_10m,medium,claude_b,
+makakilo_010,ground_pavement,,medium,claude_b,lawn
+makakilo_011,shrub_lt2m,,low,claude_b,gap in dry scrub
+makakilo_012,ground_pavement,,high,claude_b,road
+makakilo_013,tree,3_5m,medium,claude_b,
+makakilo_014,tree,3_5m,medium,claude_b,
+makakilo_015,tree,gt10m,medium,claude_b,
+makakilo_016,tree,3_5m,medium,claude_b,
+makakilo_017,tall_herbaceous,,medium,claude_b,dry grass
+makakilo_018,building,,high,claude_b,
+makakilo_019,ground_pavement,,high,claude_b,dry yard
+makakilo_020,tree,3_5m,medium,claude_b,
+makakilo_021,ground_pavement,,medium,claude_b,yard between houses
+makakilo_022,building,,low,claude_b,eave in gap between houses
+makakilo_023,building,,low,claude_b,roof edge
+makakilo_024,other_structure,,low,claude_b,wall line
+makakilo_025,tree,gt10m,high,claude_b,
+makakilo_026,ground_pavement,,medium,claude_b,bare ground
+makakilo_027,tree,3_5m,medium,claude_b,dry woody scrub
+makakilo_028,tree,5_10m,medium,claude_b,
+makakilo_029,ground_pavement,,high,claude_b,
+makakilo_030,tree,5_10m,medium,claude_b,small tree
+makakilo_031,tree,5_10m,medium,claude_b,dry woody
+makakilo_032,building,,medium,claude_b,
+makakilo_033,ground_pavement,,low,claude_b,beside roof edge
+makakilo_034,tree,3_5m,medium,claude_b,dry woody
+makakilo_035,tree,5_10m,medium,claude_b,
+makakilo_036,building,,low,claude_b,roof edge by crown
+makakilo_037,tree,3_5m,medium,claude_b,
+makakilo_038,tree,5_10m,medium,claude_b,crown edge
+makakilo_039,tree,5_10m,high,claude_b,
+makakilo_040,shrub_lt2m,,medium,claude_b,dry scrub
+makakilo_041,tree,5_10m,high,claude_b,
+makakilo_042,tree,3_5m,medium,claude_b,dry woody
+makakilo_043,tree,3_5m,medium,claude_b,
+makakilo_044,ground_pavement,,high,claude_b,road
+makakilo_045,tall_herbaceous,,medium,claude_b,dry grass
+makakilo_046,tree,gt10m,medium,claude_b,crown edge
+makakilo_047,tree,3_5m,medium,claude_b,small tree
+makakilo_048,tree,3_5m,medium,claude_b,dry scrub
+makakilo_049,building,,medium,claude_b,
+manoa_lower_000,tree,gt10m,medium,claude_b,dark imagery
+manoa_lower_001,tree,5_10m,high,claude_b,
+manoa_lower_002,tree,gt10m,medium,claude_b,
+manoa_lower_003,ground_pavement,,low,claude_b,beside roof edge
+manoa_lower_004,tree,gt10m,medium,claude_b,street tree
+manoa_lower_005,shrub_lt2m,,low,claude_b,yard plants
+manoa_lower_006,building,,low,claude_b,very dark imagery
+manoa_lower_007,building,,high,claude_b,
+manoa_lower_008,tree,gt10m,medium,claude_b,crown edge
+manoa_lower_009,tree,5_10m,high,claude_b,
+manoa_lower_010,ground_pavement,,medium,claude_b,
+manoa_lower_011,ground_pavement,,low,claude_b,gap between houses
+manoa_lower_012,ground_pavement,,medium,claude_b,walkway
+manoa_lower_013,ground_pavement,,low,claude_b,shadow at roof corner
+manoa_lower_014,tree,gt10m,high,claude_b,
+manoa_lower_015,tree,gt10m,high,claude_b,
+manoa_lower_016,tree,5_10m,high,claude_b,
+manoa_lower_017,ground_pavement,,high,claude_b,lawn
+manoa_lower_018,ground_pavement,,low,claude_b,yard by plants
+manoa_lower_019,building,,medium,claude_b,
+manoa_lower_020,tree,3_5m,medium,claude_b,hedge row in shadow
+manoa_lower_021,ground_pavement,,medium,claude_b,lawn under crown edge
+manoa_lower_022,building,,high,claude_b,
+manoa_lower_023,tree,gt10m,high,claude_b,
+manoa_lower_024,building,,high,claude_b,
+manoa_lower_025,tree,gt10m,high,claude_b,
+manoa_lower_026,building,,high,claude_b,
+manoa_lower_027,tree,5_10m,medium,claude_b,
+manoa_lower_028,tree,5_10m,medium,claude_b,
+manoa_lower_029,tree,gt10m,high,claude_b,
+manoa_lower_030,building,,medium,claude_b,
+manoa_lower_031,tree,5_10m,low,claude_b,crown against building edge
+manoa_lower_032,shrub_lt2m,,low,claude_b,low plants by driveway
+manoa_lower_033,building,,medium,claude_b,
+manoa_lower_034,tree,gt10m,high,claude_b,
+manoa_lower_035,tree,gt10m,high,claude_b,
+manoa_lower_036,ground_pavement,,high,claude_b,
+manoa_lower_037,tree,gt10m,medium,claude_b,
+manoa_lower_038,tree,gt10m,high,claude_b,
+manoa_lower_039,tree,5_10m,medium,claude_b,tree between houses
+manoa_lower_040,ground_pavement,,medium,claude_b,
+manoa_lower_041,tree,5_10m,medium,claude_b,
+manoa_lower_042,tree,5_10m,medium,claude_b,
+manoa_lower_043,tree,gt10m,high,claude_b,
+manoa_lower_044,tree,gt10m,medium,claude_b,dark imagery
+manoa_lower_045,ground_pavement,,medium,claude_b,parking by crown
+manoa_lower_046,tree,gt10m,medium,claude_b,
+manoa_lower_047,tree,gt10m,high,claude_b,
+manoa_lower_048,building,,low,claude_b,roof edge
+manoa_lower_049,ground_pavement,,medium,claude_b,road under wire
+mapunapuna_000,other_structure,,high,claude_b,elevated freeway deck
+mapunapuna_001,tree,gt10m,medium,claude_b,crown edge
+mapunapuna_002,tree,5_10m,high,claude_b,
+mapunapuna_003,ground_pavement,,medium,claude_b,
+mapunapuna_004,tree,5_10m,high,claude_b,
+mapunapuna_005,building,,low,claude_b,roof edge by tree
+mapunapuna_006,ground_pavement,,medium,claude_b,
+mapunapuna_007,ground_pavement,,medium,claude_b,grassy lot
+mapunapuna_008,tree,gt10m,medium,claude_b,crown edge
+mapunapuna_009,tree,gt10m,medium,claude_b,crown edge
+mapunapuna_010,ground_pavement,,high,claude_b,
+mapunapuna_011,ground_pavement,,medium,claude_b,gap between buildings
+mapunapuna_012,ground_pavement,,medium,claude_b,parking near wire
+mapunapuna_013,ground_pavement,,high,claude_b,road
+mapunapuna_014,tree,gt10m,high,claude_b,
+mapunapuna_015,tree,gt10m,medium,claude_b,crown edge
+mapunapuna_016,tree,gt10m,high,claude_b,
+mapunapuna_017,ground_pavement,,high,claude_b,parking
+mapunapuna_018,ground_pavement,,high,claude_b,road
+mapunapuna_019,ground_pavement,,medium,claude_b,road by crown
+mapunapuna_020,tree,5_10m,medium,claude_b,
+mapunapuna_021,tree,5_10m,medium,claude_b,small crown at roof edge
+mapunapuna_022,other_structure,,medium,claude_b,elevated freeway deck
+mapunapuna_023,tree,5_10m,medium,claude_b,crown edge
+mapunapuna_024,building,,medium,claude_b,
+mapunapuna_025,tree,5_10m,medium,claude_b,crown edge
+mapunapuna_026,ground_pavement,,high,claude_b,parking
+mapunapuna_027,tree,5_10m,medium,claude_b,crown edge
+mapunapuna_028,tree,gt10m,medium,claude_b,
+mapunapuna_029,ground_pavement,,low,claude_b,shadowed gap between houses
+mapunapuna_030,tree,gt10m,medium,claude_b,trees between freeway decks
+mapunapuna_031,tree,gt10m,high,claude_b,
+mapunapuna_032,ground_pavement,,medium,claude_b,dry yard
+mapunapuna_033,ground_pavement,,medium,claude_b,yard
+mapunapuna_034,tree,5_10m,medium,claude_b,crown edge
+mapunapuna_035,tree,gt10m,medium,claude_b,trees beside freeway
+mapunapuna_036,ground_pavement,,high,claude_b,parking
+mapunapuna_037,tree,5_10m,high,claude_b,
+mapunapuna_038,tree,5_10m,medium,claude_b,crown edge
+mapunapuna_039,tree,gt10m,high,claude_b,
+mapunapuna_040,building,,high,claude_b,
+mapunapuna_041,tree,3_5m,medium,claude_b,
+mapunapuna_042,tree,gt10m,medium,claude_b,wire over crown
+mapunapuna_043,tree,5_10m,medium,claude_b,crown edge
+mapunapuna_044,building,,high,claude_b,
+mapunapuna_045,other_structure,,high,claude_b,elevated freeway deck
+mapunapuna_046,tree,5_10m,high,claude_b,tree row
+mapunapuna_047,tree,gt10m,high,claude_b,
+mapunapuna_048,building,,high,claude_b,
+mapunapuna_049,ground_pavement,,medium,claude_b,gap between houses
+moiliili_mccully_000,ground_pavement,,high,claude_b,ball field
+moiliili_mccully_001,tree,5_10m,medium,claude_b,street tree
+moiliili_mccully_002,tree,5_10m,low,claude_b,small tree at roof edge
+moiliili_mccully_003,ground_pavement,,medium,claude_b,yard
+moiliili_mccully_004,tree,5_10m,low,claude_b,small tree by roof
+moiliili_mccully_005,ground_pavement,,low,claude_b,shaded yard
+moiliili_mccully_006,ground_pavement,,medium,claude_b,
+moiliili_mccully_007,ground_pavement,,medium,claude_b,
+moiliili_mccully_008,tree,gt10m,medium,claude_b,small crown
+moiliili_mccully_009,tree,5_10m,medium,claude_b,crown edge
+moiliili_mccully_010,building,,high,claude_b,
+moiliili_mccully_011,building,,high,claude_b,
+moiliili_mccully_012,ground_pavement,,medium,claude_b,building shadow
+moiliili_mccully_013,building,,high,claude_b,
+moiliili_mccully_014,tree,gt10m,high,claude_b,
+moiliili_mccully_015,tree,5_10m,medium,claude_b,crown edge
+moiliili_mccully_016,tree,5_10m,medium,claude_b,
+moiliili_mccully_017,ground_pavement,,high,claude_b,
+moiliili_mccully_018,ground_pavement,,low,claude_b,NAIP crown offset CHM 0
+moiliili_mccully_019,ground_pavement,,high,claude_b,parking
+moiliili_mccully_020,building,,low,claude_b,tower base in shadow
+moiliili_mccully_021,ground_pavement,,medium,claude_b,road in shadow
+moiliili_mccully_022,ground_pavement,,medium,claude_b,road under wires
+moiliili_mccully_023,tree,3_5m,low,claude_b,tree at roof edge
+moiliili_mccully_024,ground_pavement,,high,claude_b,road
+moiliili_mccully_025,tree,5_10m,medium,claude_b,crown edge
+moiliili_mccully_026,building,,high,claude_b,
+moiliili_mccully_027,tree,5_10m,medium,claude_b,
+moiliili_mccully_028,tree,gt10m,medium,claude_b,
+moiliili_mccully_029,ground_pavement,,medium,claude_b,road under wires
+moiliili_mccully_030,tree,gt10m,high,claude_b,
+moiliili_mccully_031,tree,gt10m,high,claude_b,
+moiliili_mccully_032,ground_pavement,,medium,claude_b,gap between houses
+moiliili_mccully_033,ground_pavement,,high,claude_b,road
+moiliili_mccully_034,tree,5_10m,high,claude_b,
+moiliili_mccully_035,tree,5_10m,medium,claude_b,crown edge
+moiliili_mccully_036,other_structure,,medium,claude_b,overhead wires
+moiliili_mccully_037,tree,5_10m,medium,claude_b,street tree
+moiliili_mccully_038,tree,5_10m,high,claude_b,
+moiliili_mccully_039,building,,low,claude_b,gap between roofs
+moiliili_mccully_040,building,,medium,claude_b,roof edge
+moiliili_mccully_041,tree,gt10m,high,claude_b,
+moiliili_mccully_042,tree,3_5m,medium,claude_b,street tree near wire
+moiliili_mccully_043,tree,5_10m,medium,claude_b,crown edge
+moiliili_mccully_044,ground_pavement,,medium,claude_b,road under wire
+moiliili_mccully_045,building,,medium,claude_b,
+moiliili_mccully_046,tree,5_10m,low,claude_b,vegetation between buildings
+moiliili_mccully_047,tree,gt10m,high,claude_b,
+moiliili_mccully_048,building,,high,claude_b,
+moiliili_mccully_049,ground_pavement,,medium,claude_b,road in shadow
+palolo_slopes_000,ground_pavement,,medium,claude_b,road near wire
+palolo_slopes_001,tree,gt10m,high,claude_b,
+palolo_slopes_002,tree,gt10m,medium,claude_b,
+palolo_slopes_003,ground_pavement,,low,claude_b,shaded canopy gap
+palolo_slopes_004,tree,5_10m,low,claude_b,very dark imagery
+palolo_slopes_005,ground_pavement,,low,claude_b,gap by house NAIP shows foliage
+palolo_slopes_006,shrub_lt2m,,low,claude_b,roof corner plants
+palolo_slopes_007,ground_pavement,,medium,claude_b,road near wire
+palolo_slopes_008,tree,5_10m,low,claude_b,deep shadow
+palolo_slopes_009,tree,gt10m,high,claude_b,
+palolo_slopes_010,tree,lt3m,low,claude_b,deep shadow
+palolo_slopes_011,building,,medium,claude_b,
+palolo_slopes_012,building,,low,claude_b,roof edge
+palolo_slopes_013,building,,medium,claude_b,
+palolo_slopes_014,tree,gt10m,high,claude_b,
+palolo_slopes_015,tree,5_10m,medium,claude_b,tree beside roof
+palolo_slopes_016,tree,3_5m,medium,claude_b,
+palolo_slopes_017,tall_herbaceous,,medium,claude_b,dry grass
+palolo_slopes_018,ground_pavement,,low,claude_b,yard by fence
+palolo_slopes_019,tall_herbaceous,,medium,claude_b,grass and brush
+palolo_slopes_020,tree,5_10m,high,claude_b,
+palolo_slopes_021,shrub_lt2m,,low,claude_b,strip between houses
+palolo_slopes_022,tree,lt3m,low,claude_b,very dark imagery
+palolo_slopes_023,tree,gt10m,high,claude_b,
+palolo_slopes_024,shrub_lt2m,,medium,claude_b,dry scrub
+palolo_slopes_025,tree,5_10m,medium,claude_b,small crown
+palolo_slopes_026,building,,medium,claude_b,
+palolo_slopes_027,tree,5_10m,low,claude_b,very dark imagery
+palolo_slopes_028,tree,gt10m,medium,claude_b,crown edge
+palolo_slopes_029,building,,medium,claude_b,
+palolo_slopes_030,tree,3_5m,medium,claude_b,shadowed crown edge
+palolo_slopes_031,tree,5_10m,medium,claude_b,
+palolo_slopes_032,building,,low,claude_b,roof edge by gap
+palolo_slopes_033,ground_pavement,,high,claude_b,
+palolo_slopes_034,building,,low,claude_b,roof edge by trees
+palolo_slopes_035,tree,3_5m,medium,claude_b,
+palolo_slopes_036,tree,lt3m,low,claude_b,very dark imagery
+palolo_slopes_037,tree,5_10m,medium,claude_b,small tree
+palolo_slopes_038,tree,3_5m,medium,claude_b,shadowed
+palolo_slopes_039,tree,5_10m,medium,claude_b,
+palolo_slopes_040,ground_pavement,,medium,claude_b,
+palolo_slopes_041,tree,5_10m,medium,claude_b,
+palolo_slopes_042,tree,gt10m,medium,claude_b,crown edge
+palolo_slopes_043,tree,3_5m,medium,claude_b,small tree
+palolo_slopes_044,tree,3_5m,medium,claude_b,
+palolo_slopes_045,ground_pavement,,medium,claude_b,bare ground by crowns
+palolo_slopes_046,tree,5_10m,medium,claude_b,
+palolo_slopes_047,tree,5_10m,medium,claude_b,
+palolo_slopes_048,ground_pavement,,low,claude_b,shadow by roof
+palolo_slopes_049,building,,medium,claude_b,roof edge
+pearl_city_heights_000,building,,high,claude_b,
+pearl_city_heights_001,tree,3_5m,medium,claude_b,small yard tree
+pearl_city_heights_002,tree,3_5m,medium,claude_b,
+pearl_city_heights_003,building,,high,claude_b,
+pearl_city_heights_004,building,,low,claude_b,roof corner
+pearl_city_heights_005,building,,medium,claude_b,
+pearl_city_heights_006,ground_pavement,,high,claude_b,road
+pearl_city_heights_007,building,,medium,claude_b,
+pearl_city_heights_008,tree,3_5m,medium,claude_b,
+pearl_city_heights_009,tree,5_10m,high,claude_b,
+pearl_city_heights_010,building,,high,claude_b,
+pearl_city_heights_011,ground_pavement,,high,claude_b,
+pearl_city_heights_012,ground_pavement,,high,claude_b,road
+pearl_city_heights_013,ground_pavement,,medium,claude_b,road edge by tree
+pearl_city_heights_014,tree,5_10m,medium,claude_b,
+pearl_city_heights_015,tree,5_10m,high,claude_b,
+pearl_city_heights_016,building,,medium,claude_b,roof edge
+pearl_city_heights_017,building,,high,claude_b,
+pearl_city_heights_018,building,,high,claude_b,
+pearl_city_heights_019,building,,medium,claude_b,
+pearl_city_heights_020,tree,5_10m,medium,claude_b,
+pearl_city_heights_021,ground_pavement,,high,claude_b,cul-de-sac
+pearl_city_heights_022,ground_pavement,,high,claude_b,road
+pearl_city_heights_023,tree,5_10m,medium,claude_b,small tree
+pearl_city_heights_024,ground_pavement,,medium,claude_b,
+pearl_city_heights_025,tree,gt10m,medium,claude_b,
+pearl_city_heights_026,tree,gt10m,medium,claude_b,
+pearl_city_heights_027,tree,5_10m,medium,claude_b,
+pearl_city_heights_028,tree,gt10m,medium,claude_b,
+pearl_city_heights_029,ground_pavement,,low,claude_b,beside roof edge
+pearl_city_heights_030,tree,3_5m,medium,claude_b,vegetation strip
+pearl_city_heights_031,building,,low,claude_b,roof edge
+pearl_city_heights_032,building,,medium,claude_b,
+pearl_city_heights_033,building,,high,claude_b,
+pearl_city_heights_034,tree,5_10m,medium,claude_b,
+pearl_city_heights_035,building,,low,claude_b,roof corner
+pearl_city_heights_036,ground_pavement,,low,claude_b,low yard by roof
+pearl_city_heights_037,tree,gt10m,medium,claude_b,
+pearl_city_heights_038,building,,low,claude_b,roof edge
+pearl_city_heights_039,tree,3_5m,medium,claude_b,
+pearl_city_heights_040,building,,medium,claude_b,
+pearl_city_heights_041,tree,5_10m,medium,claude_b,
+pearl_city_heights_042,tree,3_5m,medium,claude_b,small tree
+pearl_city_heights_043,tree,5_10m,medium,claude_b,
+pearl_city_heights_044,building,,low,claude_b,low cover between buildings
+pearl_city_heights_045,building,,medium,claude_b,
+pearl_city_heights_046,tree,5_10m,medium,claude_b,dry woody strip
+pearl_city_heights_047,tree,5_10m,medium,claude_b,
+pearl_city_heights_048,shrub_lt2m,,low,claude_b,plants in gap between houses
+pearl_city_heights_049,ground_pavement,,low,claude_b,yard by hedge
+waiawa_mangrove_000,other_structure,,high,claude_b,elevated freeway deck
+waiawa_mangrove_001,building,,low,claude_b,roof edge by tree
+waiawa_mangrove_002,tree,3_5m,medium,claude_b,
+waiawa_mangrove_003,shrub_lt2m,,low,claude_b,shadowed canopy gap
+waiawa_mangrove_004,tree,5_10m,medium,claude_b,small tree between houses
+waiawa_mangrove_005,building,,high,claude_b,
+waiawa_mangrove_006,tree,lt3m,low,claude_b,strip between houses
+waiawa_mangrove_007,ground_pavement,,high,claude_b,
+waiawa_mangrove_008,tree,5_10m,medium,claude_b,
+waiawa_mangrove_009,tree,gt10m,medium,claude_b,crown at roof edge
+waiawa_mangrove_010,building,,high,claude_b,
+waiawa_mangrove_011,tree,lt3m,low,claude_b,crown edge near roof and wire
+waiawa_mangrove_012,building,,high,claude_b,
+waiawa_mangrove_013,other_structure,,low,claude_b,lattice frame structure
+waiawa_mangrove_014,tree,5_10m,medium,claude_b,
+waiawa_mangrove_015,tree,3_5m,medium,claude_b,small tree by roof
+waiawa_mangrove_016,tree,5_10m,high,claude_b,
+waiawa_mangrove_017,ground_pavement,,medium,claude_b,yard
+waiawa_mangrove_018,building,,high,claude_b,
+waiawa_mangrove_019,ground_pavement,,medium,claude_b,road below wire
+waiawa_mangrove_020,tree,5_10m,medium,claude_b,between crowns
+waiawa_mangrove_021,ground_pavement,,medium,claude_b,road under wire
+waiawa_mangrove_022,shrub_lt2m,,medium,claude_b,planting strip by parking
+waiawa_mangrove_023,tree,5_10m,medium,claude_b,
+waiawa_mangrove_024,ground_pavement,,high,claude_b,road
+waiawa_mangrove_025,palm,gt10m,low,claude_b,compact star crown near wires
+waiawa_mangrove_026,ground_pavement,,low,claude_b,shadowed grass
+waiawa_mangrove_027,tree,gt10m,low,claude_b,crown under wire
+waiawa_mangrove_028,tree,5_10m,medium,claude_b,
+waiawa_mangrove_029,ground_pavement,,medium,claude_b,shadow between buildings
+waiawa_mangrove_030,tree,3_5m,medium,claude_b,small tree
+waiawa_mangrove_031,tree,3_5m,medium,claude_b,small tree
+waiawa_mangrove_032,ground_pavement,,low,claude_b,gap between roofs
+waiawa_mangrove_033,ground_pavement,,medium,claude_b,freeway median strip
+waiawa_mangrove_034,tree,5_10m,medium,claude_b,yard tree
+waiawa_mangrove_035,tree,3_5m,low,claude_b,crown edge over roof
+waiawa_mangrove_036,building,,high,claude_b,
+waiawa_mangrove_037,tree,5_10m,high,claude_b,
+waiawa_mangrove_038,building,,low,claude_b,roof edge by tree
+waiawa_mangrove_039,tree,5_10m,medium,claude_b,
+waiawa_mangrove_040,other_structure,,medium,claude_b,utility pole and wires
+waiawa_mangrove_041,tree,5_10m,medium,claude_b,shadowed
+waiawa_mangrove_042,tree,3_5m,low,claude_b,small trees by roofs
+waiawa_mangrove_043,tree,gt10m,medium,claude_b,
+waiawa_mangrove_044,building,,medium,claude_b,
+waiawa_mangrove_045,other_structure,,medium,claude_b,lattice frame structure
+waiawa_mangrove_046,tree,5_10m,high,claude_b,
+waiawa_mangrove_047,tree,5_10m,medium,claude_b,
+waiawa_mangrove_048,ground_pavement,,low,claude_b,beside roof edge
+waiawa_mangrove_049,ground_pavement,,high,claude_b,parking
+waipahu_guideway_000,ground_pavement,,medium,claude_b,just outside crown
+waipahu_guideway_001,tree,gt10m,medium,claude_b,crown edge
+waipahu_guideway_002,tree,5_10m,medium,claude_b,
+waipahu_guideway_003,ground_pavement,,high,claude_b,road
+waipahu_guideway_004,tree,5_10m,low,claude_b,shadowed between buildings
+waipahu_guideway_005,building,,low,claude_b,roof edge
+waipahu_guideway_006,building,,medium,claude_b,
+waipahu_guideway_007,ground_pavement,,medium,claude_b,yard
+waipahu_guideway_008,tree,5_10m,medium,claude_b,crown near wire
+waipahu_guideway_009,other_structure,,low,claude_b,wire over gap between tree rows
+waipahu_guideway_010,building,,high,claude_b,
+waipahu_guideway_011,ground_pavement,,high,claude_b,road
+waipahu_guideway_012,building,,low,claude_b,roof edge gap
+waipahu_guideway_013,ground_pavement,,high,claude_b,road
+waipahu_guideway_014,tree,5_10m,medium,claude_b,
+waipahu_guideway_015,tree,5_10m,medium,claude_b,
+waipahu_guideway_016,tree,gt10m,high,claude_b,
+waipahu_guideway_017,ground_pavement,,high,claude_b,parking with cars
+waipahu_guideway_018,building,,high,claude_b,
+waipahu_guideway_019,ground_pavement,,high,claude_b,
+waipahu_guideway_020,tree,gt10m,medium,claude_b,
+waipahu_guideway_021,ground_pavement,,medium,claude_b,
+waipahu_guideway_022,building,,medium,claude_b,large roof
+waipahu_guideway_023,tree,5_10m,low,claude_b,small tree among roofs
+waipahu_guideway_024,building,,low,claude_b,gap between roofs
+waipahu_guideway_025,tree,5_10m,medium,claude_b,small tree between houses
+waipahu_guideway_026,ground_pavement,,low,claude_b,beside roof edge
+waipahu_guideway_027,tree,5_10m,medium,claude_b,
+waipahu_guideway_028,tree,5_10m,medium,claude_b,
+waipahu_guideway_029,building,,low,claude_b,low roof or carport
+waipahu_guideway_030,tree,3_5m,low,claude_b,crown edge by roof
+waipahu_guideway_031,tree,gt10m,high,claude_b,
+waipahu_guideway_032,building,,low,claude_b,roof edge by tree
+waipahu_guideway_033,ground_pavement,,medium,claude_b,shadow between buildings
+waipahu_guideway_034,tree,5_10m,medium,claude_b,parking lot tree
+waipahu_guideway_035,tree,gt10m,high,claude_b,
+waipahu_guideway_036,ground_pavement,,high,claude_b,road
+waipahu_guideway_037,tree,gt10m,medium,claude_b,
+waipahu_guideway_038,tree,gt10m,high,claude_b,
+waipahu_guideway_039,tree,5_10m,medium,claude_b,street tree near wire
+waipahu_guideway_040,building,,high,claude_b,
+waipahu_guideway_041,tree,3_5m,medium,claude_b,
+waipahu_guideway_042,tree,5_10m,medium,claude_b,crown edge
+waipahu_guideway_043,tree,3_5m,low,claude_b,garden plants by building
+waipahu_guideway_044,ground_pavement,,low,claude_b,gap between crowns
+waipahu_guideway_045,ground_pavement,,high,claude_b,parking
+waipahu_guideway_046,tree,gt10m,high,claude_b,
+waipahu_guideway_047,building,,low,claude_b,roof edge by small tree
+waipahu_guideway_048,building,,medium,claude_b,
+waipahu_guideway_049,ground_pavement,,high,claude_b,parking

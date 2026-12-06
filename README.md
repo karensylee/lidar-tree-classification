@@ -39,7 +39,8 @@ and 2021-2023 NAIP imagery.
     Hawaiʻi Tree Canopy Viewer 9.6%.
   - With the method held constant, canopy on these parcels changed by only about −0.3 to +0.2
     percentage points from 2013 to 2023.
-  - The 800 pilot points are labelled, provisionally by an AI interpreter pending a human audit
+  - The 800 pilot points are labelled, provisionally, by two independent AI interpreters (97.8%
+    agreement on tree-or-not), pending a human audit
     ([`labels/PROTOCOL.md`](reports/canopy_checkpoint/labels/PROTOCOL.md)).
     - The production map is precise (97% user's accuracy) but misses about a fifth of the canopy
       (79% producer's accuracy at 3 m).

@@ -5,9 +5,11 @@ Run 2026-12-05 (`python -m oahu_lidar.canopy.cli pilot`, then `checkpoint`). Eve
 blocks of 1 km² across ten landscape strata inside the 2013 study area (`S13`).
 
 **Status: stopped at the gate.**
-- All 800 development points are labelled, **provisionally, by an AI interpreter** (Claude Opus 5.5;
-  [`labels/PROTOCOL.md`](labels/PROTOCOL.md)).
-- A person has not yet checked them. A 100-point audit set is ready (section 6).
+- All 800 development points are labelled, **provisionally, by two independent AI interpreters**
+  ([`labels/PROTOCOL.md`](labels/PROTOCOL.md)).
+  - They agree on tree-or-not at 97.8% of points (kappa 0.95).
+  - Every disagreement is a roof edge beside a crown.
+- A person has not yet checked them. A 111-point audit set is ready (section 6).
 - Accuracy results: [`ACCURACY_TABLES.md`](ACCURACY_TABLES.md) (section 1, finding 5).
 - The island-wide run waits for `config/canopy_decision.yaml`.
 
@@ -52,7 +54,7 @@ blocks of 1 km² across ten landscape strata inside the 2013 study area (`S13`).
      but so may be some real trees.
    - The labels (finding 5) say A is the more accurate map. At the labelled points A misses 22 trees
      at 3 m against D's 52, with about the same commission.
-5. **Accuracy at the 795 labelled points** (provisional, AI interpreter).
+5. **Accuracy at the 795 labelled points** (provisional, AI interpreters).
    - Method: stratified by block and map class, weighted by land area, 95% CI. Details in
      [`ACCURACY_TABLES.md`](ACCURACY_TABLES.md).
 
@@ -64,6 +66,10 @@ blocks of 1 km² across ten landscape strata inside the 2013 study area (`S13`).
 
    - **A is precise but conservative.** It misses about a fifth of the canopy, at every threshold
      from 2 to 5 m (producer's 76-80%).
+   - **The result does not depend on which interpreter is used.** At 3 m:
+     - first interpreter: user's 97.2%, producer's 79.8%;
+     - second interpreter: 96.2% and 81.1%;
+     - the 778 points both agree on: 97.6% and 81.7%.
    - **Omission (22 points at 3 m):** 15 trees failed the per-block NDVI test, 11 of them with lidar
      structure present but bright NAIP, where structure alone is not accepted. The other 7 passed both
      tests and were removed at crown edges by the cover, opening or shape filters.
@@ -131,12 +137,16 @@ Block figures (NAIP, CHM, canopy 2023 and 2013): [`figures/blocks/`](figures/blo
 
 1. **Human audit of the AI labels.** The 800 points are labelled by an AI interpreter
    ([`labels/PROTOCOL.md`](labels/PROTOCOL.md)).
-   - **What to label:** a person should label the 100 audit chips in `canopy/pilot/chips_audit/`:
-     all 44 disagreements plus 56 random agreements.
+   - **What to label:** a person should label the 111 audit chips in `canopy/pilot/chips_audit/`:
+     - the 44 points where map and labels disagree;
+     - the 11 extra points where the two AI interpreters disagree;
+     - 56 random others.
    - **How:** use [`tools/label_points.html`](../../tools/label_points.html) and save
      `labels_<initials>.csv` in `labels/`.
    - **Then run** `python -m oahu_lidar.canopy.cli labels`. It reports the person-versus-AI agreement
      and recomputes the accuracy, using the person's labels where they exist.
+   - **Why it still matters:** both interpreters are the same kind of model. Their 97.8% agreement
+     shows consistency, not independent truth.
 2. **UVM originals.** The C1 data request (rasters, threshold, minimum mapping unit) would explain the
    4.7 pp method gap directly. It is drafted in [`../canopy/BASELINE.md`](../canopy/BASELINE.md) and
    has not been sent.

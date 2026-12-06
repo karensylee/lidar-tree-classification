@@ -4,7 +4,18 @@
 
 `labels_claude.csv` (800 points) was labelled on 2026-12-05 by an AI interpreter, Claude Opus 5.5
 (`claude-opus-5-5`), at the project owner's request, in place of the two human interpreters the protocol
-asked for. **No person has labelled these points yet.** Treat the labels as provisional until the audit
+asked for.
+
+`labels_claude_b.csv` (800 points) is a second, independent AI interpretation.
+- **Who:** a fresh Claude subagent that had not seen the first labels or any results.
+- **Instructions:** the same rules and chip sheets. It was told not to open the report folder, the
+  sampling strata or the rasters, and it reported opening only the chip sheets and its own output.
+- **Agreement:** the two agree on the exact label at 92.1% of points, and on tree-or-not at 97.8%
+  (Cohen's kappa 0.95). All 18 tree-or-not disagreements are points on a roof edge under or beside a
+  crown.
+
+**No person has labelled these points yet.** The two interpreters are the same kind of model, so their
+agreement shows consistency, not independent truth. Treat the labels as provisional until the audit
 below is done.
 
 ## What the interpreter saw
@@ -57,13 +68,17 @@ variant. Chips were read in point-id order, six per sheet.
 
 ## Audit by a person (recommended before the labels are used for decisions)
 
-`audit_points.csv` lists 100 points: all 44 where map and label disagree at 3 m, and 56 random
-agreements (seed 20261205).
+`audit_points.csv` lists 111 points (seed 20261205):
+- all 44 where the map and the first labels disagree at 3 m;
+- 11 more where the two AI interpreters disagree on tree-or-not (or one marked `unsure`);
+- 56 random others.
 
 - **Chips:** copied, blind and sorted by id, to `canopy/pilot/chips_audit/`.
 - **Labelling:** label them with `tools/label_points.html` and save the export here as
   `labels_<initials>.csv`.
-- **Do not open `audit_points.csv` before labelling:** its `group` column says which points are
-  disagreements.
-- **Recompute:** `python -m oahu_lidar.canopy.cli labels`. Where a person and the AI both labelled a
-  point, the person's label is used, and the report gives their agreement.
+- **Do not open `audit_points.csv` or the AI label files before labelling:** the `group` column says
+  which points are disagreements.
+- **Recompute:** `python -m oahu_lidar.canopy.cli labels`.
+  - Where a person labelled a point, their label is used. Otherwise `claude` is used, then `claude_b`.
+  - The report gives every pairwise agreement and the accuracy against each interpreter and against
+    the consensus.

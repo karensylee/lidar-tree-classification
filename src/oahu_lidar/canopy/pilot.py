@@ -578,7 +578,7 @@ def map_values_at_points(cfg):
 
 
 TREE_LABELS = {"tree", "palm"}
-AI_INTERPRETER = "claude"
+AI_PREFIX = "claude"  # interpreter names starting with this are AI interpreters
 
 
 def _sample(cfg, pts, name, decode):
@@ -618,7 +618,40 @@ def _stratified(df, y, x=None):
     return float(r), float(np.sqrt(var))
 
 
-def pilot_accuracy(cfg, label_dir):
+def _agreement(labels):
+    """Pairwise agreement between interpreters: exact label, and tree/palm vs not with Cohen's kappa."""
+    wide = labels.pivot_table(index="point_id", columns="interpreter", values="label", aggfunc="first")
+    names, out = list(wide.columns), {}
+    for i, a in enumerate(names):
+        for b in names[i + 1:]:
+            w = wide[[a, b]].dropna()
+            if w.empty:
+                continue
+            ca, cb = w[a].isin(TREE_LABELS), w[b].isin(TREE_LABELS)
+            po = float((ca == cb).mean())
+            pe = float(ca.mean() * cb.mean() + (1 - ca.mean()) * (1 - cb.mean()))
+            out[f"{a}|{b}"] = {"n": int(len(w)), "label_share": float((w[a] == w[b]).mean()),
+                               "canopy_share": po, "canopy_kappa": (po - pe) / (1 - pe) if pe < 1 else np.nan}
+    return out
+
+
+def _reference(labels, use):
+    """One label per point. use='combined': a person's label first, then AI interpreters in name order;
+    use='consensus': only points where every interpreter who labelled it agrees on tree/palm vs not;
+    any other value: that interpreter's labels only."""
+    if use == "consensus":
+        canopy = labels.assign(c=labels["label"].isin(TREE_LABELS)).groupby("point_id")["c"].nunique()
+        unsure = labels.groupby("point_id")["label"].apply(lambda x: (x == "unsure").any())
+        keep = canopy[(canopy == 1) & ~unsure].index
+        labels = labels[labels["point_id"].isin(keep)]
+    elif use != "combined":
+        labels = labels[labels["interpreter"] == use]
+    labels = labels.assign(_ai=labels["interpreter"].str.startswith(AI_PREFIX)) \
+        .sort_values(["_ai", "interpreter"], kind="stable")
+    return labels.drop_duplicates("point_id", keep="first")
+
+
+def pilot_accuracy(cfg, label_dir, use="combined"):
     """Production map (variant A) against interpreter labels on the pilot points (development set).
 
     Reference canopy at threshold h: the point is labelled tree or palm and the 2023 CHM at the point is
@@ -630,17 +663,15 @@ def pilot_accuracy(cfg, label_dir):
     from pathlib import Path
     labels = pd.concat([pd.read_csv(f) for f in sorted(Path(label_dir).glob("labels_*.csv"))], ignore_index=True)
     pts = pd.read_csv(cfg["_paths"]["pilot"] / "points_with_strata.csv")
-    out = {"interpreters": sorted(labels["interpreter"].unique().tolist()), "n_labels": int(len(labels))}
+    out = {"interpreters": sorted(labels["interpreter"].unique().tolist()), "n_labels": int(len(labels)),
+           "reference": use}
     if labels["interpreter"].nunique() > 1:
-        wide = labels.pivot_table(index="point_id", columns="interpreter", values="label", aggfunc="first").dropna()
-        a, b = wide.iloc[:, 0], wide.iloc[:, 1]
-        out["interpreter_agreement"] = {"n": int(len(wide)), "share": float((a == b).mean()),
-                                        "canopy_share": float((a.isin(TREE_LABELS) == b.isin(TREE_LABELS)).mean())}
-    # a person's label takes precedence over the AI interpreter's ("claude") where both exist
-    labels = labels.assign(_ai=labels["interpreter"].eq(AI_INTERPRETER)).sort_values("_ai", kind="stable")
-    final = labels.drop_duplicates("point_id", keep="first")
+        out["interpreter_agreement"] = _agreement(labels)
+    final = _reference(labels, use)
+    n_points = final["point_id"].nunique()
     final = final[final["label"] != "unsure"]
-    out["n_unsure_dropped"] = int(labels["point_id"].nunique() - final["point_id"].nunique())
+    out["n_points"] = int(n_points)
+    out["n_unsure_dropped"] = int(n_points - final["point_id"].nunique())
     out["label_source"] = final["interpreter"].value_counts().to_dict()
     chm = _sample(cfg, pts, "chm_dm", lambda v: v / 10)
     df = final.merge(pts, on="point_id").merge(map_values_at_points(cfg), on="point_id").merge(chm, on="point_id")
@@ -710,6 +741,23 @@ def accuracy_report(cfg, label_dir=None):
              f"passed in {int(((fn['ndvi_pass'] == 1) & (fn['structure_pass'] == 1)).sum())} (removed by cover, "
              f"opening or shape filters)", "",
              "Point-level table with evidence flags: `points_labelled.csv`."]
+    if len(out["interpreters"]) > 1:
+        lines += ["", "## Interpreters", "",
+                  "| pair | points | same label % | same tree-or-not % | kappa (tree or not) |", "|---|---|---|---|---|"]
+        for pair, a in out["interpreter_agreement"].items():
+            lines.append(f"| {pair.replace('|', ' / ')} | {a['n']} | {100 * a['label_share']:.1f} | "
+                         f"{100 * a['canopy_share']:.1f} | {a['canopy_kappa']:.2f} |")
+        lines += ["", f"Accuracy at {h} m by reference (combined = a person first, then AI interpreters in name "
+                  "order; consensus = only points where all interpreters agree on tree-or-not):", "",
+                  "| reference | points | map canopy % | reference canopy % | user's % | producer's % |",
+                  "|---|---|---|---|---|---|"]
+        for use in ["combined", "consensus", *out["interpreters"]]:
+            o, _ = pilot_accuracy(cfg, label_dir or rdir / "labels", use=use)
+            w = o["by_threshold"][str(h)]["weighted"]
+            lines.append(f"| {use} | {o['by_threshold'][str(h)]['n']} | {pct(w['map_canopy_pct'])} | "
+                         f"{pct(w['ref_canopy_pct'])} | {pct(w['users_canopy'])} | {pct(w['producers_canopy'])} |")
+            out.setdefault("by_reference", {})[use] = o["by_threshold"]
+        (rdir / "accuracy_pilot.json").write_text(json.dumps(out, indent=2, default=str))
     (rdir / "ACCURACY_TABLES.md").write_text("\n".join(lines) + "\n")
     return out
 
@@ -746,19 +794,24 @@ def viewer_compare(cfg):
 
 
 def make_audit_set(cfg, n_agree=56, seed=20261205):
-    """Chips for a person to check the AI labels: every disagreement at sample_h plus a random draw of
-    agreements, copied (blind, sorted by id) to canopy/pilot/chips_audit/."""
+    """Chips for a person to check the AI labels: every map-label disagreement at sample_h, every point
+    where the interpreters disagree on tree or not, and a random draw of the rest, copied (blind, sorted
+    by id) to canopy/pilot/chips_audit/."""
     import shutil
     rdir = cfg["_paths"]["report"].parent / "canopy_checkpoint"
     pts = pd.read_csv(rdir / "points_labelled.csv")
     h = cfg["pilot"]["sample_h"]
     dis = pts[pts[f"ref_h{h}"] != pts[f"map_h{h}_bool"]]
-    agree = pts.drop(dis.index).sample(n=n_agree, random_state=seed)
-    audit = pd.concat([dis.assign(group="disagreement"), agree.assign(group="agreement")])
+    labels = pd.concat([pd.read_csv(f) for f in sorted((rdir / "labels").glob("labels_*.csv"))])
+    split = labels.assign(c=labels["label"].isin(TREE_LABELS)).groupby("point_id")["c"].nunique()
+    split = pts[pts["point_id"].isin(split[split > 1].index) & ~pts.index.isin(dis.index)]
+    agree = pts.drop(dis.index.union(split.index)).sample(n=n_agree, random_state=seed)
+    audit = pd.concat([dis.assign(group="map_disagreement"), split.assign(group="interpreter_disagreement"),
+                       agree.assign(group="agreement")])
     audit[["point_id", "group"]].sort_values("point_id").to_csv(rdir / "labels" / "audit_points.csv", index=False)
     out = cfg["_paths"]["pilot"] / "chips_audit"
     shutil.rmtree(out, ignore_errors=True)
     out.mkdir()
     for pid in audit["point_id"]:
         shutil.copy(cfg["_paths"]["pilot"] / "chips_all" / f"{pid}.png", out / f"{pid}.png")
-    return {"n": len(audit), "disagreements": len(dis), "agreements": n_agree, "folder": str(out)}
+    return {"n": len(audit), **audit["group"].value_counts().to_dict(), "folder": str(out)}
