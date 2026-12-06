@@ -28,6 +28,10 @@ PRODUCTS = {"canopy": "uint8", "chm_dm": "uint16", "evidence": "uint8", "land": 
 _W = {}
 
 
+class NoLidar(Exception):
+    """The 2023 point cloud has no points over the tile: a coverage gap, not a failure to retry."""
+
+
 def decision(cfg):
     ok, d = checkpoint.canopy_gate_open(cfg["_config_path"])
     if not ok:
@@ -61,7 +65,7 @@ def _init_worker(config_path):
 
 def _done(outdir, tile):
     j = outdir / f"{tile}.json"
-    return j.exists() and json.loads(j.read_text()).get("status") == "ok"
+    return j.exists() and json.loads(j.read_text()).get("status") in ("ok", "no_lidar")
 
 
 def run_tile(tile, x0, y0, outdir, size=500):
@@ -73,10 +77,15 @@ def run_tile(tile, x0, y0, outdir, size=500):
     buf = cfg["data"]["tile_buffer_m"]
     bounds = (core[0] - buf, core[1] - buf, core[2] + buf, core[3] + buf)
     box = shapely.box(*bounds)
-    pts = pilot.fetch_points(_W["sess"], cfg, "2023", bounds)
+    try:
+        pts = pilot.fetch_points(_W["sess"], cfg, "2023", bounds)
+    except RuntimeError as e:
+        if "no EPT points" in str(e):
+            raise NoLidar(str(e)) from e
+        raise
     t_fetch = time.time() - t0
     if len(pts["x"]) == 0:
-        raise RuntimeError("no lidar points")
+        raise NoLidar("no lidar points")
     bl = _W["bldg"].geometry.values[_W["bldg"].sindex.query(box)]
     land = shapely.clip_by_rect(_W["land"], *bounds)
     grid = method.Grid.from_bounds(bounds, cfg["method"]["cell_m"])
@@ -121,6 +130,10 @@ def _attempt(tile, x0, y0, outdir, retries):
     for k in range(retries + 1):
         try:
             return run_tile(tile, x0, y0, outdir)
+        except NoLidar as e:
+            err = {"tile": tile, "status": "no_lidar", "error": str(e)}
+            (outdir / f"{tile}.json").write_text(json.dumps(err))
+            return err
         except Exception as e:
             err = {"tile": tile, "status": "error", "attempt": k + 1, "error": repr(e),
                    "trace": traceback.format_exc()[-2000:]}
@@ -155,7 +168,7 @@ def run(cfg, extent="S13", workers=None, limit=None):
         for i, f in enumerate(as_completed(futs), 1):
             r = f.result()
             n_ok += r["status"] == "ok"
-            n_err += r["status"] != "ok"
+            n_err += r["status"] == "error"
             with logf.open("a") as fh:
                 fh.write(json.dumps({"utc": datetime.now(timezone.utc).isoformat(), "extent": extent,
                                      **{k: r.get(k) for k in ("tile", "status", "seconds", "error")}}) + "\n")
@@ -235,7 +248,10 @@ def checks(cfg, extent, n_edges=200, repro_share=0.01, seed=20261206):
     missing = tiles[~tiles["tile"].isin(ok["tile"])]
     out = {"extent": extent, "tiles": len(tiles), "tiles_ok": len(ok), "tiles_missing": len(missing),
            "missing_land_km2": float(sum(g.intersection(clip).area for g in missing.geometry) / 1e6),
-           "errors": df[df["status"] != "ok"][["tile", "error"]].to_dict("records") if "error" in df else []}
+           "errors": df[df["status"] == "error"][["tile", "error"]].to_dict("records") if "error" in df else [],
+           "no_lidar_tiles": int((df["status"] == "no_lidar").sum()),
+           "no_lidar_land_km2": float(sum(g.intersection(clip).area for g in
+                                          tiles[tiles["tile"].isin(df.loc[df["status"] == "no_lidar", "tile"])].geometry) / 1e6)}
     cov = ok["data_coverage_of_land"]
     out["lidar_coverage_of_land"] = float((cov * ok["land_m2"]).sum() / ok["land_m2"].sum()) if len(ok) else None
     rng = random.Random(seed)
