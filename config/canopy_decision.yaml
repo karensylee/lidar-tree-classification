@@ -1,0 +1,23 @@
+# Checkpoint C-G decision (see reports/canopy_checkpoint/CHECKPOINT.md, section 7).
+approved: true
+decided_by: "project owner"
+date: "2026-12-06"
+
+h_min: 3.0                      # primary canopy threshold (m)
+h_cmp: 2.0                      # threshold closest to UVM 2013 on the bridge parcels; reported alongside
+classifier: rules               # production variant A, unchanged
+extents: [S13, OAHU]
+landcover_possible: false       # C8 not run
+send_data_request: false        # the C1 draft is not sent
+boundaries: reconstructed
+reporting: "2023 estimate (C6 stratified) plus the same-method 2013-2023 change; never compared with 19%/20% without the method gap"
+
+checkpoint_evidence:
+  pilot_canopy_users_acc: 0.993         # 3 m, area-weighted, human-audited reference
+  pilot_canopy_producers_acc: 0.858
+  bridge_bias_at_h_min_pct_points: -6.15   # 2013 lidar (C) minus UVM 2013 at 3 m, bridge parcels
+  density_effect_pct_points: 2.65          # full-density minus 2013-density 2023 lidar at 3 m
+  est_hours_S13: 14
+  est_hours_OAHU: 40
+
+notes: "Labels: two AI interpreters (800 points) plus a human audit of 111 points (labels_anon.csv), which takes precedence."
