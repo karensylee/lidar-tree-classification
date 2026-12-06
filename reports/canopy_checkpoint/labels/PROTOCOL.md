@@ -14,9 +14,15 @@ asked for.
   (Cohen's kappa 0.95). All 18 tree-or-not disagreements are points on a roof edge under or beside a
   crown.
 
-**No person has labelled these points yet.** The two interpreters are the same kind of model, so their
-agreement shows consistency, not independent truth. Treat the labels as provisional until the audit
-below is done.
+`labels_anon.csv` (111 points) is the human audit, labelled on 2026-12-06 with
+`tools/label_points.html`. Where it exists it is the reference.
+- **Random points (55):** the person agrees with the AI labels on tree-or-not 96% of the time.
+- **Points where map and AI disagreed (44):** the person sided with the map on 29.
+  - The AIs had labelled crowns overhanging roofs as "building". The person labelled 19 of those 22
+    as tree or palm.
+  - The person labelled 6 AI "tree" points as tall herbaceous cover.
+- **Where it leaves the AI labels:** on the points no person checked, they are a fair reference. On
+  roof-and-crown edges they are biased toward "building".
 
 ## What the interpreter saw
 
@@ -66,7 +72,7 @@ variant. Chips were read in point-id order, six per sheet.
 4. Crown-edge points are judged at about 0.5 m from a 40 m window, so edge calls carry most of the
    uncertainty. Agreement with the map is 98% on high-confidence labels and 77% on low-confidence ones.
 
-## Audit by a person (recommended before the labels are used for decisions)
+## Audit by a person (done 2026-12-06, `labels_anon.csv`)
 
 `audit_points.csv` lists 111 points (seed 20261205):
 - all 44 where the map and the first labels disagree at 3 m;

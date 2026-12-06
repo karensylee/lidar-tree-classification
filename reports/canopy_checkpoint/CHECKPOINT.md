@@ -5,11 +5,15 @@ Run 2026-12-05 (`python -m oahu_lidar.canopy.cli pilot`, then `checkpoint`). Eve
 blocks of 1 km² across ten landscape strata inside the 2013 study area (`S13`).
 
 **Status: stopped at the gate.**
-- All 800 development points are labelled, **provisionally, by two independent AI interpreters**
+- All 800 development points are labelled. A person audited 111 of them on 2026-12-06
   ([`labels/PROTOCOL.md`](labels/PROTOCOL.md)).
-  - They agree on tree-or-not at 97.8% of points (kappa 0.95).
-  - Every disagreement is a roof edge beside a crown.
-- A person has not yet checked them. A 111-point audit set is ready (section 6).
+  - **Who labelled what:** two independent AI interpreters labelled all 800. The person labelled
+    every disputed point: all 44 where map and AI disagreed, all 11 where the two AIs disagreed, and
+    56 random others.
+  - **Which labels count:** the person's labels are used wherever they exist, so every disputed
+    point carries a human label.
+  - **Agreement:** on the random points, the person agrees with the AI labels on tree-or-not 96% of
+    the time. On disputed points the person mostly sided with the map (section 1, finding 5).
 - Accuracy results: [`ACCURACY_TABLES.md`](ACCURACY_TABLES.md) (section 1, finding 5).
 - The island-wide run waits for `config/canopy_decision.yaml`.
 
@@ -23,14 +27,14 @@ blocks of 1 km² across ten landscape strata inside the 2013 study area (`S13`).
      on the same parcels.
    - UVM's land cover maps more canopy than both. Its height threshold and minimum mapping unit were
      never published.
-   - **Revised after the labels (finding 5):** our lidar maps also under-map canopy. The 2023 lidar
-     thinned to 2013 density (B, the same rule as the 2013 map) finds only 72% of the canopy at the
-     labelled points.
-   - If the 2013 map (C) misses as much, the true 2013 canopy on these parcels is nearer 12-13%. That
-     would close about half of the gap to UVM. This is an inference: the 2013 map itself cannot be
-     checked against 2023 labels.
-   - The rest of the gap is UVM's method, plus possible over-mapping that the C1 data request could
-     settle.
+   - **Revised after the labels (finding 5):** our lidar maps also under-map canopy somewhat. At
+     2 m, the 2023 lidar thinned to 2013 density (B, the same rule as the 2013 map) finds 77% of the
+     canopy and maps 19.0% against a reference of 21.8%.
+   - If the 2013 map (C) misses as much, the true 2013 canopy on these parcels is nearer 11.5%. That
+     would close about a third of the 4.7 pp gap to UVM. This is an inference: the 2013 map itself
+     cannot be checked against 2023 labels.
+   - Most of the gap therefore remains UVM's method: more generous mapping of crowns, shrubs and edges,
+     which the C1 data request could confirm.
    - **Consequence:** a new estimate compared directly with "19% in 2013" will show a fall of about
      a third that is mostly method, not trees.
 2. **With the method held constant, canopy on these parcels barely changed from 2013 to 2023.**
@@ -52,34 +56,40 @@ blocks of 1 km² across ten landscape strata inside the 2013 study area (`S13`).
    - At 2 m, A maps 3.0 pp less than the 2023 height-and-cover rule (D). A requires NDVI or
      structural evidence, so height-only false positives (roof edges, poles, structures) are removed,
      but so may be some real trees.
-   - The labels (finding 5) say A is the more accurate map. At the labelled points A misses 22 trees
-     at 3 m against D's 52, with about the same commission.
-5. **Accuracy at the 795 labelled points** (provisional, AI interpreters).
+   - The labels (finding 5) say A is the more accurate map point by point: at 3 m, user's accuracy
+     99% against 88%, and producer's 86% against 88%.
+   - D's total is close to the reference only because its false positives and misses cancel.
+5. **Accuracy at the labelled points** (794 points; human labels on all 111 audited points).
    - Method: stratified by block and map class, weighted by land area, 95% CI. Details in
      [`ACCURACY_TABLES.md`](ACCURACY_TABLES.md).
 
    | Map at 3 m | Map canopy | Reference canopy | User's | Producer's |
    |---|---|---|---|---|
-   | A, production | 16.5% | 20.1 ± 1.8% | 97 ± 1% | 80 ± 7% |
-   | D, height rule, full density | 19.0% | 20.1% | 88 ± 6% | 83 ± 6% |
-   | B, height rule, 2013 density | 17.0% | 20.1% | 92 ± 5% | 78 ± 6% |
+   | A, production | 16.5% | 19.1 ± 1.5% | 99 ± 1% | 86 ± 7% |
+   | D, height rule, full density | 19.0% | 19.1% | 88 ± 6% | 88 ± 5% |
+   | B, height rule, 2013 density | 17.0% | 19.1% | 92 ± 6% | 82 ± 6% |
 
-   - **A is precise but conservative.** It misses about a fifth of the canopy, at every threshold
-     from 2 to 5 m (producer's 76-80%).
-   - **The result does not depend on which interpreter is used.** At 3 m:
-     - first interpreter: user's 97.2%, producer's 79.8%;
-     - second interpreter: 96.2% and 81.1%;
-     - the 778 points both agree on: 97.6% and 81.7%.
-   - **Omission (22 points at 3 m):** 15 trees failed the per-block NDVI test, 11 of them with lidar
-     structure present but bright NAIP, where structure alone is not accepted. The other 7 passed both
-     tests and were removed at crown edges by the cover, opening or shape filters.
-   - **Commission (22 points):** 20 are roof edges next to trees, mostly calls marked medium or low
-     confidence.
-   - **Accepting structure without NDVI off roofs:** at the labelled points this would recover 9 of
-     the missed trees but add 4 structures (a freeway deck, transmission lines, a lattice structure, a
-     roof edge). That rule needs an elevated-structure guard before it is worth adopting.
+   - **A is precise and moderately conservative.** At 3 m it finds 86% of the canopy, at 2 m 83%,
+     at 5 m 80%. False canopy is rare: user's accuracy is 96-100% at every threshold.
+   - **The human audit corrected a shared AI bias.** Both AI interpreters called crowns overhanging a
+     roof "building". The person labelled 19 of those 22 points tree or palm: seen from above, an
+     overhanging crown is canopy.
+     - The map was right on those points.
+     - The person also judged 6 points the AIs called tree to be tall herbaceous cover: tall grass or
+       cane in Kalihi Valley, Makakilo, Diamond Head and Waipahu.
+     - Before the audit, the AI-only figures were user's 97% and producer's 80%.
+   - **Omission (13 points at 3 m):**
+     - NDVI failed in 8, 5 of them with lidar structure present. Three are tall trees in lower Mānoa
+       under very dark NAIP that the dark-imagery test (RGB ≤ 45) did not flag.
+     - NDVI and structure both passed in 4 more, which were removed by the crown-edge filters.
+   - **Commission (6 points):** 3 roofs, 2 tall herbaceous, 1 structure.
+   - **Accepting structure without NDVI off roofs:** rejected. At the labelled points it would add 8
+     non-trees for 5 trees.
+   - **Possible fix still worth testing:** a per-block, or looser, dark-imagery threshold, which would
+     let structure count under shadowed NAIP.
    - **Consequence for the headline number:** report the C6 stratified estimate (Olofsson), not the
-     raw map count. On these blocks the map count is about 3.6 pp (2 m: 4.6 pp) below the reference.
+     raw map count. On these blocks the map count is 2.6 pp below the reference at 3 m, and 2.9 pp
+     below at 2 m.
 
 ## 2. What the pilot fixed along the way (all in `method.py`, with tests)
 
@@ -135,18 +145,10 @@ Block figures (NAIP, CHM, canopy 2023 and 2013): [`figures/blocks/`](figures/blo
 
 ## 6. Still open before a final decision
 
-1. **Human audit of the AI labels.** The 800 points are labelled by an AI interpreter
-   ([`labels/PROTOCOL.md`](labels/PROTOCOL.md)).
-   - **What to label:** a person should label the 111 audit chips in `canopy/pilot/chips_audit/`:
-     - the 44 points where map and labels disagree;
-     - the 11 extra points where the two AI interpreters disagree;
-     - 56 random others.
-   - **How:** use [`tools/label_points.html`](../../tools/label_points.html) and save
-     `labels_<initials>.csv` in `labels/`.
-   - **Then run** `python -m oahu_lidar.canopy.cli labels`. It reports the person-versus-AI agreement
-     and recomputes the accuracy, using the person's labels where they exist.
-   - **Why it still matters:** both interpreters are the same kind of model. Their 97.8% agreement
-     shows consistency, not independent truth.
+1. **Human audit: done (2026-12-06).** The labels in `labels/labels_anon.csv` take precedence
+   (section 1, finding 5).
+   - A second person auditing a random subset would give an interpreter-agreement figure for the
+     human reference itself, but nothing in the decisions depends on it.
 2. **UVM originals.** The C1 data request (rasters, threshold, minimum mapping unit) would explain the
    4.7 pp method gap directly. It is drafted in [`../canopy/BASELINE.md`](../canopy/BASELINE.md) and
    has not been sent.
@@ -155,10 +157,10 @@ Block figures (NAIP, CHM, canopy 2023 and 2013): [`figures/blocks/`](figures/blo
 
 ## 7. Decisions for `config/canopy_decision.yaml`
 
-| Decision | Options | Recommendation (provisional until labels) |
+| Decision | Options | Recommendation |
 |---|---|---|
 | `h_min` (primary) | 2, 2.5, 3, 4, 5 m | **3 m** for the headline: insensitive in urban areas, excludes most hedges and the haole koa understory, and accuracy is flat across thresholds (finding 5), so nothing argues for another. Report 2 m alongside as the closest to UVM (`h_cmp` = 2 m), and 5 m as a sensitivity |
-| Classifier | rules (A) or LightGBM on the evidence layers | Rules A beat height-only D. A fails the ≥ 90% producer's target (80%), so before C5 either (a) accept structure evidence off roofs with an elevated-structure guard and re-run the pilot, or (b) train LightGBM on the evidence layers with these labels. Either way the headline uses the C6 stratified estimate, which corrects the map's omission |
+| Classifier | rules (A) or LightGBM on the evidence layers | **Keep rules A.** User's 99% and producer's 86% at 3 m. Producer's is below the 90% target, but the remaining misses are few and specific. Optionally test a looser dark-imagery threshold on the pilot first (about 20 min). The headline uses the C6 stratified estimate, which corrects the omission. LightGBM is not justified by 13 omission points |
 | Extents | `S13`, `OAHU` | Both: `S13`/`U13` for continuity, Oahu because the City and County is the whole island |
 | How to report against 19% / 20% / 35% | as published, or bridge-adjusted | Report the 2023 estimate **and** the same-method change. Never subtract 19% from a lidar number without the method gap beside it |
 | C8 Possible canopy | yes / no | Yes if the City wants the planting-opportunity product; it is not needed for the canopy number |

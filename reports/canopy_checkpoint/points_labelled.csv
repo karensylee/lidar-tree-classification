@@ -1,4 +1,114 @@
 point_id,block,stratum_block,sample_stratum,label,tree_height_class,confidence,note,chm_m,ref_h3.0,map_h3.0_bool,map_h2.0,map_h2.5,map_h3.0,map_h4.0,map_h5.0,ndvi_pass,structure_pass,footprint,lidar_roof,sparse_ground,no_imagery,water_return,dark_imagery
+diamond_head_007,diamond_head,dry_leeward_shrub,map_noncanopy,tall_herbaceous,lt3m,medium,,3.0,False,False,1,1,0,0,0,0,1,0,0,0,0,0,1
+diamond_head_008,diamond_head,dry_leeward_shrub,map_canopy,tree,5_10m,high,,6.1,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
+diamond_head_011,diamond_head,dry_leeward_shrub,map_noncanopy,ground_pavement,,high,"looks like grass, so shrub_lt2m? It's not pavement, but it is ground.",0.0,False,False,0,0,0,0,0,1,0,0,0,0,0,0,0
+diamond_head_017,diamond_head,dry_leeward_shrub,map_noncanopy,ground_pavement,,high,,0.0,False,False,0,0,0,0,0,1,0,0,0,0,0,0,0
+diamond_head_018,diamond_head,dry_leeward_shrub,map_noncanopy,tree,lt3m,medium,,2.5,False,False,1,0,0,0,0,1,1,0,0,0,0,0,0
+diamond_head_020,diamond_head,dry_leeward_shrub,map_canopy,tree,5_10m,high,,4.5,True,True,1,1,1,1,0,1,1,0,0,0,0,0,0
+diamond_head_021,diamond_head,dry_leeward_shrub,map_noncanopy,tree,5_10m,high,,4.1,True,False,1,0,0,0,0,1,1,0,0,0,0,0,0
+diamond_head_031,diamond_head,dry_leeward_shrub,map_canopy,tree,gt10m,high,,18.5,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
+diamond_head_036,diamond_head,dry_leeward_shrub,map_noncanopy,shrub_lt2m,lt3m,high,,0.0,False,False,0,0,0,0,0,1,0,0,0,0,0,0,0
+diamond_head_037,diamond_head,dry_leeward_shrub,map_canopy,tree,5_10m,high,,7.8,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
+ewa_gentry_000,ewa_gentry,newer_residential,map_noncanopy,building,,high,,5.7,False,False,0,0,0,0,0,0,1,1,0,0,0,0,0
+ewa_gentry_011,ewa_gentry,newer_residential,map_noncanopy,ground_pavement,,high,,0.0,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
+ewa_gentry_022,ewa_gentry,newer_residential,map_noncanopy,building,,high,,6.5,False,False,0,0,0,0,0,0,0,0,1,0,0,0,0
+ewa_gentry_024,ewa_gentry,newer_residential,map_noncanopy,ground_pavement,,high,,0.0,False,False,0,0,0,0,0,1,0,0,0,0,0,0,0
+ewa_gentry_026,ewa_gentry,newer_residential,map_noncanopy,ground_pavement,,high,,0.0,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
+ewa_gentry_028,ewa_gentry,newer_residential,map_canopy,palm,5_10m,medium,palm tree next to buildings,6.4,True,True,1,1,1,0,0,1,1,1,0,0,0,0,0
+ewa_gentry_036,ewa_gentry,newer_residential,map_noncanopy,palm,3_5m,high,palm tree next to buildings,4.3,True,False,0,0,0,0,0,1,1,0,0,0,0,0,0
+ewa_gentry_043,ewa_gentry,newer_residential,map_canopy,tree,gt10m,high,,10.1,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
+hoopili_001,hoopili,newer_residential,map_canopy,tree,3_5m,high,,4.9,True,True,1,1,1,1,0,1,1,0,0,0,0,0,0
+hoopili_003,hoopili,newer_residential,map_noncanopy,ground_pavement,,,,0.0,False,False,0,0,0,0,0,1,0,0,0,0,0,0,0
+hoopili_004,hoopili,newer_residential,map_canopy,tree,5_10m,high,,7.1,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
+hoopili_006,hoopili,newer_residential,map_noncanopy,ground_pavement,,,,0.0,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
+hoopili_012,hoopili,newer_residential,map_noncanopy,building,,high,roof in shadow,5.4,False,False,0,0,0,0,0,0,0,1,0,0,0,0,0
+hoopili_021,hoopili,newer_residential,map_noncanopy,water,,,,0.0,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
+hoopili_025,hoopili,newer_residential,map_canopy,tree,3_5m,high,,8.0,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
+hoopili_037,hoopili,newer_residential,map_canopy,palm,3_5m,medium,,4.3,True,True,1,1,1,1,0,1,0,0,0,0,0,0,0
+hoopili_045,hoopili,newer_residential,map_noncanopy,ground_pavement,,,,0.0,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
+hoopili_047,hoopili,newer_residential,map_canopy,tree,3_5m,high,,4.7,True,True,1,1,1,1,0,1,1,0,0,0,0,0,0
+hoopili_049,hoopili,newer_residential,map_noncanopy,tree,5_10m,high,,6.2,True,False,0,0,0,0,0,0,0,0,0,0,0,0,0
+kaimuki_001,kaimuki,older_residential,map_canopy,tree,5_10m,high,,8.6,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
+kaimuki_004,kaimuki,older_residential,map_canopy,tree,5_10m,high,,5.6,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
+kaimuki_016,kaimuki,older_residential,map_canopy,tree,3_5m,high,,4.4,True,True,1,1,1,1,0,1,1,0,0,0,0,0,0
+kaimuki_018,kaimuki,older_residential,map_noncanopy,ground_pavement,,high,,0.0,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
+kaimuki_019,kaimuki,older_residential,map_noncanopy,ground_pavement,,high,,1.9,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
+kaimuki_027,kaimuki,older_residential,map_canopy,tall_herbaceous,3_5m,high,,3.6,False,True,1,1,1,0,0,1,1,0,0,0,0,0,0
+kaimuki_028,kaimuki,older_residential,map_canopy,tree,gt10m,high,,11.9,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
+kaimuki_032,kaimuki,older_residential,map_noncanopy,building,,high,,5.6,False,False,0,0,0,0,0,0,1,1,0,0,0,0,0
+kaimuki_033,kaimuki,older_residential,map_noncanopy,building,,high,,8.2,False,False,0,0,0,0,0,0,1,1,0,0,0,0,0
+kaimuki_035,kaimuki,older_residential,map_canopy,tree,5_10m,high,,6.8,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
+kaimuki_043,kaimuki,older_residential,map_canopy,tree,5_10m,,,5.6,True,True,1,1,1,1,0,1,1,1,0,0,0,0,0
+kaimuki_044,kaimuki,older_residential,map_noncanopy,ground_pavement,,high,,0.0,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
+kaimuki_047,kaimuki,older_residential,map_canopy,tree,3_5m,,,4.2,True,True,1,1,1,0,0,1,1,0,0,0,0,0,0
+kakaako_003,kakaako,dense_core,map_noncanopy,other_structure,,high,solar pv,6.0,False,False,0,0,0,0,0,0,0,1,0,0,0,0,0
+kakaako_019,kakaako,dense_core,map_noncanopy,ground_pavement,,high,,0.0,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
+kakaako_025,kakaako,dense_core,map_canopy,tree,gt10m,high,,14.8,True,True,1,1,1,1,1,1,1,1,0,1,0,0,0
+kalihi_valley_003,kalihi_valley,valley_forest,map_noncanopy,tall_herbaceous,3_5m,high,,4.3,False,False,0,0,0,0,0,0,1,0,0,0,0,0,0
+kalihi_valley_005,kalihi_valley,valley_forest,map_noncanopy,tall_herbaceous,,high,,3.6,False,False,0,0,0,0,0,0,1,0,0,0,0,0,1
+kalihi_valley_012,kalihi_valley,valley_forest,map_noncanopy,building,,,,5.0,False,False,0,0,0,0,0,0,0,1,1,0,0,0,0
+kalihi_valley_019,kalihi_valley,valley_forest,map_noncanopy,ground_pavement,,,,0.1,False,False,0,0,0,0,0,0,0,0,0,0,0,0,1
+kalihi_valley_026,kalihi_valley,valley_forest,map_noncanopy,tall_herbaceous,,medium,,4.4,False,False,0,0,0,0,0,1,1,0,0,0,0,0,1
+kalihi_valley_031,kalihi_valley,valley_forest,map_canopy,tree,gt10m,high,,14.9,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
+kalihi_valley_043,kalihi_valley,valley_forest,map_canopy,tree,5_10m,high,,9.0,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
+kalihi_valley_048,kalihi_valley,valley_forest,map_noncanopy,building,,high,,4.6,False,False,0,0,0,0,0,0,0,1,1,0,0,0,0
+kapiolani_park_010,kapiolani_park,large_park,map_noncanopy,building,,high,,6.1,False,False,0,0,0,0,0,0,0,0,1,0,0,0,0
+kapiolani_park_019,kapiolani_park,large_park,map_noncanopy,palm,5_10m,high,,5.7,True,False,0,0,0,0,0,1,1,0,0,0,0,0,0
+kapiolani_park_021,kapiolani_park,large_park,map_noncanopy,ground_pavement,,high,,0.0,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
+kapiolani_park_029,kapiolani_park,large_park,map_noncanopy,tree,3_5m,medium,,3.1,True,False,0,0,0,0,0,0,1,0,0,0,0,0,0
+kapiolani_park_039,kapiolani_park,large_park,map_canopy,tree,gt10m,high,,10.7,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
+kapiolani_park_044,kapiolani_park,large_park,map_noncanopy,building,,high,,3.7,False,False,0,0,0,0,0,0,0,1,1,0,0,0,0
+kapiolani_park_048,kapiolani_park,large_park,map_noncanopy,other_structure,,medium,power line,11.9,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
+kawainui_wetland_004,kawainui_wetland,mangrove_wetland,map_canopy,tree,5_10m,high,,6.2,True,True,1,1,1,1,1,1,0,0,0,0,0,0,0
+kawainui_wetland_016,kawainui_wetland,mangrove_wetland,map_canopy,tree,gt10m,high,,11.6,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
+kawainui_wetland_019,kawainui_wetland,mangrove_wetland,map_noncanopy,building,,high,,5.3,False,False,0,0,0,0,0,0,1,0,0,0,0,0,0
+kawainui_wetland_029,kawainui_wetland,mangrove_wetland,map_noncanopy,building,,high,,2.4,False,False,0,0,0,0,0,0,0,1,1,0,0,0,0
+kawainui_wetland_034,kawainui_wetland,mangrove_wetland,map_canopy,tree,5_10m,high,,6.9,True,True,1,1,1,1,1,1,1,1,0,0,0,0,0
+kawainui_wetland_037,kawainui_wetland,mangrove_wetland,map_canopy,palm,5_10m,high,,5.8,True,True,1,1,1,1,0,1,1,0,0,0,0,0,0
+kawainui_wetland_039,kawainui_wetland,mangrove_wetland,map_canopy,tree,5_10m,medium,,7.5,True,True,1,1,1,1,1,1,0,0,0,0,0,0,0
+kawainui_wetland_042,kawainui_wetland,mangrove_wetland,map_canopy,tall_herbaceous,lt3m,medium,,3.3,False,True,1,1,1,0,0,1,1,0,0,0,0,0,0
+makakilo_013,makakilo,dry_leeward_shrub,map_noncanopy,tree,5_10m,high,,4.7,True,False,0,0,0,0,0,0,0,0,0,0,0,0,0
+makakilo_022,makakilo,dry_leeward_shrub,map_noncanopy,other_structure,,medium,,2.8,False,False,0,0,0,0,0,0,1,0,0,0,0,0,0
+makakilo_023,makakilo,dry_leeward_shrub,map_canopy,palm,5_10m,low,,5.0,True,True,1,1,1,1,0,1,1,0,0,0,0,0,0
+makakilo_027,makakilo,dry_leeward_shrub,map_canopy,tree,3_5m,medium,,4.3,True,True,1,1,1,0,0,1,1,0,0,0,0,0,0
+makakilo_044,makakilo,dry_leeward_shrub,map_noncanopy,ground_pavement,,high,,0.0,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
+makakilo_048,makakilo,dry_leeward_shrub,map_noncanopy,tall_herbaceous,3_5m,high,,3.0,False,False,1,0,0,0,0,1,1,0,0,0,0,0,0
+manoa_lower_000,manoa_lower,valley_forest,map_noncanopy,tree,gt10m,high,,13.8,True,False,0,0,0,0,0,0,1,0,0,0,0,0,0
+manoa_lower_007,manoa_lower,valley_forest,map_noncanopy,building,,high,,5.5,False,False,0,0,0,0,0,0,0,1,0,0,0,0,0
+manoa_lower_029,manoa_lower,valley_forest,map_noncanopy,tree,gt10m,high,,17.4,True,False,0,0,0,0,0,0,1,0,0,0,0,0,0
+manoa_lower_030,manoa_lower,valley_forest,map_canopy,tree,5_10m,high,,6.3,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
+manoa_lower_044,manoa_lower,valley_forest,map_noncanopy,tree,gt10m,high,,16.3,True,False,0,0,0,0,0,0,1,0,0,0,0,0,0
+manoa_lower_047,manoa_lower,valley_forest,map_canopy,tree,gt10m,high,,16.1,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
+mapunapuna_005,mapunapuna,industrial_airport,map_noncanopy,building,,medium,,2.6,False,False,0,0,0,0,0,0,0,1,0,0,0,0,0
+mapunapuna_013,mapunapuna,industrial_airport,map_noncanopy,ground_pavement,,high,,0.0,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
+mapunapuna_021,mapunapuna,industrial_airport,map_noncanopy,tree,5_10m,high,,9.7,True,False,0,0,0,0,0,0,1,0,0,0,0,0,0
+moiliili_mccully_005,moiliili_mccully,dense_core,map_noncanopy,ground_pavement,,high,,0.0,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
+moiliili_mccully_020,moiliili_mccully,dense_core,map_canopy,tree,5_10m,high,,6.2,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
+moiliili_mccully_023,moiliili_mccully,dense_core,map_canopy,other_structure,,medium,,3.0,False,True,1,1,1,0,0,1,0,0,0,0,0,0,0
+moiliili_mccully_039,moiliili_mccully,dense_core,map_canopy,tree,3_5m,high,,3.9,True,True,1,1,1,0,0,1,1,0,0,0,0,0,0
+moiliili_mccully_040,moiliili_mccully,dense_core,map_noncanopy,building,,high,,5.3,False,False,0,0,0,0,0,0,0,0,1,0,0,0,0
+palolo_slopes_014,palolo_slopes,steep_slope,map_canopy,tree,gt10m,high,,11.4,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
+palolo_slopes_029,palolo_slopes,steep_slope,map_noncanopy,building,3_5m,high,,3.9,False,False,0,0,0,0,0,0,0,1,0,0,0,0,0
+palolo_slopes_034,palolo_slopes,steep_slope,map_canopy,tree,5_10m,high,,6.0,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
+palolo_slopes_044,palolo_slopes,steep_slope,map_noncanopy,tree,3_5m,high,,3.4,True,False,1,0,0,0,0,1,1,0,0,0,0,0,0
+pearl_city_heights_004,pearl_city_heights,older_residential,map_canopy,tree,3_5m,high,,4.5,True,True,1,1,1,1,0,1,1,0,0,0,0,0,0
+pearl_city_heights_016,pearl_city_heights,older_residential,map_canopy,tree,3_5m,medium,,4.4,True,True,1,1,1,0,0,1,1,1,0,0,0,0,0
+pearl_city_heights_017,pearl_city_heights,older_residential,map_noncanopy,building,,high,,3.1,False,False,0,0,0,0,0,0,0,1,1,0,0,0,0
+pearl_city_heights_026,pearl_city_heights,older_residential,map_noncanopy,tree,gt10m,high,,10.4,True,False,0,0,0,0,0,0,0,0,0,0,0,0,0
+pearl_city_heights_031,pearl_city_heights,older_residential,map_canopy,building,,medium,,4.1,False,True,1,1,1,0,0,1,1,0,0,0,0,0,0
+pearl_city_heights_032,pearl_city_heights,older_residential,map_noncanopy,building,,high,,2.5,False,False,0,0,0,0,0,0,0,1,1,0,0,0,0
+pearl_city_heights_035,pearl_city_heights,older_residential,map_canopy,tree,3_5m,medium,,4.2,True,True,1,1,1,0,0,1,1,0,0,0,0,0,0
+waiawa_mangrove_001,waiawa_mangrove,mangrove_wetland,map_canopy,building,,low,,4.9,False,True,1,1,1,1,0,1,1,1,0,0,0,0,0
+waiawa_mangrove_035,waiawa_mangrove,mangrove_wetland,map_canopy,tree,3_5m,medium,,4.8,True,True,1,1,1,0,0,1,1,0,0,0,0,0,0
+waiawa_mangrove_038,waiawa_mangrove,mangrove_wetland,map_canopy,tree,5_10m,medium,,6.7,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
+waiawa_mangrove_048,waiawa_mangrove,mangrove_wetland,map_noncanopy,building,,high,,0.0,False,False,0,0,0,0,0,0,0,1,0,0,0,0,0
+waipahu_guideway_000,waipahu_guideway,rail_corridor,map_noncanopy,ground_pavement,,high,,0.0,False,False,0,0,0,0,0,1,0,0,0,0,0,0,0
+waipahu_guideway_004,waipahu_guideway,rail_corridor,map_canopy,tree,5_10m,high,,6.3,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
+waipahu_guideway_005,waipahu_guideway,rail_corridor,map_noncanopy,tall_herbaceous,3_5m,medium,,3.2,False,False,1,1,0,0,0,1,1,0,0,0,0,0,0
+waipahu_guideway_009,waipahu_guideway,rail_corridor,map_canopy,tree,5_10m,high,,6.6,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
+waipahu_guideway_024,waipahu_guideway,rail_corridor,map_noncanopy,tree,3_5m,medium,,3.3,True,False,0,0,0,0,0,1,0,0,0,0,0,0,0
+waipahu_guideway_039,waipahu_guideway,rail_corridor,map_canopy,tree,5_10m,high,,7.9,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
+waipahu_guideway_047,waipahu_guideway,rail_corridor,map_canopy,building,,medium,,5.7,False,True,1,1,1,1,1,1,1,1,0,0,0,0,0
 diamond_head_000,diamond_head,dry_leeward_shrub,map_noncanopy,shrub_lt2m,,medium,dry shrub-grass mosaic,1.3,False,False,0,0,0,0,0,1,0,0,0,0,0,0,0
 diamond_head_001,diamond_head,dry_leeward_shrub,map_canopy,tree,5_10m,medium,near path edge,5.4,True,True,1,1,1,0,0,1,1,0,0,0,0,0,0
 diamond_head_002,diamond_head,dry_leeward_shrub,map_canopy,tree,5_10m,high,,8.2,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
@@ -6,21 +116,14 @@ diamond_head_003,diamond_head,dry_leeward_shrub,map_noncanopy,ground_pavement,,h
 diamond_head_004,diamond_head,dry_leeward_shrub,map_canopy,tree,5_10m,high,,8.0,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 diamond_head_005,diamond_head,dry_leeward_shrub,map_noncanopy,ground_pavement,,high,grass,0.2,False,False,0,0,0,0,0,1,0,0,0,0,0,0,0
 diamond_head_006,diamond_head,dry_leeward_shrub,map_noncanopy,shrub_lt2m,,medium,dry shrub-grass mosaic,1.4,False,False,0,0,0,0,0,1,0,0,0,0,0,0,0
-diamond_head_007,diamond_head,dry_leeward_shrub,map_noncanopy,tree,3_5m,low,uniform 3 m thicket in shadow,3.0,True,False,1,1,0,0,0,0,1,0,0,0,0,0,1
-diamond_head_008,diamond_head,dry_leeward_shrub,map_canopy,tree,5_10m,high,,6.1,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 diamond_head_009,diamond_head,dry_leeward_shrub,map_canopy,tree,3_5m,high,,4.0,True,True,1,1,1,0,0,1,1,0,0,0,0,0,0
 diamond_head_010,diamond_head,dry_leeward_shrub,map_noncanopy,ground_pavement,,high,grass,0.0,False,False,0,0,0,0,0,1,0,0,0,0,0,0,0
-diamond_head_011,diamond_head,dry_leeward_shrub,map_noncanopy,ground_pavement,,high,grass,0.0,False,False,0,0,0,0,0,1,0,0,0,0,0,0,0
 diamond_head_012,diamond_head,dry_leeward_shrub,map_noncanopy,shrub_lt2m,,medium,dry slope shrubs,1.7,False,False,0,0,0,0,0,1,0,0,0,0,0,0,0
 diamond_head_013,diamond_head,dry_leeward_shrub,map_noncanopy,ground_pavement,,medium,grass gap in trees,0.3,False,False,0,0,0,0,0,1,0,0,0,0,0,0,0
 diamond_head_014,diamond_head,dry_leeward_shrub,map_canopy,tree,gt10m,high,,10.5,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 diamond_head_015,diamond_head,dry_leeward_shrub,map_canopy,tree,5_10m,medium,crown edge by path,5.0,True,True,1,1,1,1,0,1,1,0,0,0,0,0,0
 diamond_head_016,diamond_head,dry_leeward_shrub,map_canopy,tree,5_10m,high,,6.3,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
-diamond_head_017,diamond_head,dry_leeward_shrub,map_noncanopy,ground_pavement,,medium,grass near crown edge,0.0,False,False,0,0,0,0,0,1,0,0,0,0,0,0,0
-diamond_head_018,diamond_head,dry_leeward_shrub,map_noncanopy,tree,lt3m,medium,shrub clump 2-3 m,2.5,False,False,1,0,0,0,0,1,1,0,0,0,0,0,0
 diamond_head_019,diamond_head,dry_leeward_shrub,map_noncanopy,ground_pavement,,medium,dry slope sparse shrubs,0.2,False,False,0,0,0,0,0,1,0,0,0,0,0,0,0
-diamond_head_020,diamond_head,dry_leeward_shrub,map_canopy,tree,3_5m,medium,crown edge by bare ground,4.5,True,True,1,1,1,1,0,1,1,0,0,0,0,0,0
-diamond_head_021,diamond_head,dry_leeward_shrub,map_noncanopy,tree,3_5m,medium,vegetation strip between houses,4.1,True,False,1,0,0,0,0,1,1,0,0,0,0,0,0
 diamond_head_022,diamond_head,dry_leeward_shrub,map_noncanopy,ground_pavement,,high,grass,0.0,False,False,0,0,0,0,0,1,0,0,0,0,0,0,0
 diamond_head_023,diamond_head,dry_leeward_shrub,map_canopy,tree,5_10m,medium,trees beside power line,7.3,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 diamond_head_024,diamond_head,dry_leeward_shrub,map_noncanopy,ground_pavement,,medium,gap in trees,0.1,False,False,0,0,0,0,0,1,0,0,0,0,0,0,0
@@ -30,13 +133,10 @@ diamond_head_027,diamond_head,dry_leeward_shrub,map_canopy,tree,5_10m,high,,7.6,
 diamond_head_028,diamond_head,dry_leeward_shrub,map_canopy,tree,5_10m,high,,7.3,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 diamond_head_029,diamond_head,dry_leeward_shrub,map_noncanopy,ground_pavement,,high,grass,0.1,False,False,0,0,0,0,0,1,0,0,0,0,0,0,0
 diamond_head_030,diamond_head,dry_leeward_shrub,map_canopy,tree,5_10m,high,,9.0,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
-diamond_head_031,diamond_head,dry_leeward_shrub,map_canopy,tree,gt10m,high,,18.5,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 diamond_head_032,diamond_head,dry_leeward_shrub,map_noncanopy,ground_pavement,,high,dry grass,0.0,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
 diamond_head_033,diamond_head,dry_leeward_shrub,map_noncanopy,ground_pavement,,medium,grass at tree line,0.3,False,False,0,0,0,0,0,1,0,0,0,0,0,0,0
 diamond_head_034,diamond_head,dry_leeward_shrub,map_canopy,tree,3_5m,medium,,4.4,True,True,1,1,1,1,0,1,1,0,0,0,0,0,0
 diamond_head_035,diamond_head,dry_leeward_shrub,map_canopy,tree,5_10m,high,,8.7,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
-diamond_head_036,diamond_head,dry_leeward_shrub,map_noncanopy,ground_pavement,,medium,dry slope low shrubs,0.0,False,False,0,0,0,0,0,1,0,0,0,0,0,0,0
-diamond_head_037,diamond_head,dry_leeward_shrub,map_canopy,tree,5_10m,high,,7.8,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 diamond_head_038,diamond_head,dry_leeward_shrub,map_canopy,tree,5_10m,high,,7.8,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 diamond_head_039,diamond_head,dry_leeward_shrub,map_canopy,tree,3_5m,high,trees beside parking,3.9,True,True,1,1,1,0,0,1,1,0,0,0,0,0,0
 diamond_head_040,diamond_head,dry_leeward_shrub,map_noncanopy,tree,lt3m,medium,,2.4,False,False,0,0,0,0,0,1,1,0,0,0,0,0,0
@@ -49,7 +149,6 @@ diamond_head_046,diamond_head,dry_leeward_shrub,map_canopy,tree,5_10m,high,,4.9,
 diamond_head_047,diamond_head,dry_leeward_shrub,map_canopy,tree,5_10m,high,,8.7,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 diamond_head_048,diamond_head,dry_leeward_shrub,map_noncanopy,shrub_lt2m,,low,gap between tree rows; NAIP dark,0.2,False,False,0,0,0,0,0,1,0,0,0,0,0,0,0
 diamond_head_049,diamond_head,dry_leeward_shrub,map_noncanopy,tree,lt3m,medium,dry scrub forest,2.6,False,False,1,0,0,0,0,1,1,0,0,0,0,0,0
-ewa_gentry_000,ewa_gentry,newer_residential,map_noncanopy,tree,5_10m,medium,small tree between houses,5.7,True,False,0,0,0,0,0,0,1,1,0,0,0,0,0
 ewa_gentry_001,ewa_gentry,newer_residential,map_canopy,tree,gt10m,high,,15.0,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 ewa_gentry_002,ewa_gentry,newer_residential,map_canopy,tree,gt10m,high,,12.6,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 ewa_gentry_003,ewa_gentry,newer_residential,map_noncanopy,ground_pavement,,high,golf grass,0.0,False,False,0,0,0,0,0,1,0,0,0,0,0,0,0
@@ -60,7 +159,6 @@ ewa_gentry_007,ewa_gentry,newer_residential,map_noncanopy,ground_pavement,,high,
 ewa_gentry_008,ewa_gentry,newer_residential,map_canopy,tree,gt10m,high,,10.7,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 ewa_gentry_009,ewa_gentry,newer_residential,map_canopy,tree,5_10m,high,,6.3,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 ewa_gentry_010,ewa_gentry,newer_residential,map_noncanopy,ground_pavement,,medium,yard edge by roof; shadow,1.2,False,False,0,0,0,0,0,1,0,0,0,0,0,0,0
-ewa_gentry_011,ewa_gentry,newer_residential,map_noncanopy,ground_pavement,,medium,beside small street tree,0.0,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
 ewa_gentry_012,ewa_gentry,newer_residential,map_noncanopy,ground_pavement,,high,street,0.0,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
 ewa_gentry_013,ewa_gentry,newer_residential,map_noncanopy,ground_pavement,,high,street,0.0,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
 ewa_gentry_014,ewa_gentry,newer_residential,map_canopy,tree,5_10m,high,yard tree,6.6,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
@@ -71,13 +169,9 @@ ewa_gentry_018,ewa_gentry,newer_residential,map_noncanopy,building,,high,,6.0,Fa
 ewa_gentry_019,ewa_gentry,newer_residential,map_noncanopy,ground_pavement,,medium,yard fence line,1.1,False,False,0,0,0,0,0,1,0,0,0,0,0,0,0
 ewa_gentry_020,ewa_gentry,newer_residential,map_canopy,tree,gt10m,high,,11.2,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 ewa_gentry_021,ewa_gentry,newer_residential,map_noncanopy,ground_pavement,,high,street,0.0,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
-ewa_gentry_022,ewa_gentry,newer_residential,map_noncanopy,building,,high,,6.5,False,False,0,0,0,0,0,0,0,0,1,0,0,0,0
 ewa_gentry_023,ewa_gentry,newer_residential,map_canopy,tree,gt10m,high,,13.8,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
-ewa_gentry_024,ewa_gentry,newer_residential,map_noncanopy,ground_pavement,,low,NAIP shows crown here but 2023 CHM is 0,0.0,False,False,0,0,0,0,0,1,0,0,0,0,0,0,0
 ewa_gentry_025,ewa_gentry,newer_residential,map_canopy,tree,5_10m,high,,7.2,True,True,1,1,1,0,0,1,1,0,0,0,0,0,0
-ewa_gentry_026,ewa_gentry,newer_residential,map_noncanopy,ground_pavement,,high,street,0.0,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
 ewa_gentry_027,ewa_gentry,newer_residential,map_canopy,tree,5_10m,medium,small crown beside large tree,7.5,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
-ewa_gentry_028,ewa_gentry,newer_residential,map_canopy,building,,high,,6.4,False,True,1,1,1,0,0,1,1,1,0,0,0,0,0
 ewa_gentry_029,ewa_gentry,newer_residential,map_noncanopy,ground_pavement,,high,grass and bare,0.0,False,False,0,0,0,0,0,1,0,0,0,0,0,0,0
 ewa_gentry_030,ewa_gentry,newer_residential,map_canopy,tree,5_10m,high,,6.0,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 ewa_gentry_031,ewa_gentry,newer_residential,map_canopy,tree,gt10m,high,,10.0,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
@@ -85,14 +179,12 @@ ewa_gentry_032,ewa_gentry,newer_residential,map_noncanopy,ground_pavement,,high,
 ewa_gentry_033,ewa_gentry,newer_residential,map_noncanopy,ground_pavement,,high,road,0.0,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
 ewa_gentry_034,ewa_gentry,newer_residential,map_canopy,tree,5_10m,high,,6.7,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 ewa_gentry_035,ewa_gentry,newer_residential,map_canopy,tree,5_10m,high,greenbelt trees,7.2,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
-ewa_gentry_036,ewa_gentry,newer_residential,map_noncanopy,tree,3_5m,medium,side-yard vegetation between roofs,4.3,True,False,0,0,0,0,0,1,1,0,0,0,0,0,0
 ewa_gentry_037,ewa_gentry,newer_residential,map_canopy,tree,3_5m,medium,small street tree,4.2,True,True,1,1,1,1,0,1,1,0,0,0,0,0,0
 ewa_gentry_038,ewa_gentry,newer_residential,map_canopy,tree,5_10m,high,yard tree,5.7,True,True,1,1,1,1,0,1,0,0,0,0,0,0,0
 ewa_gentry_039,ewa_gentry,newer_residential,map_canopy,tree,5_10m,high,,9.2,True,True,1,1,1,1,1,1,0,0,0,0,0,0,1
 ewa_gentry_040,ewa_gentry,newer_residential,map_noncanopy,building,,medium,roof front edge,3.3,False,False,0,0,0,0,0,0,0,1,1,0,0,0,0
 ewa_gentry_041,ewa_gentry,newer_residential,map_canopy,tree,gt10m,high,,10.1,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 ewa_gentry_042,ewa_gentry,newer_residential,map_canopy,tree,5_10m,high,parking island tree,5.9,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
-ewa_gentry_043,ewa_gentry,newer_residential,map_canopy,tree,gt10m,high,street tree,10.1,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 ewa_gentry_044,ewa_gentry,newer_residential,map_noncanopy,building,,low,between roofs beside small tree,4.6,False,False,0,0,0,0,0,1,1,0,0,0,0,0,0
 ewa_gentry_045,ewa_gentry,newer_residential,map_noncanopy,ground_pavement,,high,grass by pond,0.0,False,False,0,0,0,0,0,1,0,0,0,0,0,0,0
 ewa_gentry_046,ewa_gentry,newer_residential,map_canopy,tree,gt10m,high,street tree,10.1,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
@@ -100,18 +192,13 @@ ewa_gentry_047,ewa_gentry,newer_residential,map_canopy,tree,5_10m,high,,6.4,True
 ewa_gentry_048,ewa_gentry,newer_residential,map_noncanopy,ground_pavement,,high,road verge,0.0,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
 ewa_gentry_049,ewa_gentry,newer_residential,map_noncanopy,tree,lt3m,medium,front-yard shrubs,2.5,False,False,0,0,0,0,0,1,0,1,0,0,0,0,0
 hoopili_000,hoopili,newer_residential,map_noncanopy,building,,high,,2.8,False,False,0,0,0,0,0,0,0,0,1,0,0,0,0
-hoopili_001,hoopili,newer_residential,map_canopy,building,,medium,roof edge between houses,4.9,False,True,1,1,1,1,0,1,1,0,0,0,0,0,0
 hoopili_002,hoopili,newer_residential,map_canopy,tree,5_10m,high,yard tree,8.7,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
-hoopili_003,hoopili,newer_residential,map_noncanopy,ground_pavement,,medium,bare ground at tree line,0.0,False,False,0,0,0,0,0,1,0,0,0,0,0,0,0
-hoopili_004,hoopili,newer_residential,map_canopy,tree,5_10m,medium,small crown by roof,7.1,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 hoopili_005,hoopili,newer_residential,map_noncanopy,ground_pavement,,high,street under power line,1.2,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
-hoopili_006,hoopili,newer_residential,map_noncanopy,ground_pavement,,high,cul-de-sac,0.0,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
 hoopili_007,hoopili,newer_residential,map_noncanopy,ground_pavement,,high,bare lot,0.1,False,False,0,0,0,0,0,0,0,1,0,0,0,0,0
 hoopili_008,hoopili,newer_residential,map_canopy,tree,gt10m,high,,12.2,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 hoopili_009,hoopili,newer_residential,map_canopy,tree,3_5m,low,cluttered yard; may be a structure,4.2,True,True,1,1,1,1,0,1,0,0,0,0,0,0,0
 hoopili_010,hoopili,newer_residential,map_noncanopy,ground_pavement,,high,street,0.0,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
 hoopili_011,hoopili,newer_residential,map_noncanopy,building,,high,,3.2,False,False,0,0,0,0,0,0,0,1,1,0,0,0,0
-hoopili_012,hoopili,newer_residential,map_noncanopy,building,,high,,5.4,False,False,0,0,0,0,0,0,0,1,0,0,0,0,0
 hoopili_013,hoopili,newer_residential,map_noncanopy,ground_pavement,,high,gap between houses,0.1,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
 hoopili_014,hoopili,newer_residential,map_canopy,tree,5_10m,medium,tree by street and power line,5.8,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 hoopili_015,hoopili,newer_residential,map_canopy,tree,5_10m,high,,5.5,True,True,1,1,1,1,1,1,0,0,0,0,0,0,0
@@ -120,11 +207,9 @@ hoopili_017,hoopili,newer_residential,map_noncanopy,ground_pavement,,high,drivew
 hoopili_018,hoopili,newer_residential,map_noncanopy,ground_pavement,,medium,shadow between tree row and roof,0.0,False,False,0,0,0,0,0,1,0,0,0,0,0,0,0
 hoopili_019,hoopili,newer_residential,map_noncanopy,building,,high,,3.0,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
 hoopili_020,hoopili,newer_residential,map_canopy,tree,5_10m,medium,,5.7,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
-hoopili_021,hoopili,newer_residential,map_noncanopy,water,,high,,0.0,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
 hoopili_022,hoopili,newer_residential,map_noncanopy,shrub_lt2m,,low,yard strip by street,1.9,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
 hoopili_023,hoopili,newer_residential,map_canopy,tree,5_10m,high,crown under power line,8.4,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 hoopili_024,hoopili,newer_residential,map_noncanopy,ground_pavement,,high,grass,0.0,False,False,0,0,0,0,0,1,0,0,0,0,0,0,0
-hoopili_025,hoopili,newer_residential,map_canopy,tree,5_10m,high,,8.0,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 hoopili_026,hoopili,newer_residential,map_noncanopy,ground_pavement,,high,bare between trees,0.0,False,False,0,0,0,0,0,1,0,0,0,0,0,0,0
 hoopili_027,hoopili,newer_residential,map_canopy,tree,5_10m,high,,5.0,True,True,1,1,1,1,0,1,1,0,0,0,0,0,0
 hoopili_028,hoopili,newer_residential,map_canopy,tree,3_5m,medium,,4.2,True,True,1,1,1,0,0,1,1,0,0,0,0,0,0
@@ -136,7 +221,6 @@ hoopili_033,hoopili,newer_residential,map_noncanopy,ground_pavement,,high,dry gr
 hoopili_034,hoopili,newer_residential,map_canopy,tree,5_10m,high,,9.0,True,True,1,1,1,1,1,1,0,0,0,0,0,0,0
 hoopili_035,hoopili,newer_residential,map_canopy,tree,5_10m,high,yard tree,5.1,True,True,1,1,1,1,0,1,1,0,0,0,0,0,0
 hoopili_036,hoopili,newer_residential,map_noncanopy,building,,high,,7.4,False,False,0,0,0,0,0,0,0,1,1,1,0,0,0
-hoopili_037,hoopili,newer_residential,map_canopy,building,,medium,roof edge by pool,4.3,False,True,1,1,1,1,0,1,0,0,0,0,0,0,0
 hoopili_038,hoopili,newer_residential,map_canopy,tree,5_10m,high,,7.5,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 hoopili_039,hoopili,newer_residential,map_canopy,tree,5_10m,high,,7.7,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 hoopili_040,hoopili,newer_residential,map_noncanopy,ground_pavement,,high,grass,0.0,False,False,0,0,0,0,0,1,0,0,0,0,0,0,0
@@ -144,16 +228,11 @@ hoopili_041,hoopili,newer_residential,map_canopy,tree,3_5m,low,vegetation strip 
 hoopili_042,hoopili,newer_residential,map_canopy,tree,5_10m,high,,9.7,True,True,1,1,1,1,1,1,0,0,0,0,0,0,0
 hoopili_043,hoopili,newer_residential,map_canopy,tree,3_5m,medium,small tree by house,4.7,True,True,1,1,1,1,0,1,1,0,0,0,0,0,0
 hoopili_044,hoopili,newer_residential,map_noncanopy,ground_pavement,,medium,yard below roof edge,0.0,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
-hoopili_045,hoopili,newer_residential,map_noncanopy,ground_pavement,,high,bare,0.0,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
 hoopili_046,hoopili,newer_residential,map_canopy,tree,5_10m,high,,6.2,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
-hoopili_047,hoopili,newer_residential,map_canopy,tree,3_5m,medium,crown edge,4.7,True,True,1,1,1,1,0,1,1,0,0,0,0,0,0
 hoopili_048,hoopili,newer_residential,map_noncanopy,ground_pavement,,high,street,0.8,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
-hoopili_049,hoopili,newer_residential,map_noncanopy,tree,5_10m,high,schoolyard tree,6.2,True,False,0,0,0,0,0,0,0,0,0,0,0,0,0
 kaimuki_000,kaimuki,older_residential,map_noncanopy,ground_pavement,,high,street,0.0,False,False,0,0,0,0,0,1,0,0,0,0,0,0,0
-kaimuki_001,kaimuki,older_residential,map_canopy,tree,5_10m,high,,8.6,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 kaimuki_002,kaimuki,older_residential,map_canopy,tree,gt10m,high,,12.1,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 kaimuki_003,kaimuki,older_residential,map_noncanopy,building,,high,,5.4,False,False,0,0,0,0,0,0,0,1,1,1,0,0,0
-kaimuki_004,kaimuki,older_residential,map_canopy,building,,medium,building edge by street,5.6,False,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 kaimuki_005,kaimuki,older_residential,map_noncanopy,ground_pavement,,high,street,0.0,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
 kaimuki_006,kaimuki,older_residential,map_noncanopy,ground_pavement,,medium,yard gap between houses,0.0,False,False,0,0,0,0,0,1,1,0,0,0,0,0,0
 kaimuki_007,kaimuki,older_residential,map_noncanopy,shrub_lt2m,,medium,low vegetation strip by freeway,1.7,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
@@ -164,10 +243,7 @@ kaimuki_012,kaimuki,older_residential,map_noncanopy,ground_pavement,,high,betwee
 kaimuki_013,kaimuki,older_residential,map_noncanopy,building,,high,,5.5,False,False,0,0,0,0,0,0,1,1,0,0,0,0,0
 kaimuki_014,kaimuki,older_residential,map_canopy,tree,5_10m,medium,vegetation between buildings,6.3,True,True,1,1,1,1,1,1,0,0,0,0,0,0,0
 kaimuki_015,kaimuki,older_residential,map_canopy,tree,5_10m,medium,yard tree,5.9,True,True,1,1,1,1,1,1,0,0,0,0,0,0,0
-kaimuki_016,kaimuki,older_residential,map_canopy,building,,low,roof edge,4.4,False,True,1,1,1,1,0,1,1,0,0,0,0,0,0
 kaimuki_017,kaimuki,older_residential,map_noncanopy,ground_pavement,,high,shadow beside house,0.0,False,False,0,0,0,0,0,0,1,1,0,0,0,0,0
-kaimuki_018,kaimuki,older_residential,map_noncanopy,ground_pavement,,high,street,0.0,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
-kaimuki_019,kaimuki,older_residential,map_noncanopy,shrub_lt2m,,low,narrow gap between houses,1.9,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
 kaimuki_020,kaimuki,older_residential,map_canopy,tree,gt10m,high,,10.9,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 kaimuki_021,kaimuki,older_residential,map_noncanopy,building,,high,,4.1,False,False,0,0,0,0,0,0,0,1,1,0,0,0,0
 kaimuki_022,kaimuki,older_residential,map_noncanopy,building,,high,,5.2,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
@@ -175,15 +251,10 @@ kaimuki_023,kaimuki,older_residential,map_canopy,tree,5_10m,medium,crown at roof
 kaimuki_024,kaimuki,older_residential,map_noncanopy,ground_pavement,,high,freeway,0.0,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
 kaimuki_025,kaimuki,older_residential,map_canopy,tree,5_10m,high,,9.0,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 kaimuki_026,kaimuki,older_residential,map_noncanopy,building,,high,,3.3,False,False,0,0,0,0,0,0,0,1,1,0,0,0,0
-kaimuki_027,kaimuki,older_residential,map_canopy,tree,3_5m,high,hedge-tree row,3.6,True,True,1,1,1,0,0,1,1,0,0,0,0,0,0
-kaimuki_028,kaimuki,older_residential,map_canopy,tree,gt10m,medium,crown edge over roof,11.9,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 kaimuki_029,kaimuki,older_residential,map_noncanopy,other_structure,,low,driveway object; not vegetation,2.1,False,False,0,0,0,0,0,1,0,0,0,0,0,0,0
 kaimuki_030,kaimuki,older_residential,map_canopy,tree,5_10m,high,yard tree,5.6,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 kaimuki_031,kaimuki,older_residential,map_canopy,tree,5_10m,medium,tree beside house,5.5,True,True,1,1,1,1,1,1,1,1,0,0,0,0,0
-kaimuki_032,kaimuki,older_residential,map_noncanopy,tree,5_10m,medium,tree beside house,5.6,True,False,0,0,0,0,0,0,1,1,0,0,0,0,0
-kaimuki_033,kaimuki,older_residential,map_noncanopy,building,,high,,8.2,False,False,0,0,0,0,0,0,1,1,0,0,0,0,0
 kaimuki_034,kaimuki,older_residential,map_canopy,tree,gt10m,high,,13.1,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
-kaimuki_035,kaimuki,older_residential,map_canopy,other_structure,,medium,utility wires over street,6.8,False,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 kaimuki_036,kaimuki,older_residential,map_noncanopy,building,,medium,roof edge,4.7,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
 kaimuki_037,kaimuki,older_residential,map_canopy,tree,5_10m,high,crown edge by building,9.4,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 kaimuki_038,kaimuki,older_residential,map_canopy,tree,3_5m,medium,small street tree,3.8,True,True,1,1,1,0,0,1,1,0,0,0,0,0,0
@@ -191,17 +262,13 @@ kaimuki_039,kaimuki,older_residential,map_canopy,tree,3_5m,medium,small street t
 kaimuki_040,kaimuki,older_residential,map_noncanopy,building,,high,,6.2,False,False,0,0,0,0,0,0,0,1,1,0,0,0,0
 kaimuki_041,kaimuki,older_residential,map_canopy,tree,5_10m,medium,yard tree between buildings,5.2,True,True,1,1,1,1,0,1,1,1,0,0,0,0,0
 kaimuki_042,kaimuki,older_residential,map_canopy,tree,5_10m,high,,5.9,True,True,1,1,1,1,1,1,0,0,0,0,0,0,0
-kaimuki_043,kaimuki,older_residential,map_canopy,tree,5_10m,low,gap between roofs with some vegetation,5.6,True,True,1,1,1,1,0,1,1,1,0,0,0,0,0
-kaimuki_044,kaimuki,older_residential,map_noncanopy,ground_pavement,,high,street,0.0,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
 kaimuki_045,kaimuki,older_residential,map_noncanopy,ground_pavement,,high,street under wires,0.0,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
 kaimuki_046,kaimuki,older_residential,map_canopy,tree,5_10m,high,,7.7,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
-kaimuki_047,kaimuki,older_residential,map_canopy,building,,low,narrow gap between roofs,4.2,False,True,1,1,1,0,0,1,1,0,0,0,0,0,0
 kaimuki_048,kaimuki,older_residential,map_noncanopy,building,,medium,house courtyard structure,5.5,False,False,0,0,0,0,0,0,0,1,1,0,0,0,0
 kaimuki_049,kaimuki,older_residential,map_noncanopy,ground_pavement,,medium,yard,0.3,False,False,0,0,0,0,0,1,0,0,0,0,0,0,0
 kakaako_000,kakaako,dense_core,map_noncanopy,ground_pavement,,high,crosswalk,0.0,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
 kakaako_001,kakaako,dense_core,map_canopy,tree,gt10m,high,median tree,11.5,True,True,1,1,1,1,1,1,0,0,0,0,0,0,0
 kakaako_002,kakaako,dense_core,map_canopy,tree,gt10m,high,crown edge,11.9,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
-kakaako_003,kakaako,dense_core,map_noncanopy,building,,high,rooftop structure,6.0,False,False,0,0,0,0,0,0,0,1,0,0,0,0,0
 kakaako_004,kakaako,dense_core,map_canopy,tree,gt10m,high,,11.4,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 kakaako_005,kakaako,dense_core,map_noncanopy,building,,high,,8.0,False,False,0,0,0,0,0,0,0,1,1,1,0,0,0
 kakaako_006,kakaako,dense_core,map_noncanopy,ground_pavement,,high,plaza,0.0,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
@@ -216,20 +283,17 @@ kakaako_015,kakaako,dense_core,map_canopy,tree,5_10m,medium,park tree,7.3,True,T
 kakaako_016,kakaako,dense_core,map_canopy,tree,5_10m,high,crown edge,8.9,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 kakaako_017,kakaako,dense_core,map_noncanopy,ground_pavement,,high,street near wires,0.0,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
 kakaako_018,kakaako,dense_core,map_noncanopy,ground_pavement,,high,street in shadow,0.0,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
-kakaako_019,kakaako,dense_core,map_noncanopy,ground_pavement,,high,street,0.0,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
 kakaako_020,kakaako,dense_core,map_canopy,tree,gt10m,high,,11.9,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 kakaako_021,kakaako,dense_core,map_noncanopy,ground_pavement,,medium,bright paved surface at ground level,0.0,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
 kakaako_022,kakaako,dense_core,map_noncanopy,ground_pavement,,high,parking,0.0,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
 kakaako_023,kakaako,dense_core,map_canopy,tree,5_10m,high,,9.4,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 kakaako_024,kakaako,dense_core,map_noncanopy,building,,high,,4.6,False,False,0,0,0,0,0,0,0,1,1,0,0,0,0
-kakaako_025,kakaako,dense_core,map_canopy,building,,high,,14.8,False,True,1,1,1,1,1,1,1,1,0,1,0,0,0
 kakaako_026,kakaako,dense_core,map_noncanopy,ground_pavement,,high,street,0.0,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
 kakaako_027,kakaako,dense_core,map_canopy,palm,5_10m,medium,palm row,9.9,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 kakaako_028,kakaako,dense_core,map_canopy,tree,5_10m,medium,planting-strip tree,7.1,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 kakaako_029,kakaako,dense_core,map_noncanopy,building,,high,,4.4,False,False,0,0,0,0,0,0,0,1,1,0,0,0,0
 kakaako_030,kakaako,dense_core,map_canopy,tree,5_10m,high,,7.6,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 kakaako_031,kakaako,dense_core,map_canopy,tree,5_10m,high,,8.4,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
-kakaako_032,kakaako,dense_core,map_noncanopy,ground_pavement,,high,parking with cars,1.3,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
 kakaako_033,kakaako,dense_core,map_noncanopy,ground_pavement,,high,street,0.0,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
 kakaako_034,kakaako,dense_core,map_canopy,tree,gt10m,medium,crown edge,12.9,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 kakaako_035,kakaako,dense_core,map_canopy,tree,gt10m,medium,,10.5,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
@@ -250,35 +314,29 @@ kakaako_049,kakaako,dense_core,map_noncanopy,ground_pavement,,high,street,0.0,Fa
 kalihi_valley_000,kalihi_valley,valley_forest,map_noncanopy,ground_pavement,,medium,stream or trail gap in forest,0.0,False,False,0,0,0,0,0,0,0,0,0,0,0,0,1
 kalihi_valley_001,kalihi_valley,valley_forest,map_canopy,tree,5_10m,high,,9.2,True,True,1,1,1,1,1,1,1,0,0,0,0,0,1
 kalihi_valley_002,kalihi_valley,valley_forest,map_canopy,tree,5_10m,high,,5.0,True,True,1,1,1,1,0,1,1,0,0,0,0,0,0
-kalihi_valley_003,kalihi_valley,valley_forest,map_noncanopy,tree,3_5m,medium,sparse woody patch,4.3,True,False,0,0,0,0,0,0,1,0,0,0,0,0,0
 kalihi_valley_004,kalihi_valley,valley_forest,map_canopy,tree,3_5m,medium,,4.7,True,True,1,1,1,0,0,1,1,0,0,0,0,0,0
-kalihi_valley_005,kalihi_valley,valley_forest,map_noncanopy,tree,3_5m,low,deep terrain shadow in NAIP,3.6,True,False,0,0,0,0,0,0,1,0,0,0,0,0,1
 kalihi_valley_006,kalihi_valley,valley_forest,map_noncanopy,ground_pavement,,medium,grass and low shrubs,0.2,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
 kalihi_valley_007,kalihi_valley,valley_forest,map_noncanopy,ground_pavement,,high,yard lawn,0.0,False,False,0,0,0,0,0,1,0,0,0,0,0,0,0
 kalihi_valley_008,kalihi_valley,valley_forest,map_canopy,tree,3_5m,medium,terrain shadow,4.8,True,True,1,1,1,1,0,1,1,0,0,0,0,0,1
 kalihi_valley_009,kalihi_valley,valley_forest,map_canopy,tree,gt10m,high,,10.5,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 kalihi_valley_010,kalihi_valley,valley_forest,map_noncanopy,tree,lt3m,medium,,2.6,False,False,1,0,0,0,0,1,1,0,0,0,0,0,0
 kalihi_valley_011,kalihi_valley,valley_forest,map_noncanopy,ground_pavement,,medium,grass and low shrubs,0.3,False,False,0,0,0,0,0,1,0,0,0,0,0,0,0
-kalihi_valley_012,kalihi_valley,valley_forest,map_noncanopy,building,,high,,5.0,False,False,0,0,0,0,0,0,0,1,1,0,0,0,0
 kalihi_valley_013,kalihi_valley,valley_forest,map_noncanopy,shrub_lt2m,,low,forest gap in shadow,0.6,False,False,0,0,0,0,0,1,0,0,0,0,0,0,1
 kalihi_valley_014,kalihi_valley,valley_forest,map_canopy,tree,gt10m,high,,11.3,True,True,1,1,1,1,1,1,1,0,0,0,0,0,1
 kalihi_valley_015,kalihi_valley,valley_forest,map_canopy,tree,5_10m,high,,6.5,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 kalihi_valley_016,kalihi_valley,valley_forest,map_canopy,tree,gt10m,high,,10.1,True,True,1,1,1,0,0,1,1,0,0,0,0,0,0
 kalihi_valley_017,kalihi_valley,valley_forest,map_noncanopy,shrub_lt2m,,medium,,1.0,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
 kalihi_valley_018,kalihi_valley,valley_forest,map_noncanopy,tree,lt3m,medium,terrain shadow,2.7,False,False,1,0,0,0,0,1,1,0,0,0,0,0,1
-kalihi_valley_019,kalihi_valley,valley_forest,map_noncanopy,ground_pavement,,medium,forest gap,0.1,False,False,0,0,0,0,0,0,0,0,0,0,0,0,1
 kalihi_valley_020,kalihi_valley,valley_forest,map_canopy,tree,5_10m,medium,terrain shadow,5.3,True,True,1,1,1,1,0,1,1,0,0,0,0,0,1
 kalihi_valley_021,kalihi_valley,valley_forest,map_noncanopy,ground_pavement,,high,grass,0.0,False,False,0,0,0,0,0,1,0,0,0,0,0,0,0
 kalihi_valley_022,kalihi_valley,valley_forest,map_noncanopy,tree,lt3m,low,shrubland at 2 m,2.0,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
 kalihi_valley_023,kalihi_valley,valley_forest,map_canopy,tree,gt10m,high,,12.4,True,True,1,1,1,1,1,1,1,0,0,0,0,0,1
 kalihi_valley_024,kalihi_valley,valley_forest,map_noncanopy,ground_pavement,,high,lawn,0.0,False,False,0,0,0,0,0,1,0,0,0,0,0,0,0
 kalihi_valley_025,kalihi_valley,valley_forest,map_canopy,tree,5_10m,medium,terrain shadow,9.1,True,True,1,1,1,1,1,0,1,0,0,0,0,0,1
-kalihi_valley_026,kalihi_valley,valley_forest,map_noncanopy,tree,3_5m,medium,,4.4,True,False,0,0,0,0,0,1,1,0,0,0,0,0,1
 kalihi_valley_027,kalihi_valley,valley_forest,map_canopy,tree,5_10m,high,,9.5,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 kalihi_valley_028,kalihi_valley,valley_forest,map_canopy,tree,gt10m,high,,21.5,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 kalihi_valley_029,kalihi_valley,valley_forest,map_noncanopy,shrub_lt2m,,medium,low vegetation gap,0.3,False,False,0,0,0,0,0,1,0,0,0,0,0,0,0
 kalihi_valley_030,kalihi_valley,valley_forest,map_canopy,tree,5_10m,high,,9.5,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
-kalihi_valley_031,kalihi_valley,valley_forest,map_canopy,tree,gt10m,high,,14.9,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 kalihi_valley_032,kalihi_valley,valley_forest,map_noncanopy,shrub_lt2m,,low,terrain shadow,1.2,False,False,0,0,0,0,0,0,0,0,0,0,0,0,1
 kalihi_valley_033,kalihi_valley,valley_forest,map_noncanopy,shrub_lt2m,,medium,shrub edge by bare slope,1.4,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
 kalihi_valley_034,kalihi_valley,valley_forest,map_canopy,tree,5_10m,medium,,5.2,True,True,1,1,1,1,0,1,0,0,0,0,0,0,0
@@ -290,12 +348,10 @@ kalihi_valley_039,kalihi_valley,valley_forest,map_canopy,tree,5_10m,medium,terra
 kalihi_valley_040,kalihi_valley,valley_forest,map_noncanopy,shrub_lt2m,,medium,,1.3,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
 kalihi_valley_041,kalihi_valley,valley_forest,map_canopy,tree,3_5m,high,,4.1,True,True,1,1,1,1,0,1,1,0,0,0,0,0,0
 kalihi_valley_042,kalihi_valley,valley_forest,map_canopy,tree,5_10m,medium,terrain shadow,7.8,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
-kalihi_valley_043,kalihi_valley,valley_forest,map_canopy,tree,5_10m,high,,9.0,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 kalihi_valley_044,kalihi_valley,valley_forest,map_noncanopy,shrub_lt2m,,low,shaded gap,0.6,False,False,0,0,0,0,0,1,0,0,0,0,0,0,0
 kalihi_valley_045,kalihi_valley,valley_forest,map_noncanopy,ground_pavement,,high,grass,0.0,False,False,0,0,0,0,0,1,0,0,0,0,0,0,0
 kalihi_valley_046,kalihi_valley,valley_forest,map_canopy,tree,5_10m,high,,6.1,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 kalihi_valley_047,kalihi_valley,valley_forest,map_canopy,tree,5_10m,high,,7.9,True,True,1,1,1,1,1,1,0,0,0,0,0,0,0
-kalihi_valley_048,kalihi_valley,valley_forest,map_noncanopy,tree,3_5m,low,yard beside house,4.6,True,False,0,0,0,0,0,0,0,1,1,0,0,0,0
 kalihi_valley_049,kalihi_valley,valley_forest,map_noncanopy,ground_pavement,,high,lawn,0.0,False,False,0,0,0,0,0,1,0,0,0,0,0,0,0
 kapiolani_park_000,kapiolani_park,large_park,map_noncanopy,ground_pavement,,high,gap between buildings,0.0,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
 kapiolani_park_001,kapiolani_park,large_park,map_canopy,tree,5_10m,medium,crown edge near palms,9.6,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
@@ -307,7 +363,6 @@ kapiolani_park_006,kapiolani_park,large_park,map_noncanopy,ground_pavement,,high
 kapiolani_park_007,kapiolani_park,large_park,map_noncanopy,building,,high,,10.0,False,False,0,0,0,0,0,0,0,1,1,1,0,0,0
 kapiolani_park_008,kapiolani_park,large_park,map_canopy,tree,5_10m,low,between pavilion and tree,8.2,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 kapiolani_park_009,kapiolani_park,large_park,map_canopy,tree,gt10m,high,,10.5,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
-kapiolani_park_010,kapiolani_park,large_park,map_noncanopy,building,,high,,6.1,False,False,0,0,0,0,0,0,0,0,1,0,0,0,0
 kapiolani_park_011,kapiolani_park,large_park,map_noncanopy,ground_pavement,,high,grass in shadow,0.0,False,False,0,0,0,0,0,1,0,0,0,0,0,0,0
 kapiolani_park_012,kapiolani_park,large_park,map_noncanopy,ground_pavement,,high,grass,0.0,False,False,0,0,0,0,0,1,0,0,0,0,0,0,0
 kapiolani_park_013,kapiolani_park,large_park,map_noncanopy,ground_pavement,,high,grass with palm shadows,0.0,False,False,0,0,0,0,0,1,0,0,0,0,0,0,0
@@ -315,9 +370,7 @@ kapiolani_park_014,kapiolani_park,large_park,map_canopy,tree,gt10m,high,,10.4,Tr
 kapiolani_park_016,kapiolani_park,large_park,map_canopy,tree,5_10m,high,,6.9,True,True,1,1,1,1,1,1,0,0,0,0,0,0,0
 kapiolani_park_017,kapiolani_park,large_park,map_noncanopy,ground_pavement,,high,road in shadow,0.0,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
 kapiolani_park_018,kapiolani_park,large_park,map_noncanopy,ground_pavement,,high,grass,0.0,False,False,0,0,0,0,0,1,0,0,0,0,0,0,0
-kapiolani_park_019,kapiolani_park,large_park,map_noncanopy,tree,5_10m,medium,vegetated pond island,5.7,True,False,0,0,0,0,0,1,1,0,0,0,0,0,0
 kapiolani_park_020,kapiolani_park,large_park,map_canopy,tree,gt10m,medium,crown edge,11.6,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
-kapiolani_park_021,kapiolani_park,large_park,map_noncanopy,ground_pavement,,high,street in shadow,0.0,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
 kapiolani_park_022,kapiolani_park,large_park,map_noncanopy,building,,high,,4.7,False,False,0,0,0,0,0,0,0,1,1,0,0,0,0
 kapiolani_park_023,kapiolani_park,large_park,map_canopy,tree,gt10m,high,,12.2,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 kapiolani_park_024,kapiolani_park,large_park,map_noncanopy,ground_pavement,,high,sports field,0.0,False,False,0,0,0,0,0,1,0,0,0,0,0,0,0
@@ -325,7 +378,6 @@ kapiolani_park_025,kapiolani_park,large_park,map_canopy,tree,5_10m,high,,8.8,Tru
 kapiolani_park_026,kapiolani_park,large_park,map_noncanopy,ground_pavement,,high,parking,0.0,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
 kapiolani_park_027,kapiolani_park,large_park,map_canopy,tree,5_10m,high,tree over parking,8.9,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 kapiolani_park_028,kapiolani_park,large_park,map_canopy,tree,gt10m,high,,11.1,True,True,1,1,1,1,1,1,0,0,0,0,0,0,0
-kapiolani_park_029,kapiolani_park,large_park,map_noncanopy,tree,3_5m,medium,crown edge by structure,3.1,True,False,0,0,0,0,0,0,1,0,0,0,0,0,0
 kapiolani_park_030,kapiolani_park,large_park,map_canopy,tree,gt10m,high,,12.9,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 kapiolani_park_031,kapiolani_park,large_park,map_canopy,tree,5_10m,high,,5.9,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 kapiolani_park_032,kapiolani_park,large_park,map_noncanopy,ground_pavement,,medium,shadow beside tall crown,0.0,False,False,0,0,0,0,0,0,1,0,0,0,0,0,0
@@ -335,22 +387,18 @@ kapiolani_park_035,kapiolani_park,large_park,map_canopy,tree,5_10m,high,,8.3,Tru
 kapiolani_park_036,kapiolani_park,large_park,map_noncanopy,ground_pavement,,high,driveway,0.0,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
 kapiolani_park_037,kapiolani_park,large_park,map_canopy,tree,gt10m,medium,crown edge,14.3,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 kapiolani_park_038,kapiolani_park,large_park,map_canopy,tree,5_10m,medium,small tree between buildings,8.9,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
-kapiolani_park_039,kapiolani_park,large_park,map_canopy,tree,gt10m,high,,10.7,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 kapiolani_park_040,kapiolani_park,large_park,map_noncanopy,building,,high,,3.0,False,False,0,0,0,0,0,0,0,0,1,0,0,0,0
 kapiolani_park_041,kapiolani_park,large_park,map_canopy,tree,gt10m,high,,10.7,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 kapiolani_park_042,kapiolani_park,large_park,map_canopy,tree,5_10m,high,,6.2,True,True,1,1,1,1,1,1,0,0,0,0,0,0,0
 kapiolani_park_043,kapiolani_park,large_park,map_canopy,tree,gt10m,high,,11.2,True,True,1,1,1,1,1,1,0,0,0,0,0,0,0
-kapiolani_park_044,kapiolani_park,large_park,map_noncanopy,building,,medium,,3.7,False,False,0,0,0,0,0,0,0,1,1,0,0,0,0
 kapiolani_park_045,kapiolani_park,large_park,map_noncanopy,building,,high,,8.3,False,False,0,0,0,0,0,0,0,1,1,0,0,0,0
 kapiolani_park_046,kapiolani_park,large_park,map_canopy,tree,gt10m,high,,10.3,True,True,1,1,1,1,1,1,0,0,0,0,0,0,0
 kapiolani_park_047,kapiolani_park,large_park,map_canopy,tree,5_10m,medium,crown edge over parking,6.6,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
-kapiolani_park_048,kapiolani_park,large_park,map_noncanopy,other_structure,,low,utility line beside crown,11.9,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
 kapiolani_park_049,kapiolani_park,large_park,map_noncanopy,shrub_lt2m,,low,base of palms by building,1.7,False,False,0,0,0,0,0,1,0,0,0,0,0,0,0
 kawainui_wetland_000,kawainui_wetland,mangrove_wetland,map_noncanopy,building,,medium,roof junction,5.6,False,False,0,0,0,0,0,0,0,1,1,0,0,0,0
 kawainui_wetland_001,kawainui_wetland,mangrove_wetland,map_canopy,tree,5_10m,medium,yard vegetation by roof,6.2,True,True,1,1,1,1,1,1,0,0,0,0,0,0,0
 kawainui_wetland_002,kawainui_wetland,mangrove_wetland,map_canopy,tree,5_10m,high,crown edge,7.6,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 kawainui_wetland_003,kawainui_wetland,mangrove_wetland,map_noncanopy,tall_herbaceous,,medium,wetland herbaceous below 2 m,0.0,False,False,0,0,0,0,0,1,0,0,0,0,0,0,0
-kawainui_wetland_004,kawainui_wetland,mangrove_wetland,map_canopy,building,,high,,6.2,False,True,1,1,1,1,1,1,0,0,0,0,0,0,0
 kawainui_wetland_005,kawainui_wetland,mangrove_wetland,map_noncanopy,building,,high,,3.5,False,False,0,0,0,0,0,0,0,1,1,0,0,0,0
 kawainui_wetland_006,kawainui_wetland,mangrove_wetland,map_noncanopy,tall_herbaceous,,medium,wetland herbaceous below 2 m,0.1,False,False,0,0,0,0,0,1,0,0,0,0,0,0,0
 kawainui_wetland_007,kawainui_wetland,mangrove_wetland,map_noncanopy,tree,lt3m,medium,thicket,2.6,False,False,1,0,0,0,0,1,1,0,0,0,0,0,0
@@ -362,10 +410,8 @@ kawainui_wetland_012,kawainui_wetland,mangrove_wetland,map_noncanopy,tall_herbac
 kawainui_wetland_013,kawainui_wetland,mangrove_wetland,map_noncanopy,tall_herbaceous,,medium,grass with shrubs below 2 m,0.4,False,False,0,0,0,0,0,1,0,0,0,0,0,0,0
 kawainui_wetland_014,kawainui_wetland,mangrove_wetland,map_canopy,tree,5_10m,medium,,5.0,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 kawainui_wetland_015,kawainui_wetland,mangrove_wetland,map_canopy,tree,gt10m,medium,crown edge,11.0,True,True,1,1,1,1,1,1,1,1,0,0,0,0,0
-kawainui_wetland_016,kawainui_wetland,mangrove_wetland,map_canopy,tree,gt10m,medium,crown edge,11.6,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 kawainui_wetland_017,kawainui_wetland,mangrove_wetland,map_noncanopy,shrub_lt2m,,medium,wetland shrubs,1.8,False,False,0,0,0,0,0,1,0,0,0,0,0,0,0
 kawainui_wetland_018,kawainui_wetland,mangrove_wetland,map_noncanopy,ground_pavement,,high,grass,0.0,False,False,0,0,0,0,0,1,0,0,0,0,0,0,0
-kawainui_wetland_019,kawainui_wetland,mangrove_wetland,map_noncanopy,tree,5_10m,medium,small tree between roofs,5.3,True,False,0,0,0,0,0,0,1,0,0,0,0,0,0
 kawainui_wetland_020,kawainui_wetland,mangrove_wetland,map_canopy,tree,5_10m,medium,yard tree,6.7,True,True,1,1,1,0,0,1,1,0,0,0,0,0,0
 kawainui_wetland_021,kawainui_wetland,mangrove_wetland,map_noncanopy,tall_herbaceous,,medium,grassland below 2 m,0.3,False,False,0,0,0,0,0,1,0,0,0,0,0,0,0
 kawainui_wetland_022,kawainui_wetland,mangrove_wetland,map_noncanopy,shrub_lt2m,,medium,isolated shrub,1.8,False,False,0,0,0,0,0,1,0,0,0,0,0,0,0
@@ -375,20 +421,15 @@ kawainui_wetland_025,kawainui_wetland,mangrove_wetland,map_canopy,tree,gt10m,hig
 kawainui_wetland_026,kawainui_wetland,mangrove_wetland,map_noncanopy,tall_herbaceous,,high,grass below 2 m,0.7,False,False,0,0,0,0,0,1,0,0,0,0,0,0,0
 kawainui_wetland_027,kawainui_wetland,mangrove_wetland,map_canopy,tree,5_10m,medium,yard vegetation between houses,5.7,True,True,1,1,1,1,1,1,0,0,0,0,0,0,0
 kawainui_wetland_028,kawainui_wetland,mangrove_wetland,map_canopy,tree,5_10m,medium,crown edge over lawn,5.8,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
-kawainui_wetland_029,kawainui_wetland,mangrove_wetland,map_noncanopy,tree,lt3m,medium,hedge row by house,2.4,False,False,0,0,0,0,0,0,0,1,1,0,0,0,0
 kawainui_wetland_030,kawainui_wetland,mangrove_wetland,map_canopy,tree,3_5m,low,vegetation strip at roof edge,4.8,True,True,1,1,1,1,0,1,1,0,0,0,0,0,0
 kawainui_wetland_031,kawainui_wetland,mangrove_wetland,map_canopy,tree,3_5m,medium,thicket,3.1,True,True,1,1,1,0,0,1,1,0,0,0,0,0,0
 kawainui_wetland_032,kawainui_wetland,mangrove_wetland,map_noncanopy,tall_herbaceous,,high,grass below 2 m,0.2,False,False,0,0,0,0,0,1,0,0,0,0,0,0,0
 kawainui_wetland_033,kawainui_wetland,mangrove_wetland,map_noncanopy,tall_herbaceous,,high,grass below 2 m,0.1,False,False,0,0,0,0,0,1,0,0,0,0,0,0,0
-kawainui_wetland_034,kawainui_wetland,mangrove_wetland,map_canopy,tree,5_10m,high,,6.9,True,True,1,1,1,1,1,1,1,1,0,0,0,0,0
 kawainui_wetland_035,kawainui_wetland,mangrove_wetland,map_canopy,tree,5_10m,medium,dark dense forest,7.0,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 kawainui_wetland_036,kawainui_wetland,mangrove_wetland,map_noncanopy,ground_pavement,,high,path,0.0,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
-kawainui_wetland_037,kawainui_wetland,mangrove_wetland,map_canopy,building,,high,,5.8,False,True,1,1,1,1,0,1,1,0,0,0,0,0,0
 kawainui_wetland_038,kawainui_wetland,mangrove_wetland,map_canopy,tree,3_5m,medium,small crown,3.8,True,True,1,1,1,0,0,1,1,0,0,0,0,0,0
-kawainui_wetland_039,kawainui_wetland,mangrove_wetland,map_canopy,building,,medium,roof with planter strip,7.5,False,True,1,1,1,1,1,1,0,0,0,0,0,0,0
 kawainui_wetland_040,kawainui_wetland,mangrove_wetland,map_noncanopy,tall_herbaceous,,high,grass below 2 m,0.1,False,False,0,0,0,0,0,1,0,0,0,0,0,0,0
 kawainui_wetland_041,kawainui_wetland,mangrove_wetland,map_canopy,tree,3_5m,medium,thicket,4.3,True,True,1,1,1,0,0,1,1,0,0,0,0,0,0
-kawainui_wetland_042,kawainui_wetland,mangrove_wetland,map_canopy,tall_herbaceous,,low,uniform 3 m marsh vegetation (reeds or grass),3.3,False,True,1,1,1,0,0,1,1,0,0,0,0,0,0
 kawainui_wetland_043,kawainui_wetland,mangrove_wetland,map_canopy,tree,5_10m,high,,8.9,True,True,1,1,1,1,1,1,0,0,0,0,0,0,0
 kawainui_wetland_044,kawainui_wetland,mangrove_wetland,map_noncanopy,tall_herbaceous,,medium,marsh below 2 m,0.0,False,False,0,0,0,0,0,1,0,0,0,0,0,0,0
 kawainui_wetland_045,kawainui_wetland,mangrove_wetland,map_noncanopy,shrub_lt2m,,medium,shrub thicket,1.8,False,False,0,0,0,0,0,1,0,0,0,0,0,0,0
@@ -409,7 +450,6 @@ makakilo_009,makakilo,dry_leeward_shrub,map_canopy,tree,5_10m,high,,7.6,True,Tru
 makakilo_010,makakilo,dry_leeward_shrub,map_noncanopy,ground_pavement,,high,lawn,0.0,False,False,0,0,0,0,0,1,0,0,0,0,0,0,0
 makakilo_011,makakilo,dry_leeward_shrub,map_noncanopy,ground_pavement,,medium,open dry scrub ground,0.1,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
 makakilo_012,makakilo,dry_leeward_shrub,map_noncanopy,ground_pavement,,high,street,0.0,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
-makakilo_013,makakilo,dry_leeward_shrub,map_noncanopy,tree,3_5m,high,parking-strip tree,4.7,True,False,0,0,0,0,0,0,0,0,0,0,0,0,0
 makakilo_014,makakilo,dry_leeward_shrub,map_canopy,tree,3_5m,medium,,4.6,True,True,1,1,1,0,0,1,1,0,0,0,0,0,0
 makakilo_015,makakilo,dry_leeward_shrub,map_canopy,tree,gt10m,high,,11.8,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 makakilo_016,makakilo,dry_leeward_shrub,map_canopy,tree,3_5m,medium,,4.0,True,True,1,1,1,0,0,1,1,0,0,0,0,0,0
@@ -418,12 +458,9 @@ makakilo_018,makakilo,dry_leeward_shrub,map_noncanopy,building,,high,,6.1,False,
 makakilo_019,makakilo,dry_leeward_shrub,map_noncanopy,ground_pavement,,high,dirt yard,0.1,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
 makakilo_020,makakilo,dry_leeward_shrub,map_canopy,tree,3_5m,medium,small street tree,4.8,True,True,1,1,1,1,0,1,1,0,0,0,0,0,0
 makakilo_021,makakilo,dry_leeward_shrub,map_noncanopy,ground_pavement,,high,yard between houses,0.1,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
-makakilo_022,makakilo,dry_leeward_shrub,map_noncanopy,tree,lt3m,low,narrow vegetated gap between houses,2.8,False,False,0,0,0,0,0,0,1,0,0,0,0,0,0
-makakilo_023,makakilo,dry_leeward_shrub,map_canopy,tree,5_10m,medium,fence-line trees,5.0,True,True,1,1,1,1,0,1,1,0,0,0,0,0,0
 makakilo_024,makakilo,dry_leeward_shrub,map_noncanopy,shrub_lt2m,,medium,,1.7,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
 makakilo_025,makakilo,dry_leeward_shrub,map_canopy,tree,gt10m,high,,11.0,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 makakilo_026,makakilo,dry_leeward_shrub,map_noncanopy,ground_pavement,,high,bare beside tree,0.0,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
-makakilo_027,makakilo,dry_leeward_shrub,map_canopy,tree,3_5m,medium,dry scrub forest,4.3,True,True,1,1,1,0,0,1,1,0,0,0,0,0,0
 makakilo_028,makakilo,dry_leeward_shrub,map_canopy,tree,5_10m,medium,,9.8,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 makakilo_029,makakilo,dry_leeward_shrub,map_noncanopy,ground_pavement,,high,grass strip,0.0,False,False,0,0,0,0,0,1,0,0,0,0,0,0,0
 makakilo_030,makakilo,dry_leeward_shrub,map_canopy,tree,5_10m,medium,yard tree,5.8,True,True,1,1,1,0,0,1,1,0,0,0,0,0,0
@@ -440,19 +477,15 @@ makakilo_040,makakilo,dry_leeward_shrub,map_noncanopy,shrub_lt2m,,medium,leafles
 makakilo_041,makakilo,dry_leeward_shrub,map_canopy,tree,5_10m,high,,8.8,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 makakilo_042,makakilo,dry_leeward_shrub,map_canopy,tree,3_5m,medium,dry scrub,3.4,True,True,1,1,1,0,0,1,1,0,0,0,0,0,0
 makakilo_043,makakilo,dry_leeward_shrub,map_canopy,tree,3_5m,medium,,4.0,True,True,1,1,1,0,0,1,1,0,0,0,0,0,0
-makakilo_044,makakilo,dry_leeward_shrub,map_noncanopy,ground_pavement,,high,street in shadow,0.0,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
 makakilo_045,makakilo,dry_leeward_shrub,map_noncanopy,ground_pavement,,medium,dry scrub ground,0.3,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
 makakilo_046,makakilo,dry_leeward_shrub,map_canopy,tree,gt10m,medium,crown edge in shadow,11.3,True,True,1,1,1,1,1,1,0,0,0,0,0,0,0
 makakilo_047,makakilo,dry_leeward_shrub,map_canopy,tree,3_5m,medium,small yard tree,4.9,True,True,1,1,1,1,0,1,1,0,0,0,0,0,0
-makakilo_048,makakilo,dry_leeward_shrub,map_noncanopy,tree,3_5m,medium,leafless dry scrub at 3 m,3.0,True,False,1,0,0,0,0,1,1,0,0,0,0,0,0
 makakilo_049,makakilo,dry_leeward_shrub,map_noncanopy,building,,medium,,3.8,False,False,0,0,0,0,0,0,0,1,1,0,0,0,0
-manoa_lower_000,manoa_lower,valley_forest,map_noncanopy,tree,gt10m,medium,dark NAIP,13.8,True,False,0,0,0,0,0,0,1,0,0,0,0,0,0
 manoa_lower_001,manoa_lower,valley_forest,map_canopy,tree,5_10m,high,,9.0,True,True,1,1,1,1,1,1,0,0,0,0,0,0,0
 manoa_lower_002,manoa_lower,valley_forest,map_canopy,tree,gt10m,high,,12.5,True,True,1,1,1,1,1,1,0,0,0,0,0,0,0
 manoa_lower_003,manoa_lower,valley_forest,map_noncanopy,ground_pavement,,high,gap between buildings,0.0,False,False,0,0,0,0,0,0,0,1,0,0,0,0,0
 manoa_lower_004,manoa_lower,valley_forest,map_canopy,tree,5_10m,high,street tree,10.0,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 manoa_lower_005,manoa_lower,valley_forest,map_noncanopy,shrub_lt2m,,medium,yard vegetation below 2 m,0.9,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
-manoa_lower_007,manoa_lower,valley_forest,map_noncanopy,building,,high,,5.5,False,False,0,0,0,0,0,0,0,1,0,0,0,0,0
 manoa_lower_008,manoa_lower,valley_forest,map_canopy,tree,gt10m,high,crown edge,22.5,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 manoa_lower_009,manoa_lower,valley_forest,map_canopy,tree,5_10m,high,,8.0,True,True,1,1,1,1,1,1,0,0,0,0,0,0,0
 manoa_lower_010,manoa_lower,valley_forest,map_noncanopy,ground_pavement,,high,parking,0.0,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
@@ -474,8 +507,6 @@ manoa_lower_025,manoa_lower,valley_forest,map_canopy,tree,gt10m,high,,18.4,True,
 manoa_lower_026,manoa_lower,valley_forest,map_noncanopy,building,,high,,5.7,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
 manoa_lower_027,manoa_lower,valley_forest,map_canopy,tree,5_10m,high,,6.9,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 manoa_lower_028,manoa_lower,valley_forest,map_canopy,tree,5_10m,high,,6.5,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
-manoa_lower_029,manoa_lower,valley_forest,map_noncanopy,tree,gt10m,high,,17.4,True,False,0,0,0,0,0,0,1,0,0,0,0,0,0
-manoa_lower_030,manoa_lower,valley_forest,map_canopy,building,,low,roof edge among vegetation,6.3,False,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 manoa_lower_031,manoa_lower,valley_forest,map_canopy,tree,5_10m,medium,crown edge by building,9.8,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 manoa_lower_032,manoa_lower,valley_forest,map_noncanopy,shrub_lt2m,,medium,yard vegetation,1.8,False,False,0,0,0,0,0,1,0,0,0,0,0,0,0
 manoa_lower_033,manoa_lower,valley_forest,map_noncanopy,building,,medium,,3.2,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
@@ -489,10 +520,8 @@ manoa_lower_040,manoa_lower,valley_forest,map_noncanopy,ground_pavement,,high,pa
 manoa_lower_041,manoa_lower,valley_forest,map_canopy,tree,5_10m,medium,street tree,8.2,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 manoa_lower_042,manoa_lower,valley_forest,map_canopy,tree,5_10m,medium,vegetation strip beside building,8.3,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 manoa_lower_043,manoa_lower,valley_forest,map_canopy,tree,gt10m,high,,14.5,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
-manoa_lower_044,manoa_lower,valley_forest,map_noncanopy,tree,gt10m,medium,dark NAIP,16.3,True,False,0,0,0,0,0,0,1,0,0,0,0,0,0
 manoa_lower_045,manoa_lower,valley_forest,map_noncanopy,ground_pavement,,high,parking,0.0,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
 manoa_lower_046,manoa_lower,valley_forest,map_canopy,tree,gt10m,medium,dark NAIP,14.8,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
-manoa_lower_047,manoa_lower,valley_forest,map_canopy,tree,gt10m,high,,16.1,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 manoa_lower_048,manoa_lower,valley_forest,map_noncanopy,building,,medium,roof edge,5.5,False,False,0,0,0,0,0,0,0,1,1,0,0,0,0
 manoa_lower_049,manoa_lower,valley_forest,map_noncanopy,ground_pavement,,high,street,0.0,False,False,0,0,0,0,0,1,0,0,0,0,0,0,0
 mapunapuna_000,mapunapuna,industrial_airport,map_noncanopy,other_structure,,high,elevated freeway,8.7,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
@@ -500,7 +529,6 @@ mapunapuna_001,mapunapuna,industrial_airport,map_canopy,tree,gt10m,medium,crown 
 mapunapuna_002,mapunapuna,industrial_airport,map_canopy,tree,5_10m,high,,8.9,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 mapunapuna_003,mapunapuna,industrial_airport,map_noncanopy,ground_pavement,,high,yard,0.0,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
 mapunapuna_004,mapunapuna,industrial_airport,map_canopy,tree,5_10m,high,,9.8,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
-mapunapuna_005,mapunapuna,industrial_airport,map_noncanopy,tree,lt3m,low,roof edge beside tree,2.6,False,False,0,0,0,0,0,0,0,1,0,0,0,0,0
 mapunapuna_006,mapunapuna,industrial_airport,map_noncanopy,ground_pavement,,high,street at building edge,0.0,False,False,0,0,0,0,0,0,0,1,0,0,0,0,0
 mapunapuna_007,mapunapuna,industrial_airport,map_noncanopy,ground_pavement,,high,grass,0.0,False,False,0,0,0,0,0,1,0,0,0,0,0,0,0
 mapunapuna_008,mapunapuna,industrial_airport,map_canopy,tree,gt10m,high,,12.6,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
@@ -508,7 +536,6 @@ mapunapuna_009,mapunapuna,industrial_airport,map_canopy,tree,gt10m,medium,crown 
 mapunapuna_010,mapunapuna,industrial_airport,map_noncanopy,ground_pavement,,high,street,0.0,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
 mapunapuna_011,mapunapuna,industrial_airport,map_noncanopy,ground_pavement,,high,gap between buildings,0.0,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
 mapunapuna_012,mapunapuna,industrial_airport,map_noncanopy,ground_pavement,,high,parking under wires,0.0,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
-mapunapuna_013,mapunapuna,industrial_airport,map_noncanopy,ground_pavement,,high,street,0.0,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
 mapunapuna_014,mapunapuna,industrial_airport,map_canopy,tree,gt10m,high,,12.3,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 mapunapuna_015,mapunapuna,industrial_airport,map_canopy,tree,gt10m,high,,14.3,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 mapunapuna_016,mapunapuna,industrial_airport,map_canopy,tree,gt10m,high,,10.5,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
@@ -516,7 +543,6 @@ mapunapuna_017,mapunapuna,industrial_airport,map_noncanopy,ground_pavement,,high
 mapunapuna_018,mapunapuna,industrial_airport,map_noncanopy,ground_pavement,,high,street,0.0,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
 mapunapuna_019,mapunapuna,industrial_airport,map_noncanopy,ground_pavement,,high,street beside tree,0.0,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
 mapunapuna_020,mapunapuna,industrial_airport,map_canopy,tree,5_10m,high,,6.8,True,True,1,1,1,1,1,1,0,0,0,0,0,0,0
-mapunapuna_021,mapunapuna,industrial_airport,map_noncanopy,tree,5_10m,medium,small crown over roof,9.7,True,False,0,0,0,0,0,0,1,0,0,0,0,0,0
 mapunapuna_022,mapunapuna,industrial_airport,map_noncanopy,other_structure,,high,elevated freeway deck,7.9,False,False,0,0,0,0,0,0,1,0,0,0,0,0,0
 mapunapuna_023,mapunapuna,industrial_airport,map_canopy,tree,5_10m,medium,crown edge,5.9,True,True,1,1,1,1,1,1,0,0,0,0,0,0,0
 mapunapuna_024,mapunapuna,industrial_airport,map_noncanopy,building,,low,roof edge near vegetation,5.3,False,False,0,0,0,0,0,0,0,1,0,0,0,0,0
@@ -550,7 +576,6 @@ moiliili_mccully_001,moiliili_mccully,dense_core,map_canopy,tree,5_10m,high,stre
 moiliili_mccully_002,moiliili_mccully,dense_core,map_canopy,tree,5_10m,medium,small tree between buildings,5.7,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 moiliili_mccully_003,moiliili_mccully,dense_core,map_noncanopy,ground_pavement,,high,yard,0.0,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
 moiliili_mccully_004,moiliili_mccully,dense_core,map_canopy,tree,5_10m,medium,small tree between buildings,6.3,True,True,1,1,1,0,0,1,1,0,0,0,0,0,0
-moiliili_mccully_005,moiliili_mccully,dense_core,map_noncanopy,ground_pavement,,medium,shaded courtyard,0.0,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
 moiliili_mccully_006,moiliili_mccully,dense_core,map_noncanopy,ground_pavement,,high,gap between houses,0.0,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
 moiliili_mccully_007,moiliili_mccully,dense_core,map_noncanopy,ground_pavement,,high,street,0.0,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
 moiliili_mccully_008,moiliili_mccully,dense_core,map_canopy,tree,gt10m,medium,parking-lot tree,10.1,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
@@ -565,10 +590,8 @@ moiliili_mccully_016,moiliili_mccully,dense_core,map_canopy,tree,5_10m,medium,co
 moiliili_mccully_017,moiliili_mccully,dense_core,map_noncanopy,ground_pavement,,high,street,0.0,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
 moiliili_mccully_018,moiliili_mccully,dense_core,map_noncanopy,ground_pavement,,medium,beside crown edge,0.0,False,False,0,0,0,0,0,1,0,0,0,0,0,0,0
 moiliili_mccully_019,moiliili_mccully,dense_core,map_noncanopy,ground_pavement,,high,parking,0.0,False,False,0,0,0,0,0,0,1,0,0,0,0,0,0
-moiliili_mccully_020,moiliili_mccully,dense_core,map_canopy,building,,medium,tower podium edge,6.2,False,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 moiliili_mccully_021,moiliili_mccully,dense_core,map_noncanopy,ground_pavement,,high,street in shadow,0.0,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
 moiliili_mccully_022,moiliili_mccully,dense_core,map_noncanopy,ground_pavement,,high,street near wires,0.0,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
-moiliili_mccully_023,moiliili_mccully,dense_core,map_canopy,building,,medium,roof beside tree,3.0,False,True,1,1,1,0,0,1,0,0,0,0,0,0,0
 moiliili_mccully_024,moiliili_mccully,dense_core,map_noncanopy,ground_pavement,,high,street,0.0,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
 moiliili_mccully_025,moiliili_mccully,dense_core,map_canopy,tree,5_10m,medium,crown edge over street,5.4,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 moiliili_mccully_026,moiliili_mccully,dense_core,map_noncanopy,building,,high,,9.5,False,False,0,0,0,0,0,0,0,1,0,0,0,0,0
@@ -584,8 +607,6 @@ moiliili_mccully_035,moiliili_mccully,dense_core,map_canopy,tree,5_10m,high,,9.1
 moiliili_mccully_036,moiliili_mccully,dense_core,map_noncanopy,other_structure,,high,utility wires over intersection,14.7,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
 moiliili_mccully_037,moiliili_mccully,dense_core,map_canopy,tree,5_10m,high,median tree,9.8,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 moiliili_mccully_038,moiliili_mccully,dense_core,map_canopy,tree,5_10m,high,,7.1,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
-moiliili_mccully_039,moiliili_mccully,dense_core,map_canopy,building,,low,narrow shaded gap between roofs,3.9,False,True,1,1,1,0,0,1,1,0,0,0,0,0,0
-moiliili_mccully_040,moiliili_mccully,dense_core,map_noncanopy,building,,medium,roof edge near wires,5.3,False,False,0,0,0,0,0,0,0,0,1,0,0,0,0
 moiliili_mccully_041,moiliili_mccully,dense_core,map_canopy,tree,gt10m,high,,11.4,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 moiliili_mccully_042,moiliili_mccully,dense_core,map_canopy,tree,3_5m,low,small tree under wires,4.8,True,True,1,1,1,1,0,1,1,0,0,0,0,0,0
 moiliili_mccully_043,moiliili_mccully,dense_core,map_canopy,tree,5_10m,medium,crown edge,5.9,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
@@ -609,7 +630,6 @@ palolo_slopes_010,palolo_slopes,steep_slope,map_noncanopy,tree,lt3m,low,shaded g
 palolo_slopes_011,palolo_slopes,steep_slope,map_noncanopy,building,,medium,,2.6,False,False,0,0,0,0,0,1,0,1,0,0,0,0,0
 palolo_slopes_012,palolo_slopes,steep_slope,map_noncanopy,other_structure,,low,wall or fence at yard edge,2.8,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
 palolo_slopes_013,palolo_slopes,steep_slope,map_noncanopy,building,,high,,7.0,False,False,0,0,0,0,0,0,0,0,1,0,0,0,0
-palolo_slopes_014,palolo_slopes,steep_slope,map_canopy,tree,gt10m,high,,11.4,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 palolo_slopes_015,palolo_slopes,steep_slope,map_canopy,tree,5_10m,medium,courtyard tree,8.2,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 palolo_slopes_016,palolo_slopes,steep_slope,map_canopy,tree,3_5m,medium,slope vegetation,4.7,True,True,1,1,1,0,0,1,1,0,0,0,0,0,0
 palolo_slopes_017,palolo_slopes,steep_slope,map_noncanopy,ground_pavement,,medium,dry grass,0.1,False,False,0,0,0,0,0,1,0,0,0,0,0,0,0
@@ -624,12 +644,10 @@ palolo_slopes_025,palolo_slopes,steep_slope,map_canopy,tree,5_10m,medium,small c
 palolo_slopes_026,palolo_slopes,steep_slope,map_noncanopy,building,,medium,lanai roof edge,3.7,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
 palolo_slopes_027,palolo_slopes,steep_slope,map_canopy,tree,5_10m,medium,terrain shadow,5.9,True,True,1,1,1,1,0,0,1,0,0,0,0,0,1
 palolo_slopes_028,palolo_slopes,steep_slope,map_canopy,tree,gt10m,high,,16.6,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
-palolo_slopes_029,palolo_slopes,steep_slope,map_noncanopy,building,,medium,roof edge,3.9,False,False,0,0,0,0,0,0,0,1,0,0,0,0,0
 palolo_slopes_030,palolo_slopes,steep_slope,map_canopy,tree,3_5m,medium,crown edge,3.6,True,True,1,1,1,0,0,1,1,0,0,0,0,0,0
 palolo_slopes_031,palolo_slopes,steep_slope,map_canopy,tree,5_10m,high,,5.1,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 palolo_slopes_032,palolo_slopes,steep_slope,map_noncanopy,building,,medium,roof edge,4.5,False,False,0,0,0,0,0,0,0,0,1,0,0,0,0
 palolo_slopes_033,palolo_slopes,steep_slope,map_noncanopy,ground_pavement,,high,driveway,0.0,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
-palolo_slopes_034,palolo_slopes,steep_slope,map_canopy,tree,5_10m,low,crown at roof edge,6.0,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 palolo_slopes_035,palolo_slopes,steep_slope,map_canopy,tree,3_5m,medium,crown edge,3.5,True,True,1,1,1,0,0,1,1,0,0,0,0,0,0
 palolo_slopes_036,palolo_slopes,steep_slope,map_noncanopy,tree,lt3m,low,shaded forest under power line,2.4,False,False,1,0,0,0,0,1,1,0,0,0,0,0,0
 palolo_slopes_037,palolo_slopes,steep_slope,map_canopy,tree,5_10m,medium,yard tree,5.1,True,True,1,1,1,1,0,1,1,0,0,0,0,0,0
@@ -639,7 +657,6 @@ palolo_slopes_040,palolo_slopes,steep_slope,map_noncanopy,ground_pavement,,high,
 palolo_slopes_041,palolo_slopes,steep_slope,map_canopy,tree,5_10m,medium,tree between houses,6.4,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 palolo_slopes_042,palolo_slopes,steep_slope,map_canopy,tree,gt10m,medium,crown edge,12.0,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 palolo_slopes_043,palolo_slopes,steep_slope,map_canopy,tree,3_5m,medium,small tree at street edge,4.0,True,True,1,1,1,1,0,1,1,0,0,0,0,0,0
-palolo_slopes_044,palolo_slopes,steep_slope,map_noncanopy,tree,3_5m,medium,crown edge,3.4,True,False,1,0,0,0,0,1,1,0,0,0,0,0,0
 palolo_slopes_045,palolo_slopes,steep_slope,map_noncanopy,ground_pavement,,high,bare gap,0.0,False,False,0,0,0,0,0,1,0,0,0,0,0,0,0
 palolo_slopes_046,palolo_slopes,steep_slope,map_canopy,tree,5_10m,high,,8.8,True,True,1,1,1,1,1,1,0,0,0,0,0,0,0
 palolo_slopes_047,palolo_slopes,steep_slope,map_canopy,tree,5_10m,medium,,6.0,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
@@ -649,7 +666,6 @@ pearl_city_heights_000,pearl_city_heights,older_residential,map_noncanopy,buildi
 pearl_city_heights_001,pearl_city_heights,older_residential,map_canopy,tree,3_5m,medium,small tree beside house,3.2,True,True,1,1,1,0,0,1,1,0,0,0,0,0,0
 pearl_city_heights_002,pearl_city_heights,older_residential,map_canopy,tree,3_5m,medium,thicket,4.3,True,True,1,1,1,1,0,1,1,0,0,0,0,0,0
 pearl_city_heights_003,pearl_city_heights,older_residential,map_noncanopy,building,,high,,2.8,False,False,0,0,0,0,0,0,0,1,1,0,0,0,0
-pearl_city_heights_004,pearl_city_heights,older_residential,map_canopy,building,,low,roof edge with vegetation,4.5,False,True,1,1,1,1,0,1,1,0,0,0,0,0,0
 pearl_city_heights_005,pearl_city_heights,older_residential,map_noncanopy,building,,high,,3.1,False,False,0,0,0,0,0,0,0,1,1,0,0,0,0
 pearl_city_heights_006,pearl_city_heights,older_residential,map_noncanopy,ground_pavement,,high,street,0.0,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
 pearl_city_heights_007,pearl_city_heights,older_residential,map_noncanopy,building,,high,,3.6,False,False,0,0,0,0,0,0,0,0,1,0,0,0,0
@@ -661,8 +677,6 @@ pearl_city_heights_012,pearl_city_heights,older_residential,map_noncanopy,ground
 pearl_city_heights_013,pearl_city_heights,older_residential,map_noncanopy,ground_pavement,,high,street edge near tree,0.0,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
 pearl_city_heights_014,pearl_city_heights,older_residential,map_canopy,tree,5_10m,medium,yard tree,5.6,True,True,1,1,1,1,0,1,0,0,0,0,0,0,0
 pearl_city_heights_015,pearl_city_heights,older_residential,map_canopy,tree,5_10m,high,,8.4,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
-pearl_city_heights_016,pearl_city_heights,older_residential,map_canopy,building,,medium,roof edge,4.4,False,True,1,1,1,0,0,1,1,1,0,0,0,0,0
-pearl_city_heights_017,pearl_city_heights,older_residential,map_noncanopy,building,,high,,3.1,False,False,0,0,0,0,0,0,0,1,1,0,0,0,0
 pearl_city_heights_018,pearl_city_heights,older_residential,map_noncanopy,building,,high,,2.7,False,False,0,0,0,0,0,0,0,1,1,0,0,0,0
 pearl_city_heights_019,pearl_city_heights,older_residential,map_noncanopy,building,,low,roof edge near vegetation,2.7,False,False,0,0,0,0,0,0,0,0,1,0,0,0,0
 pearl_city_heights_020,pearl_city_heights,older_residential,map_canopy,tree,5_10m,medium,thicket,6.9,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
@@ -671,16 +685,12 @@ pearl_city_heights_022,pearl_city_heights,older_residential,map_noncanopy,ground
 pearl_city_heights_023,pearl_city_heights,older_residential,map_canopy,tree,5_10m,medium,small sidewalk tree,5.0,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 pearl_city_heights_024,pearl_city_heights,older_residential,map_noncanopy,ground_pavement,,high,grass strip,0.0,False,False,0,0,0,0,0,1,0,0,0,0,0,0,0
 pearl_city_heights_025,pearl_city_heights,older_residential,map_canopy,tree,gt10m,medium,,10.1,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
-pearl_city_heights_026,pearl_city_heights,older_residential,map_noncanopy,tree,gt10m,high,,10.4,True,False,0,0,0,0,0,0,0,0,0,0,0,0,0
 pearl_city_heights_027,pearl_city_heights,older_residential,map_canopy,tree,5_10m,medium,,6.8,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 pearl_city_heights_028,pearl_city_heights,older_residential,map_canopy,tree,gt10m,medium,crown edge,12.4,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 pearl_city_heights_029,pearl_city_heights,older_residential,map_noncanopy,ground_pavement,,medium,narrow courtyard,0.0,False,False,0,0,0,0,0,0,0,1,0,0,0,0,0
 pearl_city_heights_030,pearl_city_heights,older_residential,map_canopy,tree,3_5m,medium,hedge-tree strip,3.0,True,True,1,1,1,0,0,1,1,0,0,0,0,0,0
-pearl_city_heights_031,pearl_city_heights,older_residential,map_canopy,building,,medium,roof edge,4.1,False,True,1,1,1,0,0,1,1,0,0,0,0,0,0
-pearl_city_heights_032,pearl_city_heights,older_residential,map_noncanopy,building,,high,,2.5,False,False,0,0,0,0,0,0,0,1,1,0,0,0,0
 pearl_city_heights_033,pearl_city_heights,older_residential,map_noncanopy,building,,high,,3.6,False,False,0,0,0,0,0,0,0,1,1,1,0,0,0
 pearl_city_heights_034,pearl_city_heights,older_residential,map_canopy,tree,5_10m,high,,9.8,True,True,1,1,1,1,1,1,0,0,0,0,0,0,0
-pearl_city_heights_035,pearl_city_heights,older_residential,map_canopy,building,,low,roof corner beside tree,4.2,False,True,1,1,1,0,0,1,1,0,0,0,0,0,0
 pearl_city_heights_036,pearl_city_heights,older_residential,map_noncanopy,ground_pavement,,medium,yard clutter under wires,1.0,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
 pearl_city_heights_037,pearl_city_heights,older_residential,map_canopy,tree,gt10m,high,,11.8,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 pearl_city_heights_039,pearl_city_heights,older_residential,map_canopy,tree,3_5m,medium,tree between houses,4.7,True,True,1,1,1,1,0,1,0,0,0,0,0,0,0
@@ -695,7 +705,6 @@ pearl_city_heights_047,pearl_city_heights,older_residential,map_canopy,tree,5_10
 pearl_city_heights_048,pearl_city_heights,older_residential,map_noncanopy,ground_pavement,,high,gap between houses,0.5,False,False,0,0,0,0,0,1,0,0,0,0,0,0,0
 pearl_city_heights_049,pearl_city_heights,older_residential,map_noncanopy,ground_pavement,,medium,narrow yard,0.9,False,False,0,0,0,0,0,1,0,0,0,0,0,0,0
 waiawa_mangrove_000,waiawa_mangrove,mangrove_wetland,map_noncanopy,other_structure,,high,elevated freeway deck,8.4,False,False,0,0,0,0,0,0,0,0,1,1,0,0,0
-waiawa_mangrove_001,waiawa_mangrove,mangrove_wetland,map_canopy,tree,5_10m,medium,small tree at house edge,4.9,True,True,1,1,1,1,0,1,1,1,0,0,0,0,0
 waiawa_mangrove_002,waiawa_mangrove,mangrove_wetland,map_canopy,tree,3_5m,high,thicket,4.8,True,True,1,1,1,1,0,1,1,0,0,0,0,0,0
 waiawa_mangrove_003,waiawa_mangrove,mangrove_wetland,map_noncanopy,shrub_lt2m,,medium,shaded gap in forest,0.7,False,False,0,0,0,0,0,1,0,0,0,0,0,0,0
 waiawa_mangrove_004,waiawa_mangrove,mangrove_wetland,map_canopy,tree,5_10m,medium,small tree between houses,5.0,True,True,1,1,1,1,0,1,1,0,0,0,0,0,0
@@ -729,10 +738,8 @@ waiawa_mangrove_031,waiawa_mangrove,mangrove_wetland,map_canopy,tree,3_5m,medium
 waiawa_mangrove_032,waiawa_mangrove,mangrove_wetland,map_noncanopy,ground_pavement,,high,yard between roofs,0.0,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
 waiawa_mangrove_033,waiawa_mangrove,mangrove_wetland,map_noncanopy,ground_pavement,,medium,low vegetated verge,0.1,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
 waiawa_mangrove_034,waiawa_mangrove,mangrove_wetland,map_canopy,tree,5_10m,medium,yard tree,5.6,True,True,1,1,1,1,0,1,1,0,0,0,0,0,0
-waiawa_mangrove_035,waiawa_mangrove,mangrove_wetland,map_canopy,building,,low,roof edge beside tree,4.8,False,True,1,1,1,0,0,1,1,0,0,0,0,0,0
 waiawa_mangrove_036,waiawa_mangrove,mangrove_wetland,map_noncanopy,building,,high,,3.3,False,False,0,0,0,0,0,0,0,1,1,0,0,0,0
 waiawa_mangrove_037,waiawa_mangrove,mangrove_wetland,map_canopy,tree,5_10m,high,,9.6,True,True,1,1,1,1,1,1,0,0,0,0,0,0,0
-waiawa_mangrove_038,waiawa_mangrove,mangrove_wetland,map_canopy,tree,5_10m,medium,tree beside house,6.7,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 waiawa_mangrove_039,waiawa_mangrove,mangrove_wetland,map_canopy,tree,5_10m,medium,,6.9,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 waiawa_mangrove_040,waiawa_mangrove,mangrove_wetland,map_noncanopy,other_structure,,high,transmission lines over parking,27.7,False,False,0,0,0,0,0,0,1,0,0,0,0,0,0
 waiawa_mangrove_041,waiawa_mangrove,mangrove_wetland,map_canopy,tree,5_10m,high,,7.7,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
@@ -742,18 +749,13 @@ waiawa_mangrove_044,waiawa_mangrove,mangrove_wetland,map_noncanopy,building,,hig
 waiawa_mangrove_045,waiawa_mangrove,mangrove_wetland,map_noncanopy,other_structure,,medium,lattice shade structure,9.9,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
 waiawa_mangrove_046,waiawa_mangrove,mangrove_wetland,map_canopy,tree,5_10m,high,,7.4,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 waiawa_mangrove_047,waiawa_mangrove,mangrove_wetland,map_canopy,tree,5_10m,high,,7.3,True,True,1,1,1,1,1,1,0,0,0,0,0,0,0
-waiawa_mangrove_048,waiawa_mangrove,mangrove_wetland,map_noncanopy,ground_pavement,,high,yard in shadow,0.0,False,False,0,0,0,0,0,0,0,1,0,0,0,0,0
 waiawa_mangrove_049,waiawa_mangrove,mangrove_wetland,map_noncanopy,ground_pavement,,high,parking,0.0,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
-waipahu_guideway_000,waipahu_guideway,rail_corridor,map_noncanopy,ground_pavement,,medium,shadow at crown edge,0.0,False,False,0,0,0,0,0,1,0,0,0,0,0,0,0
 waipahu_guideway_001,waipahu_guideway,rail_corridor,map_canopy,tree,gt10m,high,,13.0,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 waipahu_guideway_002,waipahu_guideway,rail_corridor,map_canopy,tree,5_10m,high,,7.3,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 waipahu_guideway_003,waipahu_guideway,rail_corridor,map_noncanopy,ground_pavement,,high,road,0.0,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
-waipahu_guideway_004,waipahu_guideway,rail_corridor,map_canopy,building,,low,dark roof beside tree,6.3,False,True,1,1,1,1,1,1,1,0,0,0,0,0,0
-waipahu_guideway_005,waipahu_guideway,rail_corridor,map_noncanopy,tree,3_5m,medium,parking-lot tree,3.2,True,False,1,1,0,0,0,1,1,0,0,0,0,0,0
 waipahu_guideway_006,waipahu_guideway,rail_corridor,map_noncanopy,building,,medium,roof beside tree,3.0,False,False,0,0,0,0,0,0,0,1,1,0,0,0,0
 waipahu_guideway_007,waipahu_guideway,rail_corridor,map_noncanopy,ground_pavement,,medium,yard,0.4,False,False,0,0,0,0,0,1,0,0,0,0,0,0,0
 waipahu_guideway_008,waipahu_guideway,rail_corridor,map_canopy,tree,5_10m,medium,crown under wires,9.2,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
-waipahu_guideway_009,waipahu_guideway,rail_corridor,map_canopy,tree,5_10m,medium,tree row with wires,6.6,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 waipahu_guideway_010,waipahu_guideway,rail_corridor,map_noncanopy,building,,high,,8.3,False,False,0,0,0,0,0,1,0,1,0,0,0,0,0
 waipahu_guideway_011,waipahu_guideway,rail_corridor,map_noncanopy,ground_pavement,,high,street,0.0,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
 waipahu_guideway_012,waipahu_guideway,rail_corridor,map_noncanopy,building,,low,gap between roofs,2.1,False,False,0,0,0,0,0,0,0,0,1,0,0,0,0
@@ -768,7 +770,6 @@ waipahu_guideway_020,waipahu_guideway,rail_corridor,map_canopy,tree,gt10m,medium
 waipahu_guideway_021,waipahu_guideway,rail_corridor,map_noncanopy,ground_pavement,,medium,yard edge by roof,0.1,False,False,0,0,0,0,0,1,0,0,0,0,0,0,0
 waipahu_guideway_022,waipahu_guideway,rail_corridor,map_noncanopy,building,,high,,10.5,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
 waipahu_guideway_023,waipahu_guideway,rail_corridor,map_canopy,tree,5_10m,medium,tree between houses,5.8,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
-waipahu_guideway_024,waipahu_guideway,rail_corridor,map_noncanopy,building,,medium,roof edge,3.3,False,False,0,0,0,0,0,1,0,0,0,0,0,0,0
 waipahu_guideway_025,waipahu_guideway,rail_corridor,map_canopy,tree,5_10m,medium,small tree between roofs,5.1,True,True,1,1,1,0,0,1,1,0,0,0,0,0,0
 waipahu_guideway_026,waipahu_guideway,rail_corridor,map_noncanopy,ground_pavement,,high,gap between houses,0.0,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
 waipahu_guideway_027,waipahu_guideway,rail_corridor,map_canopy,tree,5_10m,high,,9.3,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
@@ -783,7 +784,6 @@ waipahu_guideway_035,waipahu_guideway,rail_corridor,map_canopy,tree,gt10m,high,,
 waipahu_guideway_036,waipahu_guideway,rail_corridor,map_noncanopy,ground_pavement,,high,street,0.0,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
 waipahu_guideway_037,waipahu_guideway,rail_corridor,map_canopy,tree,gt10m,medium,crown edge,13.5,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 waipahu_guideway_038,waipahu_guideway,rail_corridor,map_canopy,tree,gt10m,high,,12.0,True,True,1,1,1,1,1,1,0,0,0,0,0,0,0
-waipahu_guideway_039,waipahu_guideway,rail_corridor,map_canopy,tree,5_10m,medium,crown under wires,7.9,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
 waipahu_guideway_040,waipahu_guideway,rail_corridor,map_noncanopy,building,,high,,2.8,False,False,0,0,0,0,0,0,0,1,1,0,0,0,0
 waipahu_guideway_041,waipahu_guideway,rail_corridor,map_canopy,tree,3_5m,medium,parking-island tree,4.4,True,True,1,1,1,1,0,1,1,0,0,0,0,0,0
 waipahu_guideway_042,waipahu_guideway,rail_corridor,map_canopy,tree,5_10m,high,,7.1,True,True,1,1,1,1,1,1,1,0,0,0,0,0,0
@@ -791,6 +791,5 @@ waipahu_guideway_043,waipahu_guideway,rail_corridor,map_canopy,tree,3_5m,low,cou
 waipahu_guideway_044,waipahu_guideway,rail_corridor,map_noncanopy,ground_pavement,,medium,gap between tree rows,0.0,False,False,0,0,0,0,0,1,0,0,0,0,0,0,0
 waipahu_guideway_045,waipahu_guideway,rail_corridor,map_noncanopy,ground_pavement,,high,parking,0.0,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0
 waipahu_guideway_046,waipahu_guideway,rail_corridor,map_canopy,tree,gt10m,high,,16.1,True,True,1,1,1,1,1,1,0,0,0,0,0,0,0
-waipahu_guideway_047,waipahu_guideway,rail_corridor,map_canopy,tree,5_10m,medium,small tree at roof corner,5.7,True,True,1,1,1,1,1,1,1,1,0,0,0,0,0
 waipahu_guideway_048,waipahu_guideway,rail_corridor,map_noncanopy,building,,low,roof edge beside trees,7.4,False,False,0,0,0,0,0,0,1,1,0,0,0,0,0
 waipahu_guideway_049,waipahu_guideway,rail_corridor,map_noncanopy,ground_pavement,,high,parking,0.0,False,False,0,0,0,0,0,0,0,0,0,0,0,0,0

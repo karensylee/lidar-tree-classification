@@ -1,5 +1,6 @@
 """C4: pilot blocks, 2013 method bridge and the material for Checkpoint C-G."""
 import json
+from pathlib import Path
 import logging
 import time
 
@@ -751,12 +752,35 @@ def accuracy_report(cfg, label_dir=None):
                   "order; consensus = only points where all interpreters agree on tree-or-not):", "",
                   "| reference | points | map canopy % | reference canopy % | user's % | producer's % |",
                   "|---|---|---|---|---|---|"]
-        for use in ["combined", "consensus", *out["interpreters"]]:
-            o, _ = pilot_accuracy(cfg, label_dir or rdir / "labels", use=use)
+        ldir = Path(label_dir or rdir / "labels")
+        labels = pd.concat([pd.read_csv(f) for f in sorted(ldir.glob("labels_*.csv"))], ignore_index=True)
+        n_pts = len(pd.read_csv(cfg["_paths"]["pilot"] / "points_with_strata.csv"))
+        cover = labels.groupby("interpreter")["point_id"].nunique()
+        full = [i for i in out["interpreters"] if cover[i] >= 0.9 * n_pts]
+        for use in ["combined", "consensus", *full]:
+            o, _ = pilot_accuracy(cfg, ldir, use=use)
             w = o["by_threshold"][str(h)]["weighted"]
             lines.append(f"| {use} | {o['by_threshold'][str(h)]['n']} | {pct(w['map_canopy_pct'])} | "
                          f"{pct(w['ref_canopy_pct'])} | {pct(w['users_canopy'])} | {pct(w['producers_canopy'])} |")
             out.setdefault("by_reference", {})[use] = o["by_threshold"]
+        partial = [i for i in out["interpreters"] if i not in full]
+        if partial:
+            lines += ["", f"No area estimate for interpreters who labelled only a subset ({', '.join(partial)}): "
+                      "the audit points are not a random sample within strata. Their labels enter 'combined'."]
+        audit = ldir / "audit_points.csv"
+        people = [i for i in out["interpreters"] if not i.startswith(AI_PREFIX)]
+        if audit.exists() and people:
+            g = pd.read_csv(audit)
+            wide = labels.pivot_table(index="point_id", columns="interpreter", values="label", aggfunc="first")
+            wide = wide.join(g.set_index("point_id"), how="inner")
+            lines += ["", "## Human audit: agreement on tree-or-not by audit group", "",
+                      "| person / AI | group | points | same tree-or-not % |", "|---|---|---|---|"]
+            for person in people:
+                for ai in [i for i in out["interpreters"] if i.startswith(AI_PREFIX)]:
+                    for grp, x in wide.dropna(subset=[person, ai]).groupby("group"):
+                        x = x[(x[person] != "unsure") & (x[ai] != "unsure")]
+                        same = (x[person].isin(TREE_LABELS) == x[ai].isin(TREE_LABELS)).mean()
+                        lines.append(f"| {person} / {ai} | {grp} | {len(x)} | {100 * same:.1f} |")
         (rdir / "accuracy_pilot.json").write_text(json.dumps(out, indent=2, default=str))
     (rdir / "ACCURACY_TABLES.md").write_text("\n".join(lines) + "\n")
     return out
