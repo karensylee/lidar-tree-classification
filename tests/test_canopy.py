@@ -165,3 +165,14 @@ def test_height_rule_for_bridge():
         assert _at(grid, masks[h], 28, 28)
         assert not _at(grid, masks[h], 8, 8)      # roof
         assert not _at(grid, masks[h], 10, 20.2)  # wire fails first-return cover
+
+
+def test_stratified_estimator():
+    import pandas as pd
+    from oahu_lidar.canopy import accuracy
+    df = pd.DataFrame({"key": ["a"] * 4 + ["b"] * 4, "y": [1, 1, 1, 0, 0, 0, 0, 1]})
+    W = pd.Series({"a": 0.2, "b": 0.8})
+    est, se = accuracy._est(df, W, df["y"] == 1)
+    assert abs(est - (0.2 * 0.75 + 0.8 * 0.25)) < 1e-12
+    expected = (0.2 ** 2 * df[df.key == "a"].y.var(ddof=1) / 4 + 0.8 ** 2 * df[df.key == "b"].y.var(ddof=1) / 4) ** 0.5
+    assert abs(se - expected) < 1e-12
